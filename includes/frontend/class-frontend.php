@@ -1,0 +1,373 @@
+<?php
+
+namespace StockPulse\Frontend;
+
+use StockPulse\SubscriptionManager;
+
+if (! defined('ABSPATH')) {
+    exit;
+}
+
+class Frontend
+{
+
+    public function init(): void
+    {
+        if (get_option('stockpulse_enabled', 'yes') !== 'yes') {
+            return;
+        }
+
+        add_action('wp_enqueue_scripts', array($this, 'enqueue_assets'));
+        add_action('wp_ajax_stockpulse_subscribe', array($this, 'ajax_subscribe'));
+        add_action('wp_ajax_nopriv_stockpulse_subscribe', array($this, 'ajax_subscribe'));
+        add_action('wp_ajax_stockpulse_unsubscribe', array($this, 'ajax_unsubscribe'));
+        add_action('wp_ajax_nopriv_stockpulse_unsubscribe', array($this, 'ajax_unsubscribe'));
+        add_action('wp_ajax_stockpulse_check_subscription', array($this, 'ajax_check_subscription'));
+        add_action('wp_ajax_nopriv_stockpulse_check_subscription', array($this, 'ajax_check_subscription'));
+
+        $this->register_display_hooks();
+
+        $shortcode = new Shortcode();
+        $shortcode->init();
+    }
+
+    public function enqueue_assets(): void
+    {
+        if (! is_product() && ! $this->is_shortcode_page()) {
+            return;
+        }
+
+        wp_enqueue_style(
+            'stockpulse-frontend',
+            STOCKPULSE_URL . 'assets/css/frontend.css',
+            array(),
+            STOCKPULSE_VERSION
+        );
+
+        $btn_bg     = get_option('stockpulse_btn_bg_color', '#0073aa');
+        $btn_text   = get_option('stockpulse_btn_text_color', '#ffffff');
+        $label_clr  = get_option('stockpulse_label_color', '#333333');
+        $btn_radius = get_option('stockpulse_btn_border_radius', '6');
+        $box_bg     = get_option('stockpulse_box_bg_color', '#fafafa');
+        $position   = get_option('stockpulse_display_position', 'replace_cart');
+
+        $custom_css = sprintf(
+            '.sp-submit-btn { background-color: %1$s !important; color: %2$s !important; border-radius: %4$spx !important; }
+             .sp-submit-btn:hover { background-color: %1$s !important; opacity: 0.85; }
+             .sp-notify-heading { color: %3$s !important; }
+             .sp-notify-label { color: %3$s !important; }
+             .sp-already-subscribed-text { color: %3$s !important; }
+             .sp-notify-form-inner { background-color: %5$s !important; }
+             .sp-unsubscribe-btn { border-radius: %4$spx !important; }',
+            esc_attr($btn_bg),
+            esc_attr($btn_text),
+            esc_attr($label_clr),
+            esc_attr($btn_radius),
+            esc_attr($box_bg)
+        );
+
+        // Hide default add to cart AND quantity for out-of-stock products when replace_cart is selected
+        if ($position === 'replace_cart') {
+            $custom_css .= '
+        /* Simple products — hide entire cart form when out of stock */
+        .product:not(.product-type-variable) .out-of-stock ~ form.cart,
+        .product:not(.product-type-variable) .stock.out-of-stock ~ form.cart {
+            display: none !important;
+        }
+
+        /* Variable products — hide quantity + disabled add to cart button */
+        .product.product-type-variable .woocommerce-variation-add-to-cart .quantity:has(+ .single_add_to_cart_button:disabled),
+        .product.product-type-variable .woocommerce-variation-add-to-cart .single_add_to_cart_button:disabled,
+        .product.product-type-variable .woocommerce-variation-add-to-cart .single_add_to_cart_button.disabled {
+            display: none !important;
+        }
+
+        /* Fallback for browsers without :has() support */
+        .product .woocommerce-variation-add-to-cart-disabled .quantity,
+        .product .woocommerce-variation-add-to-cart-disabled .single_add_to_cart_button {
+            display: none !important;
+        }
+
+        /* General fallback — hide quantity next to disabled button */
+        .product form.cart .quantity:has(+ .single_add_to_cart_button:disabled),
+        .product form.cart .single_add_to_cart_button:disabled {
+            display: none !important;
+        }
+    ';
+        }
+
+
+        wp_add_inline_style('stockpulse-frontend', $custom_css);
+
+        wp_enqueue_script(
+            'stockpulse-frontend',
+            STOCKPULSE_URL . 'assets/js/frontend.js',
+            array(),
+            STOCKPULSE_VERSION,
+            true
+        );
+
+        $already_text = get_option('stockpulse_already_subscribed_text', '');
+        if (empty($already_text)) {
+            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'stockpulse');
+        }
+
+        wp_localize_script('stockpulse-frontend', 'sp_front', array(
+            'ajax_url'     => admin_url('admin-ajax.php'),
+            'nonce'        => wp_create_nonce('stockpulse_subscribe_nonce'),
+            'already_text' => $already_text,
+            'i18n'         => array(
+                'submitting'      => __('Submitting...', 'stockpulse'),
+                'error_generic'   => __('An error occurred. Please try again.', 'stockpulse'),
+                'error_phone'     => __('Please enter a valid phone number.', 'stockpulse'),
+                'unsubscribing'   => __('Cancelling...', 'stockpulse'),
+                'unsubscribed'    => __('Your subscription has been cancelled.', 'stockpulse'),
+                'unsubscribe_btn' => __('Cancel Subscription', 'stockpulse'),
+            ),
+        ));
+    }
+
+    public function ajax_subscribe(): void
+    {
+        check_ajax_referer('stockpulse_subscribe_nonce', 'nonce');
+
+        $data = array(
+            'phone'        => sanitize_text_field(wp_unslash($_POST['phone'] ?? '')),
+            'product_id'   => absint($_POST['product_id'] ?? 0),
+            'variation_id' => absint($_POST['variation_id'] ?? 0),
+        );
+
+        $manager = new SubscriptionManager();
+        $result  = $manager->subscribe($data);
+
+        if ($result['success']) {
+            wp_send_json_success(array(
+                'message'    => $result['message'],
+                'subscribed' => true,
+            ));
+        }
+
+        wp_send_json_error(array('message' => $result['message']));
+    }
+
+    public function ajax_unsubscribe(): void
+    {
+        check_ajax_referer('stockpulse_subscribe_nonce', 'nonce');
+
+        $product_id   = absint($_POST['product_id'] ?? 0);
+        $variation_id = absint($_POST['variation_id'] ?? 0);
+        $phone        = sanitize_text_field(wp_unslash($_POST['phone'] ?? ''));
+
+        if ($product_id <= 0) {
+            wp_send_json_error(array('message' => __('Invalid product.', 'stockpulse')));
+        }
+
+        $manager         = new SubscriptionManager();
+        $subscription_id = $manager->find_active_subscription_id($product_id, $variation_id, $phone);
+
+        if (! $subscription_id) {
+            wp_send_json_error(array('message' => __('No active subscription found.', 'stockpulse')));
+        }
+
+        $result = $manager->update_status($subscription_id, 'cancelled');
+
+        if ($result) {
+            $manager->remove_subscription_cookie($product_id, $variation_id);
+            wp_send_json_success(array(
+                'message'      => __('Your subscription has been cancelled.', 'stockpulse'),
+                'unsubscribed' => true,
+            ));
+        }
+
+        wp_send_json_error(array('message' => __('Failed to cancel subscription.', 'stockpulse')));
+    }
+
+    public function ajax_check_subscription(): void
+    {
+        check_ajax_referer('stockpulse_subscribe_nonce', 'nonce');
+
+        $product_id   = absint($_POST['product_id'] ?? 0);
+        $variation_id = absint($_POST['variation_id'] ?? 0);
+
+        if ($product_id <= 0) {
+            wp_send_json_error(array('subscribed' => false));
+        }
+
+        $manager      = new SubscriptionManager();
+        $subscription = $manager->has_active_subscription($product_id, $variation_id);
+
+        wp_send_json_success(array(
+            'subscribed' => $subscription['subscribed'],
+            'phone'      => $subscription['phone'],
+        ));
+    }
+
+    public function render_form($product = null): void
+    {
+        if (! $product) {
+            global $product;
+        }
+
+        if (! $product instanceof \WC_Product) {
+            return;
+        }
+
+        if (! $this->should_show_form($product)) {
+            return;
+        }
+
+        if (! $this->is_visible_for_current_user()) {
+            return;
+        }
+
+        $product_id   = $product->get_id();
+        $variation_id = 0;
+        $is_variable  = false;
+
+        $this->output_form($product_id, $variation_id, $is_variable);
+    }
+
+    public function render_variable_form(): void
+    {
+        global $product;
+
+        if (! $product || ! $product->is_type('variable')) {
+            return;
+        }
+
+        if (get_post_meta($product->get_id(), '_stockpulse_disabled', true) === 'yes') {
+            return;
+        }
+
+        if (! $this->is_visible_for_current_user()) {
+            return;
+        }
+
+        $product_id   = $product->get_id();
+        $variation_id = 0;
+        $is_variable  = true;
+
+        $this->output_form($product_id, $variation_id, $is_variable);
+    }
+
+    private function output_form(int $product_id, int $variation_id, bool $is_variable): void
+    {
+        $manager      = new SubscriptionManager();
+        $subscription = $manager->has_active_subscription($product_id, $variation_id);
+
+        $heading_text = get_option('stockpulse_heading_text', '');
+        $desc_text    = get_option('stockpulse_description_text', '');
+        $button_text  = get_option('stockpulse_button_text', '');
+        $already_text = get_option('stockpulse_already_subscribed_text', '');
+
+        if (empty($heading_text)) {
+            $heading_text = __('Notify Me When Available', 'stockpulse');
+        }
+        if (empty($desc_text)) {
+            $desc_text = __('This product is currently out of stock. Enter your phone number to be notified when it becomes available.', 'stockpulse');
+        }
+        if (empty($button_text)) {
+            $button_text = __('Notify Me When Available', 'stockpulse');
+        }
+        if (empty($already_text)) {
+            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'stockpulse');
+        }
+
+        $phone = '';
+        if (is_user_logged_in()) {
+            $user  = wp_get_current_user();
+            $phone = get_user_meta($user->ID, 'billing_phone', true);
+        }
+
+        $is_subscribed    = false;
+        $unsubscribe_text = __('Cancel Subscription', 'stockpulse');
+
+        if (! $is_variable && $subscription['subscribed']) {
+            $is_subscribed = true;
+        }
+
+        // Use TemplateLoader instead of direct include
+        \StockPulse\TemplateLoader::load('notify-form.php', array(
+            'product_id'       => $product_id,
+            'variation_id'     => $variation_id,
+            'is_variable'      => $is_variable,
+            'is_subscribed'    => $is_subscribed,
+            'phone'            => $phone,
+            'heading_text'     => $heading_text,
+            'desc_text'        => $desc_text,
+            'button_text'      => $button_text,
+            'already_text'     => $already_text,
+            'unsubscribe_text' => $unsubscribe_text,
+        ));
+    }
+
+
+    /**
+     * Check if form should be visible for current user based on visibility setting.
+     */
+    private function is_visible_for_current_user(): bool
+    {
+        $visibility = get_option('stockpulse_user_visibility', 'both');
+
+        switch ($visibility) {
+            case 'logged_in':
+                return is_user_logged_in();
+            case 'guest':
+                return ! is_user_logged_in();
+            case 'both':
+            default:
+                return true;
+        }
+    }
+
+    private function register_display_hooks(): void
+    {
+        $position = get_option('stockpulse_display_position', 'replace_cart');
+
+        switch ($position) {
+            case 'before_price':
+                add_action('woocommerce_single_product_summary', array($this, 'render_form'), 9);
+                add_action('woocommerce_single_product_summary', array($this, 'render_variable_form'), 9);
+                break;
+
+            case 'after_price':
+                add_action('woocommerce_single_product_summary', array($this, 'render_form'), 11);
+                add_action('woocommerce_single_product_summary', array($this, 'render_variable_form'), 11);
+                break;
+
+            case 'after_gallery':
+                add_action('woocommerce_after_single_product_summary', array($this, 'render_form'), 5);
+                add_action('woocommerce_after_single_product_summary', array($this, 'render_variable_form'), 5);
+                break;
+
+            case 'replace_cart':
+            default:
+                add_action('woocommerce_single_product_summary', array($this, 'render_form'), 30);
+                add_action('woocommerce_single_product_summary', array($this, 'render_variable_form'), 30);
+                break;
+        }
+    }
+
+    private function should_show_form(\WC_Product $product): bool
+    {
+        if ($product->is_type('variable')) {
+            return false;
+        }
+        if ($product->is_in_stock()) {
+            return false;
+        }
+        if (get_post_meta($product->get_id(), '_stockpulse_disabled', true) === 'yes') {
+            return false;
+        }
+        return true;
+    }
+
+    private function is_shortcode_page(): bool
+    {
+        global $post;
+        if (! $post) {
+            return false;
+        }
+        return has_shortcode($post->post_content, 'stockpulse_form');
+    }
+}

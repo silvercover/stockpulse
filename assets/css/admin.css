@@ -1,0 +1,794 @@
+/**
+ * StockPulse — Admin Styles
+ */
+
+/* ========================================
+   General
+   ======================================== */
+
+.sp-ajax-result {
+    display: inline-block;
+    margin-right: 10px;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.sp-ajax-result.sp-success {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.sp-ajax-result.sp-error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}
+
+/* ========================================
+   Status Badges
+   ======================================== */
+
+.sp-status {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+.sp-status-active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.sp-status-notified {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.sp-status-converted {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.sp-status-cancelled {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.sp-status-expired {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ========================================
+   Waitlist Table Actions
+   ======================================== */
+
+.sp-btn-notify {
+    color: #0073aa !important;
+    border-color: #0073aa !important;
+}
+
+.sp-btn-notify:hover {
+    background-color: #0073aa !important;
+    color: #fff !important;
+}
+
+.sp-btn-delete {
+    color: #a00 !important;
+    border-color: #a00 !important;
+}
+
+.sp-btn-delete:hover {
+    background-color: #a00 !important;
+    color: #fff !important;
+}
+
+/* ========================================
+   Settings Page
+   ======================================== */
+
+.nav-tab-wrapper {
+    margin-bottom: 20px;
+}
+
+.form-table th {
+    width: 220px;
+}
+
+.form-table textarea {
+    min-height: 100px;
+}
+
+.form-table .description code {
+    background: #f0f0f1;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* ========================================
+   SMS Tab — Conditional Rows
+   ======================================== */
+
+.sp-pattern-row,
+.sp-plain-row {
+    transition: opacity 0.3s ease;
+}
+
+.sp-pattern-row.sp-hidden,
+.sp-plain-row.sp-hidden {
+    display: none;
+}
+
+/* ========================================
+   About Page
+   ======================================== */
+
+.card {
+    padding: 20px;
+}
+
+.card h2 {
+    margin-top: 0;
+}
+
+.card table td {
+    padding: 8px 12px;
+}
+
+/* ========================================
+   RTL Support
+   ======================================== */
+
+html[dir="rtl"] .sp-ajax-result {
+    margin-right: 0;
+    margin-left: 10px;
+}
+
+html[dir="rtl"] .form-table th {
+    text-align: right;
+}
+
+html[dir="rtl"] .sp-status {
+    font-family: Tahoma, Arial, sans-serif;
+}
+
+/* ========================================
+   Statistics Cards — LTR & RTL compatible
+   ======================================== */
+
+.sp-stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.sp-stat-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.3s ease;
+}
+
+.sp-stat-card:hover {
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.sp-stat-icon {
+    font-size: 28px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.sp-stat-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.sp-stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.sp-stat-label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+/* Card accent borders — works in both LTR and RTL */
+.sp-stat-active {
+    border-inline-start: 4px solid #28a745;
+}
+
+.sp-stat-active .sp-stat-number {
+    color: #155724;
+}
+
+.sp-stat-notified {
+    border-inline-start: 4px solid #007bff;
+}
+
+.sp-stat-notified .sp-stat-number {
+    color: #004085;
+}
+
+.sp-stat-converted {
+    border-inline-start: 4px solid #17a2b8;
+}
+
+.sp-stat-converted .sp-stat-number {
+    color: #0c5460;
+}
+
+.sp-stat-rate {
+    border-inline-start: 4px solid #ffc107;
+}
+
+.sp-stat-rate .sp-stat-number {
+    color: #856404;
+}
+
+/* ========================================
+   Stats Filters
+   ======================================== */
+
+.sp-stats-filters {
+    margin: 15px 0;
+}
+
+.sp-stats-filters form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ========================================
+   Stats Pagination
+   ======================================== */
+
+.sp-stats-pagination {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sp-stats-pagination a,
+.sp-stats-pagination span.current {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    color: #0073aa;
+    background: #fff;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sp-stats-pagination a:hover {
+    background-color: #0073aa;
+    color: #fff;
+    border-color: #0073aa;
+}
+
+.sp-stats-pagination span.current {
+    background-color: #0073aa;
+    color: #fff;
+    border-color: #0073aa;
+    font-weight: 600;
+}
+
+.sp-stats-pagination .dots {
+    padding: 6px 8px;
+    color: #999;
+}
+
+.sp-stats-page-info {
+    margin-inline-start: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+/* ========================================
+   Notification Logs Summary
+   ======================================== */
+
+.sp-logs-summary {
+    margin: 15px 0;
+}
+
+.sp-logs-summary .widefat td {
+    padding: 8px 12px;
+}
+
+.sp-logs-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+}
+
+.sp-logs-actions form {
+    margin: 0 !important;
+}
+
+html[dir="rtl"] .sp-logs-actions {
+    direction: rtl;
+}
+
+/* ========================================
+   Dashboard Widget
+   ======================================== */
+
+.sp-dashboard-stats ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sp-dashboard-stats li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f1;
+    font-size: 13px;
+}
+
+.sp-dashboard-stats li:last-child {
+    border-bottom: none;
+}
+
+.sp-dashboard-stats p {
+    margin-top: 12px;
+}
+
+/* ========================================
+   My Account Status Badges
+   ======================================== */
+
+.sp-myaccount-status-active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.sp-myaccount-status-notified {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.sp-myaccount-status-converted {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.sp-myaccount-status-cancelled {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.sp-myaccount-status-expired {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ========================================
+   Waitlist Table Status Badges
+   ======================================== */
+
+.sp-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.sp-status-active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.sp-status-notified {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.sp-status-converted {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.sp-status-cancelled {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.sp-status-expired {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ========================================
+   Waitlist Row Action Buttons
+   ======================================== */
+
+.sp-btn-notify {
+    color: #0073aa !important;
+    border-color: #0073aa !important;
+}
+
+.sp-btn-notify:hover {
+    background-color: #0073aa !important;
+    color: #fff !important;
+}
+
+.sp-btn-delete {
+    color: #a00 !important;
+    border-color: #a00 !important;
+}
+
+.sp-btn-delete:hover {
+    background-color: #a00 !important;
+    color: #fff !important;
+}
+
+/* ========================================
+   AJAX Result Messages
+   ======================================== */
+
+.sp-ajax-result {
+    display: inline-block;
+    margin-inline-start: 10px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.sp-ajax-result.sp-result-success {
+    color: #28a745;
+}
+
+.sp-ajax-result.sp-result-error {
+    color: #dc3545;
+}
+
+/* ========================================
+   Settings Page — Send Mode Toggle
+   ======================================== */
+
+.sp-pattern-row,
+.sp-plain-row {
+    transition: opacity 0.3s ease;
+}
+
+/* ========================================
+   About Page Cards
+   ======================================== */
+
+.sp-about-card {
+    background: #fff;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 20px;
+    margin-bottom: 15px;
+    max-width: 600px;
+}
+
+.sp-about-card h2 {
+    margin-top: 0;
+}
+
+/* ========================================
+   Responsive
+   ======================================== */
+
+@media screen and (max-width: 782px) {
+    .sp-stats-cards {
+        grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+        gap: 10px;
+    }
+
+    .sp-stat-card {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .sp-stat-icon {
+        font-size: 22px;
+    }
+
+    .sp-stat-number {
+        font-size: 20px;
+    }
+
+    .sp-stat-label {
+        font-size: 12px;
+    }
+
+    .sp-logs-actions {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sp-stats-filters form {
+        flex-wrap: wrap;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .sp-stats-cards {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+/* ========================================
+   Dashboard Widget
+   ======================================== */
+
+.sp-dashboard-stats ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sp-dashboard-stats li {
+    padding: 6px 0;
+    border-bottom: 1px solid #f0f0f1;
+    font-size: 13px;
+}
+
+.sp-dashboard-stats li:last-child {
+    border-bottom: none;
+}
+
+.sp-dashboard-stats p {
+    margin-top: 12px;
+}
+
+/* ========================================
+   My Account Status Badges
+   ======================================== */
+
+.sp-myaccount-status {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.sp-myaccount-status-active {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.sp-myaccount-status-notified {
+    background-color: #cce5ff;
+    color: #004085;
+}
+
+.sp-myaccount-status-converted {
+    background-color: #d1ecf1;
+    color: #0c5460;
+}
+
+.sp-myaccount-status-cancelled {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+.sp-myaccount-status-expired {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ========================================
+   Responsive Stats
+   ======================================== */
+
+@media screen and (max-width: 782px) {
+    .sp-stats-cards {
+        flex-direction: column;
+    }
+
+    .sp-stat-card {
+        min-width: unset;
+    }
+}
+
+/* ========================================
+   Stats Filters
+   ======================================== */
+
+.sp-stats-filters {
+    margin: 15px 0;
+}
+
+.sp-stats-filters form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ========================================
+   Stats Pagination
+   ======================================== */
+
+.sp-stats-pagination {
+    margin: 20px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.sp-stats-pagination a,
+.sp-stats-pagination span.current {
+    display: inline-block;
+    padding: 6px 12px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 13px;
+    color: #0073aa;
+    background: #fff;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.sp-stats-pagination a:hover {
+    background-color: #0073aa;
+    color: #fff;
+    border-color: #0073aa;
+}
+
+.sp-stats-pagination span.current {
+    background-color: #0073aa;
+    color: #fff;
+    border-color: #0073aa;
+    font-weight: 600;
+}
+
+.sp-stats-pagination .dots {
+    padding: 6px 8px;
+    color: #999;
+}
+
+.sp-stats-page-info {
+    margin-right: 10px;
+    font-size: 13px;
+    color: #666;
+}
+
+html[dir="rtl"] .sp-stats-page-info {
+    margin-right: 0;
+    margin-left: 10px;
+}
+/* ========================================
+   Waitlist Filters
+   ======================================== */
+
+.sp-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+}
+
+.sp-filters select {
+    vertical-align: middle;
+}
+
+/* ========================================
+   Stock Status Badges in Table
+   ======================================== */
+
+.sp-stock-badge {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+
+.sp-stock-instock {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.sp-stock-outofstock {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* ========================================
+   Row Actions
+   ======================================== */
+
+.sp-row-actions {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.sp-row-actions form {
+    margin: 0 !important;
+}
+
+/* ========================================
+   Select2 — Product Search
+   ======================================== */
+
+.sp-product-search + .select2-container {
+    min-width: 250px !important;
+    vertical-align: middle;
+}
+
+.sp-product-search + .select2-container .select2-selection--single {
+    height: 32px;
+    line-height: 30px;
+    border: 1px solid #8c8f94;
+    border-radius: 4px;
+}
+
+.sp-product-search + .select2-container .select2-selection__rendered {
+    line-height: 30px;
+    padding-inline-start: 8px;
+    font-size: 13px;
+}
+
+.sp-product-search + .select2-container .select2-selection__arrow {
+    height: 30px;
+}
+
+.select2-results__option {
+    font-size: 13px;
+    padding: 6px 10px;
+}
+
+.select2-search__field {
+    direction: ltr;
+}
+
+html[dir="rtl"] .select2-search__field {
+    direction: rtl;
+}
+
+/* ========================================
+   Responsive Waitlist
+   ======================================== */
+
+@media screen and (max-width: 782px) {
+    .sp-filters {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .sp-product-search + .select2-container {
+        min-width: 100% !important;
+        width: 100% !important;
+    }
+
+    .sp-row-actions {
+        flex-direction: column;
+    }
+}

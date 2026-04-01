@@ -1,0 +1,306 @@
+<?php
+
+namespace StockPulse\Admin;
+
+use StockPulse\Channels\SmsChannel;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+class Admin {
+
+    public function init(): void {
+        add_action( 'admin_menu', array( $this, 'register_menus' ) );
+        add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
+
+        // AJAX handlers
+        add_action( 'wp_ajax_stockpulse_test_connection', array( $this, 'ajax_test_connection' ) );
+        add_action( 'wp_ajax_stockpulse_send_test_sms', array( $this, 'ajax_send_test_sms' ) );
+
+        // Screen options
+        add_filter( 'set-screen-option', array( $this, 'set_screen_option' ), 10, 3 );
+
+        // WooCommerce HPOS compatibility
+        add_action( 'before_woocommerce_init', array( $this, 'declare_hpos_compatibility' ) );
+
+        // Product meta box
+        add_action( 'woocommerce_product_options_inventory_product_data', array( $this, 'render_product_meta_box' ) );
+        add_action( 'woocommerce_process_product_meta', array( $this, 'save_product_meta_box' ) );
+    }
+
+    /* =====================================================================
+       Menus
+       ===================================================================== */
+
+    public function register_menus(): void {
+        $waitlist_hook = add_menu_page(
+            __( 'StockPulse', 'stockpulse' ),
+            __( 'StockPulse', 'stockpulse' ),
+            'manage_woocommerce',
+            'stockpulse',
+            array( $this, 'render_waitlist_page' ),
+            'dashicons-bell',
+            56
+        );
+
+        add_submenu_page(
+            'stockpulse',
+            __( 'Waitlist', 'stockpulse' ),
+            __( 'Waitlist', 'stockpulse' ),
+            'manage_woocommerce',
+            'stockpulse',
+            array( $this, 'render_waitlist_page' )
+        );
+
+        add_submenu_page(
+            'stockpulse',
+            __( 'Settings', 'stockpulse' ),
+            __( 'Settings', 'stockpulse' ),
+            'manage_woocommerce',
+            'stockpulse-settings',
+            array( $this, 'render_settings_page' )
+        );
+
+        add_submenu_page(
+            'stockpulse',
+            __( 'Statistics', 'stockpulse' ),
+            __( 'Statistics', 'stockpulse' ),
+            'manage_woocommerce',
+            'stockpulse-stats',
+            array( $this, 'render_stats_page' )
+        );
+
+        add_submenu_page(
+            'stockpulse',
+            __( 'About', 'stockpulse' ),
+            __( 'About', 'stockpulse' ),
+            'manage_woocommerce',
+            'stockpulse-about',
+            array( $this, 'render_about_page' )
+        );
+
+        // Add screen options to waitlist page
+        add_action( 'load-' . $waitlist_hook, array( $this, 'add_screen_options' ) );
+    }
+
+    /* =====================================================================
+       Page Renderers
+       ===================================================================== */
+
+    public function render_waitlist_page(): void {
+        $page = new WaitlistPage();
+        $page->render();
+    }
+
+    public function render_settings_page(): void {
+        $page = new SettingsPage();
+        $page->render();
+    }
+
+    public function render_stats_page(): void {
+        $page = new StatsPage();
+        $page->render();
+    }
+
+    public function render_about_page(): void {
+        $page = new AboutPage();
+        $page->render();
+    }
+
+    /* =====================================================================
+       Screen Options
+       ===================================================================== */
+
+    public function add_screen_options(): void {
+        add_screen_option( 'per_page', array(
+            'label'   => __( 'Subscriptions per page', 'stockpulse' ),
+            'default' => 20,
+            'option'  => 'stockpulse_waitlist_per_page',
+        ) );
+    }
+
+    /**
+     * Save screen option value.
+     *
+     * @param mixed  $status Current value (false to save, anything else to skip).
+     * @param string $option Option name.
+     * @param mixed  $value  Option value.
+     * @return mixed
+     */
+    public function set_screen_option( $status, string $option, $value ) {
+        if ( $option === 'stockpulse_waitlist_per_page' ) {
+            return absint( $value );
+        }
+        return $status;
+    }
+
+    /* =====================================================================
+       Assets — No Select2, no wc_enqueue_js
+       ===================================================================== */
+
+    public function enqueue_assets( string $hook ): void {
+        $current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
+
+        $our_pages = array(
+            'stockpulse',
+            'stockpulse-settings',
+            'stockpulse-stats',
+            'stockpulse-about',
+        );
+
+        if ( ! in_array( $current_page, $our_pages, true ) ) {
+            return;
+        }
+
+        wp_enqueue_style(
+            'stockpulse-admin',
+            STOCKPULSE_URL . 'assets/css/admin.css',
+            array(),
+            STOCKPULSE_VERSION
+        );
+
+        wp_enqueue_script(
+            'stockpulse-admin',
+            STOCKPULSE_URL . 'assets/js/admin.js',
+            array( 'jquery' ),
+            STOCKPULSE_VERSION,
+            true
+        );
+
+        wp_localize_script( 'stockpulse-admin', 'sp_admin', array(
+            'ajax_url' => admin_url( 'admin-ajax.php' ),
+            'nonce'    => wp_create_nonce( 'stockpulse_admin_nonce' ),
+            'i18n'     => array(
+                'confirm_delete'       => __( 'Are you sure you want to delete?', 'stockpulse' ),
+                'confirm_notify'       => __( 'Are you sure you want to send notifications?', 'stockpulse' ),
+                'testing_connection'   => __( 'Testing connection...', 'stockpulse' ),
+                'sending_test_sms'     => __( 'Sending test SMS...', 'stockpulse' ),
+                'sending_notification' => __( 'Sending notification...', 'stockpulse' ),
+                'success'              => __( 'Success', 'stockpulse' ),
+                'error'                => __( 'Error', 'stockpulse' ),
+                'no_results'           => __( 'No items selected.', 'stockpulse' ),
+            ),
+        ) );
+    }
+
+    /* =====================================================================
+       AJAX: Test Connection
+       ===================================================================== */
+
+    public function ajax_test_connection(): void {
+        check_ajax_referer( 'stockpulse_admin_nonce', 'nonce' );
+
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'stockpulse' ) ) );
+        }
+
+        $channel = new SmsChannel();
+        $result  = $channel->test_connection();
+
+        if ( $result['success'] ) {
+            wp_send_json_success( $result );
+        } else {
+            wp_send_json_error( $result );
+        }
+    }
+
+    /* =====================================================================
+       AJAX: Send Test SMS
+       ===================================================================== */
+
+    public function ajax_send_test_sms(): void {
+        check_ajax_referer( 'stockpulse_admin_nonce', 'nonce' );
+
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'stockpulse' ) ) );
+        }
+
+        $phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+
+        if ( empty( $phone ) ) {
+            wp_send_json_error( array( 'message' => __( 'Phone number is required.', 'stockpulse' ) ) );
+        }
+
+        $channel = new SmsChannel();
+        $result  = $channel->send_test( $phone );
+
+        if ( $result['success'] ) {
+            wp_send_json_success( $result );
+        } else {
+            wp_send_json_error( $result );
+        }
+    }
+
+    /* =====================================================================
+       HPOS Compatibility
+       ===================================================================== */
+
+    public function declare_hpos_compatibility(): void {
+        if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
+            \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
+                'custom_order_tables',
+                STOCKPULSE_FILE,
+                true
+            );
+        }
+    }
+
+    /* =====================================================================
+       Product Meta Box — Disable notifications per product
+       ===================================================================== */
+
+    public function render_product_meta_box(): void {
+        global $post;
+
+        if ( ! $post ) {
+            return;
+        }
+
+        $disabled = get_post_meta( $post->ID, '_stockpulse_disabled', true );
+
+        woocommerce_wp_checkbox( array(
+            'id'          => '_stockpulse_disabled',
+            'label'       => __( 'Disable StockPulse', 'stockpulse' ),
+            'description' => __( 'Disable back-in-stock notifications for this product.', 'stockpulse' ),
+            'value'       => $disabled === 'yes' ? 'yes' : 'no',
+        ) );
+
+        // Show subscriber count
+        $product_id = $post->ID;
+        $count      = $this->get_active_subscriber_count( $product_id );
+
+        if ( $count > 0 ) {
+            printf(
+                '<p class="form-field"><strong>%s</strong> %s</p>',
+                esc_html__( 'Active Waitlist Subscribers:', 'stockpulse' ),
+                esc_html( number_format_i18n( $count ) )
+            );
+        }
+    }
+
+    public function save_product_meta_box( int $post_id ): void {
+        if ( ! current_user_can( 'edit_product', $post_id ) ) {
+            return;
+        }
+
+        $disabled = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
+        update_post_meta( $post_id, '_stockpulse_disabled', $disabled );
+    }
+
+    /**
+     * Get active subscriber count for a product.
+     * Returns 0 instead of null to prevent number_format deprecation.
+     */
+    private function get_active_subscriber_count( int $product_id ): int {
+        global $wpdb;
+        $table = \StockPulse\Database::get_subscriptions_table();
+
+        $count = $wpdb->get_var( $wpdb->prepare(
+            "SELECT COUNT(*) FROM {$table} WHERE product_id = %d AND status = 'active'",
+            $product_id
+        ) );
+
+        return (int) ( $count ?? 0 );
+    }
+}

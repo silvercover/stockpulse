@@ -1,0 +1,1555 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: StockPulse\n"
+"POT-Creation-Date: 2026-04-01 23:06+0330\n"
+"PO-Revision-Date: 2026-04-01 23:19+0330\n"
+"Last-Translator: \n"
+"Language-Team: Persian <fa_IR@li.org>\n"
+"Language: fa_IR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: Poedit 2.2\n"
+"X-Poedit-Basepath: ..\n"
+"X-Poedit-Flags-xgettext: --add-comments=translators:\n"
+"X-Poedit-WPHeader: stockpulse.php\n"
+"X-Poedit-SourceCharset: UTF-8\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
+"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
+"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-SearchPath-0: .\n"
+"X-Poedit-SearchPathExcluded-0: *.js\n"
+
+#: includes/admin/class-about-page.php:21
+msgid "About StockPulse"
+msgstr "درباره StockPulse"
+
+#: includes/admin/class-about-page.php:26
+msgid "Version:"
+msgstr "نسخه:"
+
+#: includes/admin/class-about-page.php:30
+msgid ""
+"WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock "
+"products become available."
+msgstr ""
+"مطلع‌کننده موجودی ووکامرس — به مشتریان از طریق پیامک اطلاع دهید که محصولات "
+"ناموجود دوباره موجود شده‌اند."
+
+#: includes/admin/class-about-page.php:33
+msgid "Author:"
+msgstr "نویسنده:"
+
+#: includes/admin/class-about-page.php:49
+msgid "System Information"
+msgstr "اطلاعات سیستم"
+
+#: includes/admin/class-about-page.php:53
+msgid "PHP Version"
+msgstr "نسخه PHP"
+
+#: includes/admin/class-about-page.php:57
+msgid "WordPress Version"
+msgstr "نسخه وردپرس"
+
+#: includes/admin/class-about-page.php:61
+msgid "WooCommerce Version"
+msgstr "نسخه ووکامرس"
+
+#: includes/admin/class-about-page.php:67
+msgid "Not Active"
+msgstr "غیرفعال"
+
+#: includes/admin/class-about-page.php:73
+msgid "Active SMS Gateway"
+msgstr "درگاه پیامکی فعال"
+
+#: includes/admin/class-about-page.php:77
+msgid "Action Scheduler"
+msgstr "زمان‌بندی عملیات (Action Scheduler)"
+
+#: includes/admin/class-about-page.php:81
+msgid "Available"
+msgstr "در دسترس"
+
+#: includes/admin/class-about-page.php:83
+msgid "Not Available"
+msgstr "در دسترس نیست"
+
+#: includes/admin/class-about-page.php:89
+msgid "Database Version"
+msgstr "نسخه پایگاه داده"
+
+#: includes/admin/class-about-page.php:97
+msgid "Template Overrides"
+msgstr "بازنویسی‌های قالب"
+
+#. translators: %s: theme template path
+#: includes/admin/class-about-page.php:102
+#, php-format
+msgid "To override a template, copy it from %1$s to %2$s in your theme."
+msgstr "برای بازنویسی قالب، آن را از %1$s به %2$s در پوسته خود کپی کنید."
+
+#: includes/admin/class-about-page.php:111
+msgid "Template"
+msgstr "قالب"
+
+#: includes/admin/class-about-page.php:112
+#: includes/admin/class-waitlist-list-table.php:35
+#: includes/frontend/class-my-account.php:84
+#: includes/frontend/class-my-account.php:130
+msgid "Status"
+msgstr "وضعیت"
+
+#: includes/admin/class-about-page.php:113
+msgid "Override Path"
+msgstr "مسیر بازنویسی"
+
+#: includes/admin/class-about-page.php:126
+msgid "Overridden"
+msgstr "بازنویسی شده"
+
+#: includes/admin/class-about-page.php:130
+msgid "Default"
+msgstr "پیش‌فرض"
+
+#. Plugin Name of the plugin/theme
+#: includes/admin/class-admin.php:38 includes/admin/class-admin.php:39
+msgid "StockPulse"
+msgstr "استاک‌پالس"
+
+#: includes/admin/class-admin.php:49 includes/admin/class-admin.php:50
+msgid "Waitlist"
+msgstr "لیست انتظار"
+
+#: includes/admin/class-admin.php:58 includes/admin/class-admin.php:59
+#: includes/class-core.php:496
+msgid "Settings"
+msgstr "تنظیمات"
+
+#: includes/admin/class-admin.php:67 includes/admin/class-admin.php:68
+msgid "Statistics"
+msgstr "آمار"
+
+#: includes/admin/class-admin.php:76 includes/admin/class-admin.php:77
+msgid "About"
+msgstr "درباره"
+
+#: includes/admin/class-admin.php:117
+msgid "Subscriptions per page"
+msgstr "اشتراک در صفحه"
+
+#: includes/admin/class-admin.php:175
+msgid "Are you sure you want to delete?"
+msgstr "آیا از حذف اطمینان دارید؟"
+
+#: includes/admin/class-admin.php:176
+msgid "Are you sure you want to send notifications?"
+msgstr "آیا از ارسال اعلان‌ها اطمینان دارید؟"
+
+#: includes/admin/class-admin.php:177
+msgid "Testing connection..."
+msgstr "در حال تست اتصال..."
+
+#: includes/admin/class-admin.php:178
+msgid "Sending test SMS..."
+msgstr "در حال ارسال پیامک تستی..."
+
+#: includes/admin/class-admin.php:179
+msgid "Sending notification..."
+msgstr "در حال ارسال اعلان..."
+
+#: includes/admin/class-admin.php:180
+msgid "Success"
+msgstr "موفقیت"
+
+#: includes/admin/class-admin.php:181
+msgid "Error"
+msgstr "خطا"
+
+#: includes/admin/class-admin.php:182
+msgid "No items selected."
+msgstr "هیچ موردی انتخاب نشده است."
+
+#: includes/admin/class-admin.php:195 includes/admin/class-admin.php:216
+#: includes/class-core.php:324
+msgid "Unauthorized."
+msgstr "غیرمجاز."
+
+#: includes/admin/class-admin.php:222
+msgid "Phone number is required."
+msgstr "شماره تلفن الزامی است."
+
+#: includes/admin/class-admin.php:264 includes/admin/class-product-settings.php:21
+msgid "Disable StockPulse"
+msgstr "غیرفعال‌سازی StockPulse"
+
+#: includes/admin/class-admin.php:265
+msgid "Disable back-in-stock notifications for this product."
+msgstr "غیرفعال کردن اطلاع رسانی برای این محصول."
+
+#: includes/admin/class-admin.php:276
+#, fuzzy
+#| msgid "Active Subscriptions:"
+msgid "Active Waitlist Subscribers:"
+msgstr "اشتراک‌های فعال:"
+
+#: includes/admin/class-product-settings.php:22
+msgid "Disable \"Notify Me\" button for this product."
+msgstr "غیرفعال کردن دکمه «به من اطلاع بده» برای این محصول."
+
+#: includes/admin/class-settings-page.php:25
+msgid "StockPulse Settings"
+msgstr "تنظیمات StockPulse"
+
+#: includes/admin/class-settings-page.php:30
+msgid "General"
+msgstr "عمومی"
+
+#: includes/admin/class-settings-page.php:34
+#: includes/admin/class-settings-page.php:215
+msgid "SMS Gateway"
+msgstr "درگاه پیامک"
+
+#: includes/admin/class-settings-page.php:38
+msgid "Display"
+msgstr "نمایش"
+
+#: includes/admin/class-settings-page.php:60
+msgid "Save Settings"
+msgstr "ذخیره تنظیمات"
+
+#: includes/admin/class-settings-page.php:83
+msgid "Enable Plugin"
+msgstr "فعال‌سازی افزونه"
+
+#: includes/admin/class-settings-page.php:88
+msgid "Enable StockPulse globally"
+msgstr "فعال‌سازی StockPulse به صورت سراسری"
+
+#: includes/admin/class-settings-page.php:93
+msgid "Auto Notification"
+msgstr "اعلان خودکار"
+
+#: includes/admin/class-settings-page.php:98
+msgid "Automatically notify subscribers when product is back in stock"
+msgstr "هنگام موجود شدن مجدد محصول، به‌طور خودکار به مشترکین اطلاع داده شود"
+
+#: includes/admin/class-settings-page.php:103
+msgid "After Notification Action"
+msgstr "اقدام پس از اطلاع‌رسانی"
+
+#: includes/admin/class-settings-page.php:107
+msgid "Auto Delete"
+msgstr "حذف خودکار"
+
+#: includes/admin/class-settings-page.php:110
+msgid "Mark as Notified"
+msgstr "نشان‌گذاری به‌عنوان مطلع‌شده"
+
+#: includes/admin/class-settings-page.php:113
+msgid "Persistent"
+msgstr "دائمی"
+
+#: includes/admin/class-settings-page.php:117
+msgid "Auto Delete: removes subscription after notification."
+msgstr "حذف خودکار: اشتراک را پس از اطلاع‌رسانی حذف می‌کند."
+
+#: includes/admin/class-settings-page.php:118
+msgid "Mark as Notified: keeps record for statistics, user must re-subscribe."
+msgstr ""
+"نشان‌گذاری به‌عنوان مطلع‌شده: سابقه را برای آمار نگه می‌دارد، کاربر باید دوباره "
+"مشترک شود."
+
+#: includes/admin/class-settings-page.php:119
+msgid ""
+"Persistent: keeps subscription active, user gets notified on every restock."
+msgstr ""
+"دائمی: اشتراک را فعال نگه می‌دارد، کاربر با هر بار موجود شدن مجدد مطلع می‌شود."
+
+#: includes/admin/class-settings-page.php:124
+msgid "User Visibility"
+msgstr "نمایش برای کاربران"
+
+#: includes/admin/class-settings-page.php:128
+msgid "All Users (Guests + Logged-in)"
+msgstr "همه کاربران (مهمان + وارد شده)"
+
+#: includes/admin/class-settings-page.php:131
+msgid "Logged-in Users Only"
+msgstr "فقط کاربران وارد شده"
+
+#: includes/admin/class-settings-page.php:134
+msgid "Guests Only"
+msgstr "فقط کاربران مهمان"
+
+#: includes/admin/class-settings-page.php:138
+msgid "Choose who can see and use the notify form."
+msgstr "انتخاب کنید چه کسانی می‌توانند فرم اطلاع‌رسانی را ببینند و استفاده کنند."
+
+#: includes/admin/class-settings-page.php:143
+msgid "Default Customer Name"
+msgstr "نام پیش‌فرض مشتری"
+
+#: includes/admin/class-settings-page.php:149
+msgid "Used in SMS when customer name is not available (e.g. guest users)."
+msgstr "استفاده در پیامک زمانی که نام مشتری در دسترس نیست (مثل کاربران مهمان)."
+
+#: includes/admin/class-settings-page.php:154
+msgid "Expire Subscriptions After (days)"
+msgstr "انقضای اشتراک‌ها پس از (روز)"
+
+#: includes/admin/class-settings-page.php:160
+msgid "Set to 0 to disable auto-expiration."
+msgstr "برای غیرفعال کردن انقضای خودکار، روی 0 تنظیم کنید."
+
+#: includes/admin/class-settings-page.php:165
+msgid "Rate Limit (per IP per hour)"
+msgstr "محدودیت درخواست (در هر IP در ساعت)"
+
+#: includes/admin/class-settings-page.php:171
+msgid ""
+"Maximum subscription requests per IP address per hour. Set to 0 to disable."
+msgstr ""
+"حداکثر درخواست‌های اشتراک در هر آدرس IP در ساعت. برای غیرفعال کردن روی 0 تنظیم "
+"کنید."
+
+#: includes/admin/class-settings-page.php:176
+msgid "Batch Size"
+msgstr "اندازه دسته (Batch Size)"
+
+#: includes/admin/class-settings-page.php:182
+msgid "Number of notifications to send per batch when product becomes available."
+msgstr "تعداد اعلان‌های ارسالی در هر دسته هنگام موجود شدن محصول."
+
+#: includes/admin/class-settings-page.php:230
+msgid "Kavenegar Settings"
+msgstr "تنظیمات کاوه‌نگار"
+
+#: includes/admin/class-settings-page.php:233
+#: includes/admin/class-settings-page.php:309
+msgid "API Key"
+msgstr "کلید API"
+
+#: includes/admin/class-settings-page.php:239
+msgid "Get your API key from Kavenegar panel → Settings → API Key"
+msgstr "کلید API خود را از پنل کاوه‌نگار → تنظیمات → کلید API دریافت کنید"
+
+#: includes/admin/class-settings-page.php:244
+#: includes/admin/class-settings-page.php:320
+#: includes/admin/class-settings-page.php:422
+msgid "Sender Number"
+msgstr "شماره فرستنده"
+
+#: includes/admin/class-settings-page.php:250
+msgid "Your dedicated Kavenegar line number. Required for plain text mode."
+msgstr "شماره خط اختصاصی کاوه‌نگار شما. برای حالت متن ساده الزامی است."
+
+#: includes/admin/class-settings-page.php:255
+#: includes/admin/class-settings-page.php:331
+#: includes/admin/class-settings-page.php:433
+msgid "Send Mode"
+msgstr "حالت ارسال"
+
+#: includes/admin/class-settings-page.php:260
+msgid "Pattern / Lookup (Recommended)"
+msgstr "الگو / Lookup (پیشنهادی)"
+
+#: includes/admin/class-settings-page.php:265
+#: includes/admin/class-settings-page.php:341
+#: includes/admin/class-settings-page.php:443
+msgid "Plain Text"
+msgstr "متن ساده"
+
+#: includes/admin/class-settings-page.php:270
+msgid "Pattern Name"
+msgstr "نام الگو"
+
+#: includes/admin/class-settings-page.php:276
+msgid "Token mapping:"
+msgstr "نگاشت توکن‌ها:"
+
+#: includes/admin/class-settings-page.php:286
+#: includes/admin/class-settings-page.php:369
+#: includes/admin/class-settings-page.php:471
+#: includes/admin/class-settings-page.php:477
+msgid "SMS Template"
+msgstr "قالب پیامک"
+
+#: includes/admin/class-settings-page.php:292
+#: includes/admin/class-settings-page.php:375
+#: includes/admin/class-settings-page.php:483
+msgid "Available variables:"
+msgstr "متغیرهای موجود:"
+
+#: includes/admin/class-settings-page.php:306
+msgid "SMS.ir Settings"
+msgstr "تنظیمات SMS.ir"
+
+#: includes/admin/class-settings-page.php:315
+msgid "Get your API key from SMS.ir panel → Developers → API Keys"
+msgstr "کلید API خود را از پنل SMS.ir → برنامه‌نویسان → کلیدهای API دریافت کنید"
+
+#: includes/admin/class-settings-page.php:326
+msgid "Your dedicated SMS.ir line number. Required for plain text mode."
+msgstr "شماره خط اختصاصی SMS.ir شما. برای حالت متن ساده الزامی است."
+
+#: includes/admin/class-settings-page.php:336
+msgid "Template / Verify (Recommended)"
+msgstr "قالب / Verify (پیشنهادی)"
+
+#: includes/admin/class-settings-page.php:346
+msgid "Template ID"
+msgstr "شناسه قالب"
+
+#: includes/admin/class-settings-page.php:352
+msgid ""
+"Enter the numeric Template ID from SMS.ir panel → Developers → Fast Send "
+"Modules."
+msgstr ""
+"شناسه عددی قالب را از پنل SMS.ir → برنامه‌نویسان → ماژول‌های ارسال سریع وارد کنید."
+
+#: includes/admin/class-settings-page.php:355
+msgid "Parameter mapping:"
+msgstr "نگاشت پارامترها:"
+
+#: includes/admin/class-settings-page.php:356
+#: includes/admin/class-settings-page.php:459
+msgid "Product name"
+msgstr "نام محصول"
+
+#: includes/admin/class-settings-page.php:357
+#: includes/admin/class-settings-page.php:460
+msgid "Product price"
+msgstr "قیمت محصول"
+
+#: includes/admin/class-settings-page.php:358
+#: includes/admin/class-settings-page.php:461
+msgid "Product URL"
+msgstr "آدرس محصول"
+
+#: includes/admin/class-settings-page.php:359
+#: includes/admin/class-settings-page.php:462
+msgid "Variation name"
+msgstr "نام متغیر"
+
+#: includes/admin/class-settings-page.php:360
+#: includes/admin/class-settings-page.php:458
+msgid "Customer name"
+msgstr "نام مشتری"
+
+#: includes/admin/class-settings-page.php:363
+msgid "Example template text in SMS.ir panel:"
+msgstr "متن نمونه قالب در پنل SMS.ir:"
+
+#: includes/admin/class-settings-page.php:397
+msgid "MeliPayamak Settings"
+msgstr "تنظیمات ملی پیامک"
+
+#: includes/admin/class-settings-page.php:400
+msgid "Username"
+msgstr "نام کاربری"
+
+#: includes/admin/class-settings-page.php:406
+msgid "Your MeliPayamak panel username (usually your phone number)."
+msgstr "نام کاربری ملی پیامک (معمولاً شماره موبایل شماست)."
+
+#: includes/admin/class-settings-page.php:411
+msgid "Password"
+msgstr "پسورد"
+
+#: includes/admin/class-settings-page.php:417
+msgid "Your MeliPayamak panel password."
+msgstr "پسورد (API Key) ملی پیامک."
+
+#: includes/admin/class-settings-page.php:428
+msgid "Your dedicated MeliPayamak line number. Required for plain text mode."
+msgstr "شماره خط اختصاصی شما در ملی پیامک. برای حالت متن ساده الزامی است."
+
+#: includes/admin/class-settings-page.php:438
+msgid "Pattern / Body ID (Recommended)"
+msgstr "الگو  (پیشنهادی)"
+
+#: includes/admin/class-settings-page.php:448
+msgid "Body ID"
+msgstr "شناسه پیامک"
+
+#: includes/admin/class-settings-page.php:454
+msgid ""
+"Enter the numeric Body ID from MeliPayamak panel → SMS Settings → Pattern SMS."
+msgstr "شناسه عددی قالب را از پنل ملی پیامک یافته و وارد کنید."
+
+#: includes/admin/class-settings-page.php:457
+msgid "Parameter order (semicolon-separated):"
+msgstr "ترتیب پارامترها (با سمی کالن جدا کنید)"
+
+#: includes/admin/class-settings-page.php:465
+msgid "Example pattern text in MeliPayamak panel:"
+msgstr "متن نمونه قالب در پنل ملی پیامک:"
+
+#: includes/admin/class-settings-page.php:498
+#: includes/admin/class-settings-page.php:501
+msgid "Test Connection"
+msgstr "تست اتصال"
+
+#: includes/admin/class-settings-page.php:507
+#: includes/admin/class-settings-page.php:511
+msgid "Send Test SMS"
+msgstr "ارسال پیامک تستی"
+
+#: includes/admin/class-settings-page.php:540
+#: includes/admin/class-settings-page.php:546
+#: includes/frontend/class-frontend.php:264
+#: includes/frontend/class-frontend.php:270
+#: includes/frontend/class-shortcode.php:71
+#: includes/frontend/class-shortcode.php:77
+msgid "Notify Me When Available"
+msgstr "موجود شد به من اطلاع بده"
+
+#: includes/admin/class-settings-page.php:543
+#: includes/frontend/class-frontend.php:267
+#: includes/frontend/class-shortcode.php:74
+msgid ""
+"This product is currently out of stock. Enter your phone number to be notified "
+"when it becomes available."
+msgstr ""
+"این محصول در حال حاضر ناموجود است. شماره تلفن خود را وارد کنید تا هنگام موجود "
+"شدن به شما اطلاع دهیم."
+
+#: includes/admin/class-settings-page.php:549
+#: includes/class-subscription-manager.php:83
+msgid "Your number has been successfully registered."
+msgstr "شماره شما با موفقیت ثبت شد."
+
+#: includes/admin/class-settings-page.php:552
+#: includes/frontend/class-frontend.php:112
+#: includes/frontend/class-frontend.php:273
+#: includes/frontend/class-shortcode.php:80
+msgid ""
+"You have already registered for this product. We will notify you when it "
+"becomes available."
+msgstr ""
+"شما قبلاً برای این محصول ثبت‌نام کرده‌اید. هنگام موجود شدن به شما اطلاع خواهیم داد."
+
+#: includes/admin/class-settings-page.php:560
+msgid "Position"
+msgstr "موقعیت"
+
+#: includes/admin/class-settings-page.php:564
+msgid "Display Position"
+msgstr "موقعیت نمایش"
+
+#: includes/admin/class-settings-page.php:568
+msgid "Before Price"
+msgstr "قبل از قیمت"
+
+#: includes/admin/class-settings-page.php:571
+msgid "After Price"
+msgstr "بعد از قیمت"
+
+#: includes/admin/class-settings-page.php:574
+msgid "Replace Add to Cart Button"
+msgstr "جایگزینی دکمه افزودن به سبد خرید"
+
+#: includes/admin/class-settings-page.php:577
+msgid "After Product Gallery"
+msgstr "بعد از گالری محصول"
+
+#: includes/admin/class-settings-page.php:581
+msgid ""
+"Note: The exact position may vary depending on your theme. \"Replace Add to Cart"
+"\" hides the default button and quantity field via CSS."
+msgstr ""
+"توجه: موقعیت دقیق ممکن است بسته به قالب شما متفاوت باشد. «جایگزینی افزودن به "
+"سبد خرید»، دکمه پیش‌فرض و فیلد تعداد را از طریق CSS مخفی می‌کند."
+
+#: includes/admin/class-settings-page.php:589
+msgid "Shortcode"
+msgstr "کد کوتاه (Shortcode)"
+
+#: includes/admin/class-settings-page.php:593
+msgid "Usage"
+msgstr "نحوه استفاده"
+
+#: includes/admin/class-settings-page.php:595
+msgid "You can use the following shortcode to display the form anywhere:"
+msgstr "شما می‌توانید از کد کوتاه زیر برای نمایش فرم در هر مکانی استفاده کنید:"
+
+#: includes/admin/class-settings-page.php:599
+msgid "For a specific variation:"
+msgstr "برای یک متغیر خاص:"
+
+#: includes/admin/class-settings-page.php:608
+msgid "Template Override"
+msgstr "بازنویسی قالب"
+
+#: includes/admin/class-settings-page.php:612
+msgid "How to Override"
+msgstr "نحوه بازنویسی"
+
+#: includes/admin/class-settings-page.php:615
+msgid "To customize the notify form template:"
+msgstr "برای سفارشی‌سازی قالب فرم اطلاع‌رسانی:"
+
+#. translators: %1$s: source path, %2$s: destination path
+#: includes/admin/class-settings-page.php:622
+#, php-format
+msgid "Copy %1$s to %2$s"
+msgstr "کپی %1$s به %2$s"
+
+#: includes/admin/class-settings-page.php:628
+msgid "Edit the copied file in your theme."
+msgstr "فایل کپی شده را در قالب خود ویرایش کنید."
+
+#: includes/admin/class-settings-page.php:629
+msgid "Your customized template will be used instead of the default."
+msgstr "قالب سفارشی شما به جای قالب پیش‌فرض استفاده خواهد شد."
+
+#: includes/admin/class-settings-page.php:634
+msgid "Template is currently overridden:"
+msgstr "قالب در حال حاضر بازنویسی شده است:"
+
+#: includes/admin/class-settings-page.php:639
+msgid "Using default plugin template."
+msgstr "در حال استفاده از قالب پیش‌فرض افزونه."
+
+#: includes/admin/class-settings-page.php:648
+msgid "Texts"
+msgstr "متن‌ها"
+
+#: includes/admin/class-settings-page.php:652
+msgid "Form Heading"
+msgstr "عنوان فرم"
+
+#: includes/admin/class-settings-page.php:659
+msgid "Description Text"
+msgstr "متن توضیحات"
+
+#: includes/admin/class-settings-page.php:666
+msgid "Button Text"
+msgstr "متن دکمه"
+
+#: includes/admin/class-settings-page.php:673
+msgid "Success Message"
+msgstr "پیام موفقیت"
+
+#: includes/admin/class-settings-page.php:680
+msgid "Already Subscribed Message"
+msgstr "پیام قبلاً مشترک شده"
+
+#: includes/admin/class-settings-page.php:690
+msgid "Colors & Appearance"
+msgstr "رنگ‌ها و ظاهر"
+
+#: includes/admin/class-settings-page.php:694
+msgid "Button Background Color"
+msgstr "رنگ پس‌زمینه دکمه"
+
+#: includes/admin/class-settings-page.php:701
+msgid "Button Text Color"
+msgstr "رنگ متن دکمه"
+
+#: includes/admin/class-settings-page.php:708
+msgid "Label / Description Color"
+msgstr "رنگ برچسب / توضیحات"
+
+#: includes/admin/class-settings-page.php:715
+msgid "Box Background Color"
+msgstr "رنگ پس‌زمینه باکس"
+
+#: includes/admin/class-settings-page.php:722
+msgid "Button Border Radius (px)"
+msgstr "شعاع حاشیه دکمه (پیکسل)"
+
+#: includes/admin/class-settings-page.php:728
+msgid "0 = square corners, 25 = fully rounded."
+msgstr "0 = گوشه‌های مربعی، 25 = کاملا گرد."
+
+#: includes/admin/class-settings-page.php:736
+msgid "Preview"
+msgstr "پیش‌نمایش"
+
+#: includes/admin/class-settings-page.php:811
+msgid "Settings saved."
+msgstr "تنظیمات ذخیره شد."
+
+#: includes/admin/class-stats-page.php:137
+msgid "StockPulse Statistics"
+msgstr "آمار StockPulse"
+
+#: includes/admin/class-stats-page.php:147
+#: includes/admin/class-waitlist-list-table.php:136
+#: includes/admin/class-waitlist-list-table.php:227
+#: includes/frontend/class-my-account.php:113
+msgid "Active"
+msgstr "فعال"
+
+#: includes/admin/class-stats-page.php:154
+#: includes/admin/class-waitlist-list-table.php:137
+#: includes/admin/class-waitlist-list-table.php:228
+#: includes/frontend/class-my-account.php:114
+msgid "Notified"
+msgstr "مطلع‌شده"
+
+#: includes/admin/class-stats-page.php:161
+#: includes/admin/class-waitlist-list-table.php:138
+#: includes/admin/class-waitlist-list-table.php:229
+#: includes/frontend/class-my-account.php:115
+msgid "Converted"
+msgstr "تبدیل‌شده"
+
+#: includes/admin/class-stats-page.php:168
+msgid "Conversion Rate"
+msgstr "نرخ تبدیل"
+
+#: includes/admin/class-stats-page.php:175
+msgid "Today"
+msgstr "امروز"
+
+#: includes/admin/class-stats-page.php:182
+msgid "Last 7 Days"
+msgstr "۷ روز گذشته"
+
+#: includes/admin/class-stats-page.php:189
+msgid "Total"
+msgstr "مجموع"
+
+#: includes/admin/class-stats-page.php:195
+msgid "Notification Logs"
+msgstr "گزارش‌های اعلان‌ها"
+
+#: includes/admin/class-stats-page.php:201
+msgid "Total Log Records"
+msgstr "کل رکوردهای گزارش"
+
+#: includes/admin/class-stats-page.php:205
+msgid "Sent Successfully"
+msgstr "با موفقیت ارسال شد"
+
+#: includes/admin/class-stats-page.php:209
+msgid "Failed"
+msgstr "ناموفق"
+
+#: includes/admin/class-stats-page.php:214
+msgid "Oldest Record"
+msgstr "قدیمی‌ترین رکورد"
+
+#: includes/admin/class-stats-page.php:227
+msgid "Delete all notification logs older than 30 days?"
+msgstr "آیا تمام گزارش‌های اعلان قدیمی‌تر از ۳۰ روز حذف شوند؟"
+
+#: includes/admin/class-stats-page.php:228
+msgid "Delete Logs Older Than 30 Days"
+msgstr "حذف گزارش‌های قدیمی‌تر از ۳۰ روز"
+
+#: includes/admin/class-stats-page.php:236
+msgid "Delete all notification logs older than 60 days?"
+msgstr "آیا تمام گزارش‌های اعلان قدیمی‌تر از ۶۰ روز حذف شوند؟"
+
+#: includes/admin/class-stats-page.php:237
+msgid "Delete Logs Older Than 60 Days"
+msgstr "حذف گزارش‌های قدیمی‌تر از ۶۰ روز"
+
+#: includes/admin/class-stats-page.php:245
+msgid "Delete all failed notification logs?"
+msgstr "آیا تمام گزارش‌های اعلان ناموفق حذف شوند؟"
+
+#: includes/admin/class-stats-page.php:246
+msgid "Delete Failed Logs Only"
+msgstr "حذف فقط گزارش‌های ناموفق"
+
+#: includes/admin/class-stats-page.php:254
+msgid ""
+"WARNING: This will permanently delete ALL notification logs. This action cannot "
+"be undone. Continue?"
+msgstr ""
+"هشدار: این کار تمام گزارش‌های اعلان را برای همیشه حذف می‌کند. این عمل غیرقابل "
+"بازگشت است. ادامه می‌دهید؟"
+
+#: includes/admin/class-stats-page.php:255
+msgid "Delete All Logs"
+msgstr "حذف تمام گزارش‌ها"
+
+#: includes/admin/class-stats-page.php:263
+msgid "Most Demanded Products"
+msgstr "پرتقاضاترین محصولات"
+
+#: includes/admin/class-stats-page.php:270
+msgid "All Stock Statuses"
+msgstr "تمام وضعیت‌های موجودی"
+
+#: includes/admin/class-stats-page.php:272
+msgid "Out of Stock Only"
+msgstr "فقط ناموجود"
+
+#: includes/admin/class-stats-page.php:275
+msgid "In Stock Only"
+msgstr "فقط موجود"
+
+#: includes/admin/class-stats-page.php:278
+#: includes/admin/class-waitlist-list-table.php:271
+msgid "Filter"
+msgstr "فیلتر"
+
+#: includes/admin/class-stats-page.php:283
+msgid "No data available yet."
+msgstr "هنوز داده‌ای در دسترس نیست."
+
+#: includes/admin/class-stats-page.php:289
+#: includes/admin/class-waitlist-list-table.php:32
+#: includes/frontend/class-my-account.php:82
+#: includes/frontend/class-my-account.php:122
+msgid "Product"
+msgstr "محصول"
+
+#: includes/admin/class-stats-page.php:290
+#: includes/admin/class-waitlist-list-table.php:33
+#: includes/frontend/class-my-account.php:83
+#: includes/frontend/class-my-account.php:127
+msgid "Variation"
+msgstr "متغیر"
+
+#: includes/admin/class-stats-page.php:291
+msgid "Stock Status"
+msgstr "وضعیت موجودی"
+
+#: includes/admin/class-stats-page.php:292
+msgid "Total Requests"
+msgstr "تعداد کل درخواست‌ها"
+
+#: includes/admin/class-stats-page.php:293
+msgid "Active Waiting"
+msgstr "انتظار فعال"
+
+#: includes/admin/class-stats-page.php:335
+#: includes/admin/class-waitlist-list-table.php:85
+#: includes/admin/class-waitlist-list-table.php:122
+msgid "In Stock"
+msgstr "موجود"
+
+#: includes/admin/class-stats-page.php:337
+#: includes/admin/class-waitlist-list-table.php:86
+#: includes/admin/class-waitlist-list-table.php:123
+msgid "Out of Stock"
+msgstr "ناموجود"
+
+#: includes/admin/class-stats-page.php:356
+msgid "Previous"
+msgstr "قبلی"
+
+#: includes/admin/class-stats-page.php:357
+msgid "Next"
+msgstr "بعدی"
+
+#: includes/admin/class-stats-page.php:371
+#, php-format
+msgid "Page %1$d of %2$d (%3$d products)"
+msgstr "صفحه %1$d از %2$d (%3$d محصول)"
+
+#: includes/admin/class-stats-page.php:401 includes/class-core.php:328
+#: includes/class-core.php:334 includes/frontend/class-my-account.php:175
+msgid "Security check failed."
+msgstr "بررسی امنیتی با شکست مواجه شد."
+
+#: includes/admin/class-stats-page.php:413
+msgid "Log table does not exist."
+msgstr "جدول گزارش‌ها وجود ندارد."
+
+#: includes/admin/class-stats-page.php:445
+msgid "Invalid purge action."
+msgstr "اقدام پاکسازی نامعتبر است."
+
+#: includes/admin/class-stats-page.php:451
+msgid "Logs older than 30 days have been deleted."
+msgstr "گزارش‌های قدیمی‌تر از ۳۰ روز حذف شدند."
+
+#: includes/admin/class-stats-page.php:452
+msgid "Logs older than 60 days have been deleted."
+msgstr "گزارش‌های قدیمی‌تر از ۶۰ روز حذف شدند."
+
+#: includes/admin/class-stats-page.php:453
+msgid "All failed logs have been deleted."
+msgstr "تمامی گزارش‌های ناموفق حذف شدند."
+
+#: includes/admin/class-stats-page.php:454
+msgid "All notification logs have been deleted."
+msgstr "تمامی گزارش‌های اعلان حذف شدند."
+
+#: includes/admin/class-stats-page.php:460
+msgid "Logs purged."
+msgstr "گزارش‌ها پاکسازی شدند."
+
+#: includes/admin/class-stats-page.php:464
+msgid "Failed to purge logs."
+msgstr "پاکسازی گزارش‌ها با شکست مواجه شد."
+
+#: includes/admin/class-waitlist-list-table.php:31
+msgid "ID"
+msgstr "شناسه"
+
+#: includes/admin/class-waitlist-list-table.php:34
+msgid "Phone"
+msgstr "تلفن"
+
+#: includes/admin/class-waitlist-list-table.php:36
+#: includes/frontend/class-my-account.php:85
+#: includes/frontend/class-my-account.php:135
+msgid "Date"
+msgstr "تاریخ"
+
+#: includes/admin/class-waitlist-list-table.php:37
+#: includes/frontend/class-my-account.php:86
+#: includes/frontend/class-my-account.php:138
+msgid "Actions"
+msgstr "عملیات"
+
+#: includes/admin/class-waitlist-list-table.php:54
+#: includes/admin/class-waitlist-list-table.php:197
+msgid "Delete"
+msgstr "حذف"
+
+#: includes/admin/class-waitlist-list-table.php:55
+msgid "Send Notification"
+msgstr "ارسال اعلان"
+
+#: includes/admin/class-waitlist-list-table.php:78
+msgid "Deleted"
+msgstr "حذف‌شده"
+
+#: includes/admin/class-waitlist-list-table.php:139
+#: includes/admin/class-waitlist-list-table.php:230
+#: includes/frontend/class-my-account.php:116
+msgid "Cancelled"
+msgstr "لغوشده"
+
+#: includes/admin/class-waitlist-list-table.php:140
+#: includes/admin/class-waitlist-list-table.php:231
+#: includes/frontend/class-my-account.php:117
+msgid "Expired"
+msgstr "منقضی‌شده"
+
+#: includes/admin/class-waitlist-list-table.php:156
+msgid "ago"
+msgstr "قبل"
+
+#: includes/admin/class-waitlist-list-table.php:179
+msgid "Send notification to this subscriber?"
+msgstr "ارسال اعلان به این مشترک؟"
+
+#: includes/admin/class-waitlist-list-table.php:180
+#, fuzzy
+#| msgid "Send Notification"
+msgid "Send notification"
+msgstr "ارسال اعلان"
+
+#: includes/admin/class-waitlist-list-table.php:181
+msgid "Notify"
+msgstr "اطلاع‌رسانی"
+
+#: includes/admin/class-waitlist-list-table.php:195
+msgid "Are you sure you want to delete this subscription?"
+msgstr "آیا از حذف این اشتراک اطمینان دارید؟"
+
+#: includes/admin/class-waitlist-list-table.php:196
+#, fuzzy
+#| msgid "Cancel Subscription"
+msgid "Delete subscription"
+msgstr "لغو اشتراک"
+
+#: includes/admin/class-waitlist-list-table.php:224
+msgid "All Statuses"
+msgstr "تمامی وضعیت‌ها"
+
+#: includes/admin/class-waitlist-list-table.php:256
+msgid "All Categories"
+msgstr "تمامی دسته‌ها"
+
+#: includes/admin/class-waitlist-list-table.php:292
+msgid "Phone number or product name..."
+msgstr "شماره تلفن یا عنوان محصول"
+
+#: includes/admin/class-waitlist-list-table.php:433
+msgid "No subscriptions found."
+msgstr "هیچ اشتراکی یافت نشد."
+
+#: includes/admin/class-waitlist-page.php:46
+msgid "StockPulse Waitlist"
+msgstr "لیست انتظار StockPulse"
+
+#: includes/admin/class-waitlist-page.php:48
+msgid "Export CSV"
+msgstr "خروجی CSV"
+
+#: includes/admin/class-waitlist-page.php:69
+msgid "Search"
+msgstr "جستجو"
+
+#: includes/admin/class-waitlist-page.php:123
+msgid "Security check failed. Please try again."
+msgstr "بررسی امنیتی ناموفق بود. لطفاً دوباره تلاش کنید."
+
+#: includes/admin/class-waitlist-page.php:141
+msgid "Subscription deleted."
+msgstr "اشتراک حذف شد."
+
+#: includes/admin/class-waitlist-page.php:148
+#, fuzzy
+#| msgid "Failed to cancel subscription."
+msgid "Failed to delete subscription."
+msgstr "لغو اشتراک با شکست مواجه شد."
+
+#: includes/admin/class-waitlist-page.php:162
+msgid "Notification sent successfully."
+msgstr "اعلان با موفقیت ارسال شد."
+
+#: includes/admin/class-waitlist-page.php:169
+msgid "Failed to send notification."
+msgstr "ارسال اعلان با شکست مواجه شد."
+
+#: includes/admin/class-waitlist-page.php:245
+msgid "No subscriptions selected."
+msgstr "هیچ اشتراکی انتخاب نشده است."
+
+#: includes/admin/class-waitlist-page.php:265
+#, php-format
+msgid "%d subscription(s) deleted."
+msgstr "%d اشتراک حذف شد."
+
+#: includes/admin/class-waitlist-page.php:282
+#, php-format
+msgid "Notifications sent: %1$d success, %2$d failed."
+msgstr "اعلان‌های ارسالی: %1$d موفق، %2$d ناموفق."
+
+#: includes/channels/class-sms-channel.php:21
+msgid "Phone number is empty."
+msgstr "شماره تلفن خالی است."
+
+#: includes/channels/class-sms-channel.php:39
+msgid "Unknown SMS gateway."
+msgstr "درگاه پیامک ناشناخته است."
+
+#: includes/channels/class-sms-channel.php:63
+#: includes/channels/class-sms-channel.php:303
+msgid "Kavenegar API key is not configured."
+msgstr "کلید API کاوه‌نگار تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:83
+msgid "Kavenegar pattern name is not configured."
+msgstr "نام الگوی کاوه‌نگار تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:109
+msgid "Kavenegar sender number is not configured."
+msgstr "شماره فرستنده کاوه‌نگار تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:117
+msgid "Kavenegar SMS template is not configured."
+msgstr "قالب پیامک کاوه‌نگار تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:135
+#: includes/channels/class-sms-channel.php:316
+msgid "SMS.ir API key is not configured."
+msgstr "کلید API مربوط به SMS.ir تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:152
+msgid "SMS.ir template ID is not configured."
+msgstr "شناسه قالب SMS.ir تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:173
+msgid "SMS.ir sender number is not configured."
+msgstr "شماره فرستنده SMS.ir تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:178
+msgid "SMS.ir SMS template is not configured."
+msgstr "قالب پیامک SMS.ir تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:196
+#: includes/channels/class-sms-channel.php:333
+msgid "MeliPayamak username or password is not configured."
+msgstr "نام کاربری یا کلمه عبور ملی پیامک تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:213
+msgid "MeliPayamak Body ID is not configured."
+msgstr "شناسه الگوی مد نظر در ملی پیامک تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:237
+msgid "MeliPayamak sender number is not configured."
+msgstr "شماره فرستنده در ملی پیامک تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:242
+msgid "MeliPayamak SMS template is not configured."
+msgstr "قالب پیامک ملی پیامک تنظیم نشده است."
+
+#: includes/channels/class-sms-channel.php:289
+msgid "Unknown gateway."
+msgstr "درگاه ناشناخته است."
+
+#: includes/channels/class-sms-channel.php:323
+#, php-format
+msgid "SMS.ir connection successful! Credit: %s"
+msgstr "اتصال SMS.ir موفقیت‌آمیز بود! اعتبار: %s"
+
+#: includes/channels/class-sms-channel.php:340
+#, fuzzy, php-format
+#| msgid "SMS.ir connection successful! Credit: %s"
+msgid "MeliPayamak connection successful! Credit: %s"
+msgstr "اتصال SMS.ir موفقیت‌آمیز بود! اعتبار: %s"
+
+#: includes/channels/class-sms-channel.php:347
+msgid "Test Customer"
+msgstr "مشتری تستی"
+
+#: includes/channels/class-sms-channel.php:348
+msgid "Test Product"
+msgstr "محصول تستی"
+
+#: includes/channels/class-sms-channel.php:351
+msgid "Red - XL"
+msgstr "قرمز - XL"
+
+#: includes/class-core.php:428
+msgid "StockPulse Overview"
+msgstr "مرور کلی StockPulse"
+
+#: includes/class-core.php:456
+msgid "Active Subscriptions:"
+msgstr "اشتراک‌های فعال:"
+
+#: includes/class-core.php:460
+msgid "Notified:"
+msgstr "مطلع‌شده:"
+
+#: includes/class-core.php:464
+msgid "Converted:"
+msgstr "تبدیل‌شده:"
+
+#: includes/class-core.php:468
+msgid "Conversion Rate:"
+msgstr "نرخ تبدیل:"
+
+#: includes/class-core.php:472
+msgid "Total Records:"
+msgstr "کل رکوردها:"
+
+#: includes/class-core.php:478
+msgid "View Waitlist"
+msgstr "مشاهده لیست انتظار"
+
+#: includes/class-core.php:481
+msgid "View Statistics"
+msgstr "مشاهده آمار"
+
+#: includes/class-core.php:507
+msgid ""
+"WARNING: Deleting StockPulse will permanently remove ALL data including:\\n\\n• "
+"All waitlist subscriptions\\n• All notification logs\\n• All plugin settings"
+"\\n• Database tables\\n\\nThis action CANNOT be undone.\\n\\nAre you sure you "
+"want to delete StockPulse?"
+msgstr ""
+"هشدار: با حذف StockPulse تمامی داده‌ها برای همیشه حذف خواهند شد از جمله:\\n\\n• "
+"تمام اشتراک‌های لیست انتظار\\n• تمام گزارش‌های اعلان\\n• تمام تنظیمات افزونه\\n• "
+"جداول پایگاه داده\\n\\nاین عمل غیرقابل بازگشت است.\\n\\nآیا از حذف StockPulse "
+"اطمینان دارید؟"
+
+#: includes/class-notification-manager.php:111
+msgid "Invalid phone or product."
+msgstr "تلفن یا محصول نامعتبر است."
+
+#: includes/class-notification-manager.php:118
+msgid "Product not found."
+msgstr "محصول یافت نشد."
+
+#: includes/class-notification-manager.php:217
+msgid "مشتری گرامی"
+msgstr "مشتری گرامی"
+
+#: includes/class-subscription-manager.php:24
+msgid "Phone number and product are required."
+msgstr "شماره تلفن و محصول الزامی هستند."
+
+#: includes/class-subscription-manager.php:30
+msgid "Invalid phone number format."
+msgstr "فرمت شماره تلفن نامعتبر است."
+
+#: includes/class-subscription-manager.php:36
+msgid "This product is currently in stock."
+msgstr "این محصول در حال حاضر موجود است."
+
+#: includes/class-subscription-manager.php:40
+msgid "Notifications are not available for this product."
+msgstr "ارسال اعلان برای این محصول در دسترس نیست."
+
+#: includes/class-subscription-manager.php:44
+#: includes/sms-drivers/class-kavenegar-driver.php:170
+msgid "Too many requests. Please try again later."
+msgstr "درخواست‌ها بیش از حد مجاز است. لطفاً بعداً دوباره تلاش کنید."
+
+#: includes/class-subscription-manager.php:48
+msgid "You are already subscribed for this product."
+msgstr "شما قبلاً برای این محصول مشترک شده‌اید."
+
+#: includes/class-subscription-manager.php:72
+#: includes/frontend/class-frontend.php:121
+msgid "An error occurred. Please try again."
+msgstr "خطایی رخ داده است. لطفاً دوباره تلاش کنید."
+
+#: includes/class-unsubscribe-handler.php:30
+msgid "Invalid unsubscribe link."
+msgstr "لینک لغو اشتراک نامعتبر است."
+
+#: includes/class-unsubscribe-handler.php:31
+#: includes/class-unsubscribe-handler.php:48
+msgid "Unsubscribe"
+msgstr "لغو اشتراک"
+
+#: includes/class-unsubscribe-handler.php:40
+msgid "You have been successfully unsubscribed."
+msgstr "شما با موفقیت لغو اشتراک شدید."
+
+#: includes/class-unsubscribe-handler.php:41
+msgid "Unsubscribed"
+msgstr "لغو اشتراک شد"
+
+#: includes/class-unsubscribe-handler.php:47
+msgid "Invalid or expired unsubscribe link."
+msgstr "لینک لغو اشتراک نامعتبر یا منقضی شده است."
+
+#: includes/frontend/class-frontend.php:120
+msgid "Submitting..."
+msgstr "در حال ثبت..."
+
+#: includes/frontend/class-frontend.php:122
+msgid "Please enter a valid phone number."
+msgstr "لطفاً یک شماره تلفن معتبر وارد کنید."
+
+#: includes/frontend/class-frontend.php:123
+msgid "Cancelling..."
+msgstr "در حال لغو..."
+
+#: includes/frontend/class-frontend.php:124
+#: includes/frontend/class-frontend.php:177
+msgid "Your subscription has been cancelled."
+msgstr "اشتراک شما لغو شد."
+
+#: includes/frontend/class-frontend.php:125
+#: includes/frontend/class-frontend.php:283
+#: includes/frontend/class-shortcode.php:85
+msgid "Cancel Subscription"
+msgstr "لغو اشتراک"
+
+#: includes/frontend/class-frontend.php:162
+msgid "Invalid product."
+msgstr "محصول نامعتبر است."
+
+#: includes/frontend/class-frontend.php:169
+msgid "No active subscription found."
+msgstr "اشتراک فعالی یافت نشد."
+
+#: includes/frontend/class-frontend.php:182
+msgid "Failed to cancel subscription."
+msgstr "لغو اشتراک با شکست مواجه شد."
+
+#: includes/frontend/class-my-account.php:31
+msgid "My Waitlist"
+msgstr "لیست انتظار من"
+
+#: includes/frontend/class-my-account.php:44
+msgid "Please log in to view your waitlist."
+msgstr "لطفاً برای مشاهده لیست انتظار خود وارد شوید."
+
+#: includes/frontend/class-my-account.php:74
+msgid "You have no waitlist subscriptions."
+msgstr "شما هیچ اشتراکی در لیست انتظار ندارید."
+
+#: includes/frontend/class-my-account.php:150
+msgid "Are you sure you want to cancel?"
+msgstr "آیا از لغو اطمینان دارید؟"
+
+#: includes/frontend/class-my-account.php:151
+msgid "Cancel"
+msgstr "لغو"
+
+#: includes/frontend/class-my-account.php:213
+msgid "Subscription not found or already cancelled."
+msgstr "اشتراک یافت نشد یا قبلاً لغو شده است."
+
+#: includes/frontend/class-my-account.php:225
+msgid "Your subscription has been cancelled successfully."
+msgstr "اشتراک شما با موفقیت لغو شد."
+
+#: includes/frontend/class-my-account.php:227
+msgid "Failed to cancel subscription. Please try again."
+msgstr "لغو اشتراک ناموفق بود. لطفاً دوباره تلاش کنید."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:37
+msgid "SMS sent successfully via Kavenegar."
+msgstr "پیامک با موفقیت از طریق کاوه‌نگار ارسال شد."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:87
+msgid "SMS sent successfully via Kavenegar pattern."
+msgstr "پیامک با موفقیت از طریق الگوی کاوه‌نگار ارسال شد."
+
+#. translators: %s: remaining credit
+#: includes/sms-drivers/class-kavenegar-driver.php:118
+#, fuzzy, php-format
+#| msgid "Connection successful. Remaining credit: %s Rials"
+msgid "Kavenegar connection successful! Remaining credit: %s"
+msgstr "اتصال موفقیت‌آمیز بود. اعتبار باقی‌مانده: %s ریال"
+
+#: includes/sms-drivers/class-kavenegar-driver.php:124
+msgid "Failed to connect to Kavenegar."
+msgstr "اتصال به کاوه نگار ناموفق بود."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:159
+msgid "Unknown error from Kavenegar."
+msgstr "خطای ناشناخته از SMS.ir."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:164
+msgid "Invalid API key."
+msgstr "کلید API نامعتبر است."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:165
+msgid "Account is disabled."
+msgstr "حساب کاربری غیرفعال است."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:166
+msgid "Insufficient credit."
+msgstr "اعتبار ناکافی."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:167
+msgid "Invalid template name."
+msgstr "عنوان قالب معتبر نیست."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:168
+#, fuzzy
+#| msgid "Mandatory parameters are missing."
+msgid "Required parameters are missing."
+msgstr "پارامترهای الزامی وجود ندارند."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:169
+#, fuzzy
+#| msgid "Invalid phone number format."
+msgid "Invalid phone number."
+msgstr "فرمت شماره تلفن نامعتبر است."
+
+#: includes/sms-drivers/class-kavenegar-driver.php:171
+#, fuzzy
+#| msgid "Pattern is not approved."
+msgid "Template not found or not approved."
+msgstr "الگو تأیید نشده است."
+
+#: includes/sms-drivers/class-melipayamak-driver.php:59
+msgid "SMS sent successfully via MeliPayamak."
+msgstr "پیامک با موفقیت از ملی پیامک ارسال شد."
+
+#: includes/sms-drivers/class-melipayamak-driver.php:67
+msgid "Unknown error from MeliPayamak."
+msgstr "خطای ناشناخته از SMS.ir."
+
+#: includes/sms-drivers/class-melipayamak-driver.php:112
+msgid "SMS sent successfully via MeliPayamak pattern."
+msgstr "پیامک با موفقیت از طریق الگوی ملی پیامک ارسال شد."
+
+#: includes/sms-drivers/class-melipayamak-driver.php:120
+msgid "Failed to send SMS via MeliPayamak pattern."
+msgstr "ارسال پیامک از طریق الگوی ملی پیامک ناموفق بود."
+
+#: includes/sms-drivers/class-melipayamak-driver.php:156
+#: includes/sms-drivers/class-smsir-driver.php:142
+msgid "Connection successful."
+msgstr "اتصال موفقیت‌آمیز بود."
+
+#: includes/sms-drivers/class-melipayamak-driver.php:164
+#, fuzzy
+#| msgid "Failed to get credit."
+msgid "Failed to get credit. Check username/password."
+msgstr "دریافت اعتبار با شکست مواجه شد."
+
+#: includes/sms-drivers/class-smsir-driver.php:50
+msgid "SMS sent successfully."
+msgstr "پیامک با موفقیت ارسال شد."
+
+#: includes/sms-drivers/class-smsir-driver.php:54
+#: includes/sms-drivers/class-smsir-driver.php:110
+msgid "Unknown error from SMS.ir"
+msgstr "خطای ناشناخته از SMS.ir"
+
+#: includes/sms-drivers/class-smsir-driver.php:106
+msgid "SMS sent successfully via template."
+msgstr "پیامک با موفقیت از طریق قالب ارسال شد."
+
+#: includes/sms-drivers/class-smsir-driver.php:149
+msgid "Failed to get credit."
+msgstr "دریافت اعتبار با شکست مواجه شد."
+
+#: stockpulse.php:97 stockpulse.php:173 stockpulse.php:250
+msgid "Activate WooCommerce"
+msgstr "فعال‌سازی ووکامرس"
+
+#: stockpulse.php:100 stockpulse.php:176 stockpulse.php:253
+msgid "Install WooCommerce"
+msgstr "نصب ووکامرس"
+
+#: stockpulse.php:111
+msgid "StockPulse requires WooCommerce to be installed and active."
+msgstr "StockPulse نیازمند نصب و فعال بودن ووکامرس است."
+
+#: stockpulse.php:182 stockpulse.php:259
+msgid "StockPulse:"
+msgstr "StockPulse:"
+
+#: stockpulse.php:183
+msgid ""
+"This plugin cannot function because WooCommerce is not active. Please install "
+"and activate WooCommerce first."
+msgstr ""
+"این افزونه نمی‌تواند کار کند زیرا ووکامرس فعال نیست. لطفاً ابتدا ووکامرس را نصب و "
+"فعال کنید."
+
+#: stockpulse.php:260
+msgid ""
+"WooCommerce is required but not active. StockPulse is currently non-functional."
+msgstr "ووکامرس مورد نیاز است اما فعال نیست. StockPulse در حال حاضر کار نمی‌کند."
+
+#: stockpulse.php:284
+msgid ""
+"Warning: StockPulse depends on WooCommerce.\n"
+"\n"
+"If you deactivate WooCommerce, StockPulse will become non-functional.\n"
+"\n"
+"Your StockPulse data (subscriptions, settings) will NOT be deleted and will be "
+"available when you reactivate WooCommerce.\n"
+"\n"
+"Continue?"
+msgstr ""
+"هشدار: StockPulse به ووکامرس وابسته است.\n"
+"\n"
+"اگر ووکامرس را غیرفعال کنید، عملکرد افزونه متوقف خواهد شد.\n"
+"\n"
+"داده‌های StockPulse شما (اشتراک‌ها، تنظیمات) حذف نخواهند شد و در صورت فعال‌سازی "
+"مجدد ووکامرس در دسترس خواهند بود.\n"
+"\n"
+"ادامه می‌دهید؟"
+
+#: stockpulse.php:325
+msgid ""
+"WARNING: Deleting StockPulse will permanently remove ALL data including:\n"
+"\n"
+"- All waitlist subscriptions\n"
+"- All notification logs\n"
+"- All plugin settings\n"
+"- Database tables\n"
+"\n"
+"This action CANNOT be undone.\n"
+"\n"
+"Are you sure you want to delete StockPulse?"
+msgstr ""
+"هشدار: با حذف StockPulse تمام داده‌ها برای همیشه پاک خواهند شد، از جمله:\n"
+"\n"
+"- تمام اشتراک‌های لیست انتظار\n"
+"- تمام گزارش‌های اعلان\n"
+"- تمام تنظیمات افزونه\n"
+"- جداول پایگاه داده\n"
+"\n"
+"این عمل غیرقابل بازگشت است.\n"
+"\n"
+"آیا از حذف StockPulse اطمینان دارید؟"
+
+#: templates/notify-form.php:64
+msgid "09xxxxxxxxx"
+msgstr "09xxxxxxxxx"
+
+#. Plugin URI of the plugin/theme
+msgid "https://example.com/stockpulse"
+msgstr "https://example.com/stockpulse"
+
+#. Description of the plugin/theme
+msgid ""
+"WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock "
+"products become available."
+msgstr ""
+"مطلع‌کننده موجودی ووکامرس — به مشتریان از طریق پیامک اطلاع دهید که محصولات "
+"ناموجود دوباره موجود شده‌اند."
+
+#. Author of the plugin/theme
+msgid "Hamed Takmil (aka silvercover)"
+msgstr "حامد تکمیل (silvercover)"
+
+#. Author URI of the plugin/theme
+msgid "https://silvercover.ir"
+msgstr ""
+
+#~ msgid "No products found."
+#~ msgstr "هیچ محصولی یافت نشد."
+
+#~ msgid "Invalid subscription."
+#~ msgstr "اشتراک نامعتبر است."
+
+#~ msgid "All Products"
+#~ msgstr "تمامی محصولات"
+
+#~ msgid "Search Phone"
+#~ msgstr "جستجوی تلفن"
+
+#~ msgid "Kavenegar library not found."
+#~ msgstr "کتابخانه کاوه‌نگار یافت نشد."
+
+#~ msgid "Kavenegar connection successful! API key is valid."
+#~ msgstr "اتصال کاوه‌نگار موفقیت‌آمیز بود! کلید API معتبر است."
+
+#~ msgid "Kavenegar connection failed. Please check your API key."
+#~ msgstr "اتصال کاوه‌نگار با شکست مواجه شد. لطفاً کلید API خود را بررسی کنید."
+
+#~ msgid "API key is empty. Please enter your Kavenegar API key first."
+#~ msgstr "کلید API خالی است. لطفاً ابتدا کلید API کاوه‌نگار خود را وارد کنید."
+
+#~ msgid "Invalid JSON response from Kavenegar."
+#~ msgstr "پاسخ JSON نامعتبر از کاوه‌نگار."
+
+#~ msgid "Unknown error."
+#~ msgstr "خطای ناشناخته."
+
+#~ msgid "API key expired."
+#~ msgstr "کلید API منقضی شده است."
+
+#~ msgid "Server error. Please try again later."
+#~ msgstr "خطای سرور. لطفاً بعداً دوباره تلاش کنید."
+
+#~ msgid "Invalid sender number."
+#~ msgstr "شماره فرستنده نامعتبر است."
+
+#~ msgid "Sender number not found."
+#~ msgstr "شماره فرستنده یافت نشد."
+
+#~ msgid "Message length exceeds limit."
+#~ msgstr "طول پیام از حد مجاز بیشتر است."
+
+#~ msgid "Receptor count exceeds limit."
+#~ msgstr "تعداد گیرندگان از حد مجاز بیشتر است."
+
+#~ msgid "Sender number is blocked."
+#~ msgstr "شماره فرستنده مسدود شده است."
+
+#~ msgid "Message text is empty."
+#~ msgstr "متن پیام خالی است."
+
+#~ msgid "Pattern not found."
+#~ msgstr "الگو یافت نشد."
+
+#~ msgid "Pattern tokens do not match."
+#~ msgstr "توکن‌های الگو مطابقت ندارند."
+
+#~ msgid "Pattern is disabled."
+#~ msgstr "الگو غیرفعال است."
+
+#~ msgid "SMS sending is not allowed at this time."
+#~ msgstr "در حال حاضر ارسال پیامک مجاز نیست."
+
+#~ msgid "Receptor is blacklisted."
+#~ msgstr "گیرنده در لیست سیاه قرار دارد."
+
+#~ msgid "StockPulse Team"
+#~ msgstr "تیم StockPulse"
+
+#~ msgid "https://example.com"
+#~ msgstr "https://example.com"

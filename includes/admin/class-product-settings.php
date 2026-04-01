@@ -1,0 +1,31 @@
+<?php
+
+namespace StockPulse\Admin;
+
+if ( ! defined( 'ABSPATH' ) ) {
+    exit;
+}
+
+class ProductSettings {
+
+    public function init(): void {
+        add_action( 'woocommerce_product_options_inventory_product_data', [ $this, 'render_product_field' ] );
+        add_action( 'woocommerce_process_product_meta', [ $this, 'save_product_field' ] );
+    }
+
+    public function render_product_field(): void {
+        global $post;
+
+        woocommerce_wp_checkbox( [
+            'id'          => '_stockpulse_disabled',
+            'label'       => __( 'Disable StockPulse', 'stockpulse' ),
+            'description' => __( 'Disable "Notify Me" button for this product.', 'stockpulse' ),
+            'value'       => get_post_meta( $post->ID, '_stockpulse_disabled', true ),
+        ] );
+    }
+
+    public function save_product_field( int $post_id ): void {
+        $value = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
+        update_post_meta( $post_id, '_stockpulse_disabled', $value );
+    }
+}
