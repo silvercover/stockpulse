@@ -195,14 +195,14 @@ class SettingsPage
         $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
 
         // Kavenegar settings
-        $kav_api_key      = get_option('stockpulse_kavenegar_api_key', '');
+        $kav_api_key      = '';
         $kav_sender       = get_option('stockpulse_kavenegar_sender', '');
         $kav_send_mode    = get_option('stockpulse_kavenegar_send_mode', 'pattern');
         $kav_pattern_name = get_option('stockpulse_kavenegar_pattern_name', '');
         $kav_template     = get_option('stockpulse_kavenegar_template', '');
 
         // SMS.ir settings
-        $smsir_api_key     = get_option('stockpulse_smsir_api_key', '');
+        $smsir_api_key     = '';
         $smsir_sender      = get_option('stockpulse_smsir_sender', '');
         $smsir_send_mode   = get_option('stockpulse_smsir_send_mode', 'pattern');
         $smsir_template_id = get_option('stockpulse_smsir_template_id', '');
@@ -232,7 +232,7 @@ class SettingsPage
                 <tr>
                     <th scope="row"><?php esc_html_e('API Key', 'stockpulse'); ?></th>
                     <td>
-                        <input type="text" name="stockpulse_kavenegar_api_key"
+                        <input type="password" autocomplete="new-password" name="stockpulse_kavenegar_api_key"
                             value="<?php echo esc_attr($kav_api_key); ?>"
                             class="regular-text" dir="ltr" autocomplete="off">
                         <p class="description">
@@ -308,7 +308,7 @@ class SettingsPage
                 <tr>
                     <th scope="row"><?php esc_html_e('API Key', 'stockpulse'); ?></th>
                     <td>
-                        <input type="text" name="stockpulse_smsir_api_key"
+                        <input type="password" autocomplete="new-password" name="stockpulse_smsir_api_key"
                             value="<?php echo esc_attr($smsir_api_key); ?>"
                             class="regular-text" dir="ltr" autocomplete="off">
                         <p class="description">
@@ -386,8 +386,8 @@ class SettingsPage
          MeliPayamak Settings
          ============================================ -->
         <?php
-        $meli_username = get_option('stockpulse_melipayamak_username', '');
-        $meli_password = get_option('stockpulse_melipayamak_password', '');
+        $meli_username = '';
+        $meli_password = '';
         $meli_sender   = get_option('stockpulse_melipayamak_sender', '');
         $meli_mode     = get_option('stockpulse_melipayamak_send_mode', 'pattern');
         $meli_body_id  = get_option('stockpulse_melipayamak_body_id', '');
@@ -901,7 +901,9 @@ class SettingsPage
             if (isset($_POST[$key])) {
                 $value = sanitize_text_field(wp_unslash($_POST[$key]));
             }
-            update_option($key, $value);
+            if (\StockPulse\Secrets::sensitive($key)) {
+                if ($value !== '' && ! \StockPulse\Secrets::save($key, $value)) { add_settings_error('stockpulse','secret_save_failed','Could not encrypt or save SMS credentials.','error'); }
+            } else { update_option($key, $value); }
         }
 
         $kav_allowed_modes = array('pattern', 'plain');
@@ -932,7 +934,9 @@ class SettingsPage
             if (isset($_POST[$key])) {
                 $value = sanitize_text_field(wp_unslash($_POST[$key]));
             }
-            update_option($key, $value);
+            if (\StockPulse\Secrets::sensitive($key)) {
+                if ($value !== '' && ! \StockPulse\Secrets::save($key, $value)) { add_settings_error('stockpulse','secret_save_failed','Could not encrypt or save SMS credentials.','error'); }
+            } else { update_option($key, $value); }
         }
 
         $smsir_allowed_modes = array('pattern', 'plain');
@@ -963,14 +967,16 @@ class SettingsPage
             if (isset($_POST[$key])) {
                 $value = sanitize_text_field(wp_unslash($_POST[$key]));
             }
-            update_option($key, $value);
+            if (\StockPulse\Secrets::sensitive($key)) {
+                if ($value !== '' && ! \StockPulse\Secrets::save($key, $value)) { add_settings_error('stockpulse','secret_save_failed','Could not encrypt or save SMS credentials.','error'); }
+            } else { update_option($key, $value); }
         }
 
         // Password — only update if not empty (preserve existing)
         if (isset($_POST['stockpulse_melipayamak_password'])) {
             $password = sanitize_text_field(wp_unslash($_POST['stockpulse_melipayamak_password']));
             if (! empty($password)) {
-                update_option('stockpulse_melipayamak_password', $password);
+                if (! \StockPulse\Secrets::save('stockpulse_melipayamak_password', $password)) { add_settings_error('stockpulse','secret_save_failed','Could not encrypt or save SMS credentials.','error'); }
             }
         }
 

@@ -23,6 +23,7 @@ $wpdb->query(
 // Clear any scheduled Action Scheduler actions
 if ( function_exists( 'as_unschedule_all_actions' ) ) {
     as_unschedule_all_actions( 'stockpulse_send_batch_notifications' );
+            as_unschedule_all_actions( 'stockpulse_continue_notifications' );
     as_unschedule_all_actions( 'stockpulse_cleanup_expired' );
 }
 

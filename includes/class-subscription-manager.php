@@ -19,6 +19,10 @@ class SubscriptionManager {
         $product_id   = absint( $data['product_id'] ?? 0 );
         $variation_id = absint( $data['variation_id'] ?? 0 );
         $ip_address   = $this->get_client_ip();
+        $visibility = get_option( 'stockpulse_user_visibility', 'both' );
+        if ( get_option( 'stockpulse_enabled', 'yes' ) !== 'yes' || ( $visibility === 'logged_in' && ! is_user_logged_in() ) || ( $visibility === 'guest' && is_user_logged_in() ) ) {
+            return array( 'success' => false, 'message' => __( 'Notifications are not available for this product.', 'stockpulse' ) );
+        }
 
         if ( empty( $phone ) || $product_id <= 0 ) {
             return array( 'success' => false, 'message' => __( 'Phone number and product are required.', 'stockpulse' ) );
@@ -31,8 +35,12 @@ class SubscriptionManager {
         }
 
         // Security: verify product is actually out of stock
+        $parent = wc_get_product( $product_id );
         $product = wc_get_product( $variation_id ?: $product_id );
-        if ( $product && $product->is_in_stock() ) {
+        if ( ! $parent || ! $product || $parent->get_status() !== 'publish' || $parent->is_type( 'variation' ) || post_password_required( $product_id ) || $product->get_status() !== 'publish' || ( $variation_id && ( ! $parent->is_type( 'variable' ) || ! $product->is_type( 'variation' ) || $product->get_parent_id() !== $product_id ) ) || ( ! $variation_id && $parent->is_type( 'variable' ) ) ) {
+            return array( 'success' => false, 'message' => __( 'Invalid product.', 'stockpulse' ) );
+        }
+        if ( $product->is_in_stock() ) {
             return array( 'success' => false, 'message' => __( 'This product is currently in stock.', 'stockpulse' ) );
         }
 
@@ -44,7 +52,7 @@ class SubscriptionManager {
             return array( 'success' => false, 'message' => __( 'Too many requests. Please try again later.', 'stockpulse' ) );
         }
 
-        if ( $this->subscription_exists( $phone, $product_id, $variation_id ) ) {
+        if ( $this->find_active_subscription_id( $product_id, $variation_id ) || $this->subscription_exists( $phone, $product_id, $variation_id ) ) {
             return array( 'success' => false, 'message' => __( 'You are already subscribed for this product.', 'stockpulse' ) );
         }
 
@@ -53,6 +61,7 @@ class SubscriptionManager {
 
         $user_id = is_user_logged_in() ? get_current_user_id() : null;
 
+        $token = $user_id ? '' : bin2hex( random_bytes( 32 ) );
         $inserted = $wpdb->insert(
             $table,
             array(
@@ -63,9 +72,10 @@ class SubscriptionManager {
                 'channel'      => 'sms',
                 'status'       => 'active',
                 'ip_address'   => $ip_address,
+                'owner_hash'   => $token ? hash( 'sha256', $token ) : null,
                 'created_at'   => current_time( 'mysql', true ),
             ),
-            array( '%d', '%d', '%d', '%s', '%s', '%s', '%s', '%s' )
+            array( '%d', '%d', '%d', '%s', '%s', '%s', '%s', '%s', '%s' )
         );
 
         if ( $inserted === false ) {
@@ -74,7 +84,7 @@ class SubscriptionManager {
 
         $subscription_id = $wpdb->insert_id;
 
-        $this->set_subscription_cookie( $product_id, $variation_id );
+        if ( $token ) { $this->set_subscription_cookie( $product_id, $variation_id, $token ); }
 
         do_action( 'stockpulse_subscription_created', $subscription_id, $product_id, $variation_id, $phone );
 
@@ -90,88 +100,9 @@ class SubscriptionManager {
      * Check if user has active subscription — cookie verified against DB.
      */
     public function has_active_subscription( int $product_id, int $variation_id = 0 ): array {
-        if ( is_user_logged_in() ) {
-            $user_id = get_current_user_id();
-            $phone   = $this->find_active_phone_by_user( $user_id, $product_id, $variation_id );
-
-            if ( $phone ) {
-                $this->set_subscription_cookie( $product_id, $variation_id );
-                return array( 'subscribed' => true, 'phone' => $phone );
-            }
-
-            $billing_phone = get_user_meta( $user_id, 'billing_phone', true );
-            if ( ! empty( $billing_phone ) ) {
-                $normalized = $this->normalize_phone( $billing_phone );
-                if ( $this->subscription_exists( $normalized, $product_id, $variation_id ) ) {
-                    $this->set_subscription_cookie( $product_id, $variation_id );
-                    return array( 'subscribed' => true, 'phone' => $normalized );
-                }
-            }
-        }
-
-        if ( $this->has_subscription_cookie( $product_id, $variation_id ) ) {
-            $db_confirmed = $this->verify_cookie_against_db( $product_id, $variation_id );
-
-            if ( $db_confirmed ) {
-                return array( 'subscribed' => true, 'phone' => '' );
-            }
-
-            $this->remove_subscription_cookie( $product_id, $variation_id );
-        }
-
-        return array( 'subscribed' => false, 'phone' => '' );
-    }
-
-    /**
-     * FIX: Fully parameterized query — no string concatenation.
-     */
-    private function verify_cookie_against_db( int $product_id, int $variation_id ): bool {
-        global $wpdb;
-        $table = Database::get_subscriptions_table();
-
-        if ( is_user_logged_in() ) {
-            $user_id = get_current_user_id();
-
-            if ( $variation_id > 0 ) {
-                $count = $wpdb->get_var( $wpdb->prepare(
-                    "SELECT COUNT(*) FROM {$table}
-                     WHERE user_id = %d AND product_id = %d AND variation_id = %d AND status = 'active'",
-                    $user_id,
-                    $product_id,
-                    $variation_id
-                ) );
-            } else {
-                $count = $wpdb->get_var( $wpdb->prepare(
-                    "SELECT COUNT(*) FROM {$table}
-                     WHERE user_id = %d AND product_id = %d AND (variation_id IS NULL OR variation_id = 0) AND status = 'active'",
-                    $user_id,
-                    $product_id
-                ) );
-            }
-
-            return (int) $count > 0;
-        }
-
-        $ip = $this->get_client_ip();
-
-        if ( $variation_id > 0 ) {
-            $count = $wpdb->get_var( $wpdb->prepare(
-                "SELECT COUNT(*) FROM {$table}
-                 WHERE ip_address = %s AND product_id = %d AND variation_id = %d AND status = 'active'",
-                $ip,
-                $product_id,
-                $variation_id
-            ) );
-        } else {
-            $count = $wpdb->get_var( $wpdb->prepare(
-                "SELECT COUNT(*) FROM {$table}
-                 WHERE ip_address = %s AND product_id = %d AND (variation_id IS NULL OR variation_id = 0) AND status = 'active'",
-                $ip,
-                $product_id
-            ) );
-        }
-
-        return (int) $count > 0;
+        $id = $this->find_active_subscription_id( $product_id, $variation_id );
+        $phone = is_user_logged_in() ? $this->find_active_phone_by_user( get_current_user_id(), $product_id, $variation_id ) : '';
+        return array( 'subscribed' => (bool) $id, 'phone' => $phone ?: '' );
     }
 
     /**
@@ -235,32 +166,10 @@ class SubscriptionManager {
     /**
      * FIX: Fully parameterized query.
      */
-    public function get_active_subscriptions_for_product( int $product_id, int $variation_id = 0 ): array {
+    public function get_active_subscriptions_for_product( int $product_id, int $variation_id = 0, int $limit = 50, int $after = 0 ): array {
         global $wpdb;
         $table = Database::get_subscriptions_table();
-
-        if ( $variation_id > 0 ) {
-            return $wpdb->get_results(
-                $wpdb->prepare(
-                    "SELECT * FROM {$table}
-                     WHERE product_id = %d AND variation_id = %d AND status = 'active'
-                     ORDER BY created_at ASC",
-                    $product_id,
-                    $variation_id
-                ),
-                ARRAY_A
-            );
-        }
-
-        return $wpdb->get_results(
-            $wpdb->prepare(
-                "SELECT * FROM {$table}
-                 WHERE product_id = %d AND status = 'active'
-                 ORDER BY created_at ASC",
-                $product_id
-            ),
-            ARRAY_A
-        );
+        return $wpdb->get_results( $wpdb->prepare( "SELECT * FROM {$table} WHERE product_id = %d AND COALESCE(variation_id,0) = %d AND status = 'active' AND id > %d ORDER BY id ASC LIMIT %d", $product_id, $variation_id, $after, max(1,min(100,$limit)) ), ARRAY_A ) ?: array();
     }
 
     public function update_status( int $subscription_id, string $status ): bool {
@@ -306,135 +215,14 @@ class SubscriptionManager {
     public function find_active_subscription_id( int $product_id, int $variation_id = 0, string $phone = '' ): ?int {
         global $wpdb;
         $table = Database::get_subscriptions_table();
-
-        // 1. By logged-in user
         if ( is_user_logged_in() ) {
-            $user_id = get_current_user_id();
-
-            if ( $variation_id > 0 ) {
-                $id = $wpdb->get_var( $wpdb->prepare(
-                    "SELECT id FROM {$table}
-                     WHERE user_id = %d AND product_id = %d AND variation_id = %d AND status = 'active'
-                     LIMIT 1",
-                    $user_id,
-                    $product_id,
-                    $variation_id
-                ) );
-            } else {
-                $id = $wpdb->get_var( $wpdb->prepare(
-                    "SELECT id FROM {$table}
-                     WHERE user_id = %d AND product_id = %d AND (variation_id IS NULL OR variation_id = 0) AND status = 'active'
-                     LIMIT 1",
-                    $user_id,
-                    $product_id
-                ) );
-            }
-
-            if ( $id ) {
-                return (int) $id;
-            }
-
-            // Also try billing phone
-            $billing_phone = get_user_meta( $user_id, 'billing_phone', true );
-            if ( ! empty( $billing_phone ) ) {
-                $normalized = $this->normalize_phone( $billing_phone );
-                $id = $this->find_subscription_id_by_phone( $normalized, $product_id, $variation_id );
-                if ( $id ) {
-                    return $id;
-                }
-            }
-        }
-
-        // 2. By provided phone
-        if ( ! empty( $phone ) ) {
-            $normalized = $this->normalize_phone( $phone );
-            $id = $this->find_subscription_id_by_phone( $normalized, $product_id, $variation_id );
-            if ( $id ) {
-                // Security: verify ownership by IP for guests
-                if ( ! is_user_logged_in() ) {
-                    $ip = $this->get_client_ip();
-                    $verified = $this->verify_subscription_ownership( (int) $id, $ip );
-                    if ( ! $verified ) {
-                        return null;
-                    }
-                }
-                return $id;
-            }
-        }
-
-        // 3. By IP address (for guests with cookie)
-        if ( ! is_user_logged_in() ) {
-            $ip = $this->get_client_ip();
-
-            if ( $variation_id > 0 ) {
-                $id = $wpdb->get_var( $wpdb->prepare(
-                    "SELECT id FROM {$table}
-                     WHERE ip_address = %s AND product_id = %d AND variation_id = %d AND status = 'active'
-                     LIMIT 1",
-                    $ip,
-                    $product_id,
-                    $variation_id
-                ) );
-            } else {
-                $id = $wpdb->get_var( $wpdb->prepare(
-                    "SELECT id FROM {$table}
-                     WHERE ip_address = %s AND product_id = %d AND (variation_id IS NULL OR variation_id = 0) AND status = 'active'
-                     LIMIT 1",
-                    $ip,
-                    $product_id
-                ) );
-            }
-
-            return $id ? (int) $id : null;
-        }
-
-        return null;
-    }
-
-    /**
-     * FIX: Fully parameterized query.
-     */
-    private function find_subscription_id_by_phone( string $phone, int $product_id, int $variation_id ): ?int {
-        global $wpdb;
-        $table = Database::get_subscriptions_table();
-
-        if ( $variation_id > 0 ) {
-            $id = $wpdb->get_var( $wpdb->prepare(
-                "SELECT id FROM {$table}
-                 WHERE phone = %s AND product_id = %d AND variation_id = %d AND status = 'active'
-                 LIMIT 1",
-                $phone,
-                $product_id,
-                $variation_id
-            ) );
+            $id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE user_id = %d AND product_id = %d AND COALESCE(variation_id,0) = %d AND status = 'active' LIMIT 1", get_current_user_id(), $product_id, $variation_id ) );
         } else {
-            $id = $wpdb->get_var( $wpdb->prepare(
-                "SELECT id FROM {$table}
-                 WHERE phone = %s AND product_id = %d AND (variation_id IS NULL OR variation_id = 0) AND status = 'active'
-                 LIMIT 1",
-                $phone,
-                $product_id
-            ) );
+            $token = $this->parse_subscription_cookie()[ $product_id . '_' . $variation_id ] ?? '';
+            if ( ! $token ) { return null; }
+            $id = $wpdb->get_var( $wpdb->prepare( "SELECT id FROM {$table} WHERE (user_id IS NULL OR user_id = 0) AND owner_hash = %s AND product_id = %d AND COALESCE(variation_id,0) = %d AND status = 'active' LIMIT 1", hash( 'sha256', $token ), $product_id, $variation_id ) );
         }
-
         return $id ? (int) $id : null;
-    }
-
-    /**
-     * NEW: Verify that a subscription belongs to the given IP address.
-     * Prevents guests from cancelling other guests' subscriptions behind shared IP.
-     */
-    private function verify_subscription_ownership( int $subscription_id, string $ip ): bool {
-        global $wpdb;
-        $table = Database::get_subscriptions_table();
-
-        $count = $wpdb->get_var( $wpdb->prepare(
-            "SELECT COUNT(*) FROM {$table} WHERE id = %d AND ip_address = %s",
-            $subscription_id,
-            $ip
-        ) );
-
-        return (int) $count > 0;
     }
 
     public function generate_unsubscribe_token( int $subscription_id ): string {
@@ -547,69 +335,27 @@ class SubscriptionManager {
     /**
      * Set a cookie to remember subscription for guests.
      */
-    public function set_subscription_cookie( int $product_id, int $variation_id ): void {
-        $cookie_name = 'stockpulse_subscriptions';
-        $existing    = $this->parse_subscription_cookie();
+    public function set_subscription_cookie( int $product_id, int $variation_id, string $token ): void {
+        $existing = $this->parse_subscription_cookie();
+        $existing[ $product_id . '_' . $variation_id ] = $token;
+        $this->write_owner_cookie( array_slice( $existing, -30, null, true ) );
+    }
 
-        $key = $product_id . '_' . $variation_id;
-
-        if ( ! in_array( $key, $existing, true ) ) {
-            $existing[] = $key;
+    private function write_owner_cookie( array $existing ): void {
+        $value = wp_json_encode( $existing );
+        if ( ! headers_sent() ) {
+            setcookie( 'stockpulse_owners', $value, array( 'expires' => time() + 90 * DAY_IN_SECONDS, 'path' => COOKIEPATH ?: '/', 'domain' => COOKIE_DOMAIN ?: '', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ) );
         }
-
-        if ( count( $existing ) > 50 ) {
-            $existing = array_slice( $existing, -50 );
-        }
-
-        $expire = time() + ( 90 * DAY_IN_SECONDS );
-
-        setcookie(
-            $cookie_name,
-            wp_json_encode( $existing ),
-            $expire,
-            COOKIEPATH,
-            COOKIE_DOMAIN,
-            is_ssl(),
-            true
-        );
-
-        $_COOKIE[ $cookie_name ] = wp_json_encode( $existing );
+        $_COOKIE['stockpulse_owners'] = $value;
     }
 
     /**
      * Remove a specific product/variation from the subscription cookie.
      */
     public function remove_subscription_cookie( int $product_id, int $variation_id ): void {
-        $cookie_name = 'stockpulse_subscriptions';
-        $existing    = $this->parse_subscription_cookie();
-
-        $key      = $product_id . '_' . $variation_id;
-        $existing = array_values( array_filter( $existing, function ( $item ) use ( $key ) {
-            return $item !== $key;
-        } ) );
-
-        $expire = time() + ( 90 * DAY_IN_SECONDS );
-
-        setcookie(
-            $cookie_name,
-            wp_json_encode( $existing ),
-            $expire,
-            COOKIEPATH,
-            COOKIE_DOMAIN,
-            is_ssl(),
-            true
-        );
-
-        $_COOKIE[ $cookie_name ] = wp_json_encode( $existing );
-    }
-
-    /**
-     * Check if cookie indicates subscription exists.
-     */
-    private function has_subscription_cookie( int $product_id, int $variation_id ): bool {
         $existing = $this->parse_subscription_cookie();
-        $key      = $product_id . '_' . $variation_id;
-        return in_array( $key, $existing, true );
+        unset( $existing[ $product_id . '_' . $variation_id ] );
+        $this->write_owner_cookie( $existing );
     }
 
     /**
@@ -617,33 +363,13 @@ class SubscriptionManager {
      * Prevents cookie manipulation from causing issues.
      */
     private function parse_subscription_cookie(): array {
-        $cookie_name = 'stockpulse_subscriptions';
-
-        if ( ! isset( $_COOKIE[ $cookie_name ] ) ) {
-            return array();
+        $raw = $_COOKIE['stockpulse_owners'] ?? '';
+        if ( ! is_string( $raw ) || strlen( $raw ) > 4096 ) { return array(); }
+        $decoded = json_decode( wp_unslash( $raw ), true );
+        $valid = array();
+        foreach ( is_array( $decoded ) ? $decoded : array() as $key => $token ) {
+            if ( preg_match( '/^\d+_\d+$/D', (string) $key ) && is_string( $token ) && preg_match( '/^[a-f0-9]{64}$/D', $token ) ) { $valid[$key] = $token; }
         }
-
-        $raw = sanitize_text_field( wp_unslash( $_COOKIE[ $cookie_name ] ) );
-
-        $decoded = json_decode( $raw, true );
-
-        if ( ! is_array( $decoded ) ) {
-            return array();
-        }
-
-        // Strict validation: only allow "number_number" format
-        $validated = array();
-        foreach ( $decoded as $item ) {
-            if ( is_string( $item ) && preg_match( '/^\d+_\d+$/', $item ) ) {
-                $validated[] = $item;
-            }
-        }
-
-        // Limit to prevent abuse
-        if ( count( $validated ) > 50 ) {
-            $validated = array_slice( $validated, -50 );
-        }
-
-        return $validated;
+        return array_slice( $valid, -30, null, true );
     }
 }

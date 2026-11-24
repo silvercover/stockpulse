@@ -15,33 +15,25 @@ class NotificationManager {
      * @param int $variation_id
      * @return array [ 'success' => int, 'failed' => int ]
      */
-    public function notify_subscribers( int $product_id, int $variation_id = 0 ): array {
-        $manager       = new SubscriptionManager();
-        $subscriptions = $manager->get_active_subscriptions_for_product( $product_id, $variation_id );
-
-        if ( empty( $subscriptions ) ) {
-            return array( 'success' => 0, 'failed' => 0 );
+    public function notify_subscribers( int $product_id, int $variation_id = 0, int $after = 0 ): array {
+        $manager = new SubscriptionManager();
+        $size = max(1,min(20,absint(get_option('stockpulse_batch_size',50))));
+        $subscriptions = $manager->get_active_subscriptions_for_product($product_id,$variation_id,$size,$after);
+        $result = array('success'=>0,'failed'=>0);
+        foreach ($subscriptions as $subscription) {
+            $after = (int) $subscription['id'];
+            if ($this->notify_single($after)) { $result['success']++; }
+            else { $result['failed']++; }
         }
-
-        $batch_size = absint( get_option( 'stockpulse_batch_size', 50 ) );
-        $batches    = array_chunk( $subscriptions, $batch_size );
-        $result     = array( 'success' => 0, 'failed' => 0 );
-
-        foreach ( $batches as $batch ) {
-            foreach ( $batch as $subscription ) {
-                $sent = $this->send_notification( $subscription );
-
-                if ( $sent ) {
-                    $result['success']++;
-                    $this->after_notification_sent( $subscription, $manager );
-                } else {
-                    $result['failed']++;
-                }
+        if (count($subscriptions)===$size) {
+            $args = array($product_id,$variation_id,$after);
+            if (function_exists('as_enqueue_async_action')) {
+                as_enqueue_async_action('stockpulse_continue_notifications',$args,'stockpulse',true);
+            } elseif (!wp_next_scheduled('stockpulse_continue_notifications',$args)) {
+                wp_schedule_single_event(time()+10,'stockpulse_continue_notifications',$args);
             }
         }
-
-        do_action( 'stockpulse_batch_notifications_complete', $product_id, $variation_id, $result );
-
+        do_action('stockpulse_batch_notifications_complete',$product_id,$variation_id,$result);
         return $result;
     }
 
@@ -54,23 +46,22 @@ class NotificationManager {
     public function notify_single( int $subscription_id ): bool {
         global $wpdb;
         $table = Database::get_subscriptions_table();
-
-        $subscription = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM {$table} WHERE id = %d", $subscription_id ),
-            ARRAY_A
-        );
-
-        if ( ! $subscription ) {
+        $claim = bin2hex(random_bytes(32));
+        // Atomic compare-and-set. A claim survives crashes and ambiguous gateway responses.
+        if (1 !== $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=%s, notified_at=NULL WHERE id=%d AND status='active' AND send_claim IS NULL",$claim,$subscription_id))) { return false; }
+        $subscription = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id=%d AND send_claim=%s AND status='active'",$subscription_id,$claim),ARRAY_A);
+        if (!$subscription) { return false; }
+        $product = wc_get_product((int)($subscription['variation_id'] ?: $subscription['product_id']));
+        if (!$product || !$product->is_in_stock()) {
+            // No external request was made; safe to release.
+            $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=NULL WHERE id=%d AND send_claim=%s",$subscription_id,$claim));
             return false;
         }
-
-        $sent = $this->send_notification( $subscription );
-
-        if ( $sent ) {
-            $manager = new SubscriptionManager();
-            $this->after_notification_sent( $subscription, $manager );
+        $sent = $this->send_notification($subscription);
+        if ($sent) {
+            $this->after_notification_sent($subscription,new SubscriptionManager());
         }
-
+        // A failed/unknown gateway response is not retried automatically: delivery may have occurred.
         return $sent;
     }
 
@@ -324,7 +315,8 @@ class NotificationManager {
 
         switch ( $action ) {
             case 'auto_delete':
-                $manager->delete_subscription( $subscription_id );
+                $wpdb = $GLOBALS['wpdb'];
+                $wpdb->delete(Database::get_subscriptions_table(),array('id'=>$subscription_id,'status'=>'active','send_claim'=>$subscription['send_claim']));
                 break;
 
             case 'persistent':
@@ -335,23 +327,17 @@ class NotificationManager {
                 $wpdb->update(
                     $table,
                     array( 'notified_at' => current_time( 'mysql', true ) ),
-                    array( 'id' => $subscription_id ),
+                    array( 'id' => $subscription_id, 'status' => 'active', 'send_claim' => $subscription['send_claim'] ),
                     array( '%s' ),
-                    array( '%d' )
+                    array( '%d', '%s', '%s' )
                 );
                 break;
 
             case 'notified':
             default:
-                $manager->update_status( $subscription_id, 'notified' );
+                global $wpdb;
+                $wpdb->update(Database::get_subscriptions_table(),array('status'=>'notified','notified_at'=>current_time('mysql',true)),array('id'=>$subscription_id,'status'=>'active','send_claim'=>$subscription['send_claim']));
                 break;
-        }
-
-        // Remove cookie for this subscription (if applicable)
-        if ( $action !== 'persistent' ) {
-            $product_id   = absint( $subscription['product_id'] );
-            $variation_id = absint( $subscription['variation_id'] ?? 0 );
-            $manager->remove_subscription_cookie( $product_id, $variation_id );
         }
 
         do_action( 'stockpulse_after_notification_action', $subscription_id, $action, $subscription );

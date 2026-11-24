@@ -10,7 +10,7 @@ class MelipayamakDriver {
 
     private string $username;
     private string $password;
-    private string $base_url = 'https://api.payamak-panel.com/api/SendSMS/';
+    private string $base_url = 'https://rest.payamak-panel.com/api/SendSMS/';
 
     public function __construct( string $username, string $password ) {
         $this->username = $username;

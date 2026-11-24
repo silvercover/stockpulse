@@ -4,7 +4,7 @@ Tags: woocommerce, back in stock, notify, sms, kavenegar, out of stock
 Requires at least: 5.8
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.2
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 

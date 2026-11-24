@@ -13,6 +13,8 @@ class Activator
     {
         self::create_tables();
         self::set_default_options();
+        if ( ! self::security_upgrade() ) { return; }
+        if ( ! Secrets::migrate() ) { return; }
         self::schedule_events();
 
         update_option('stockpulse_db_version', STOCKPULSE_VERSION);
@@ -37,6 +39,8 @@ class Activator
             channel VARCHAR(20) NOT NULL DEFAULT 'sms',
             status VARCHAR(20) NOT NULL DEFAULT 'active',
             ip_address VARCHAR(45) DEFAULT NULL,
+            owner_hash CHAR(64) DEFAULT NULL,
+            send_claim CHAR(64) DEFAULT NULL,
             created_at DATETIME NOT NULL,
             notified_at DATETIME DEFAULT NULL,
             converted_at DATETIME DEFAULT NULL,
@@ -207,6 +211,19 @@ class Activator
             $wpdb->query("ALTER TABLE {$table} ADD COLUMN user_id BIGINT UNSIGNED DEFAULT NULL AFTER variation_id");
             $wpdb->query("ALTER TABLE {$table} ADD KEY idx_user_id (user_id)");
         }
+    }
+
+    private static function security_upgrade(): bool {
+        global $wpdb;
+        $table = Database::get_subscriptions_table();
+        $columns = $wpdb->get_col("DESCRIBE {$table}", 0);
+        if ( ! in_array('owner_hash', $columns, true) || ! in_array('send_claim', $columns, true) ) { return false; }
+        if ( ! in_array('active_unique', $columns, true) ) {
+            // Keep oldest active subscription; retain duplicates as cancelled history.
+            if ( false === $wpdb->query("UPDATE {$table} a JOIN {$table} b ON a.phone=b.phone AND a.product_id=b.product_id AND COALESCE(a.variation_id,0)=COALESCE(b.variation_id,0) AND a.id>b.id AND b.status='active' SET a.status='cancelled' WHERE a.status='active'") ) { return false; }
+            if ( false === $wpdb->query("ALTER TABLE {$table} ADD COLUMN active_unique VARCHAR(100) GENERATED ALWAYS AS (CASE WHEN status='active' THEN CONCAT(product_id, ':', COALESCE(variation_id,0), ':', phone) ELSE NULL END) STORED, ADD UNIQUE KEY sp_active_unique (active_unique)") ) { return false; }
+        }
+        return (bool) $wpdb->get_var("SHOW INDEX FROM {$table} WHERE Key_name='sp_active_unique' AND Non_unique=0");
     }
 
     private static function set_default_options(): void

@@ -47,6 +47,7 @@ class Core {
 
         // Action Scheduler hooks
         add_action( 'stockpulse_send_batch_notifications', array( $this, 'process_batch_notifications' ), 10, 2 );
+        add_action( 'stockpulse_continue_notifications', array( $this, 'process_batch_notifications' ), 10, 3 );
         add_action( 'stockpulse_cleanup_expired', array( $this, 'process_cleanup_expired' ) );
 
         // Schedule cleanup AFTER Action Scheduler is fully initialized
@@ -83,13 +84,14 @@ class Core {
      * @param \WC_Product|null  $product      Product object.
      */
     public function on_stock_status_change( int $product_id, string $stock_status, $product = null ): void {
-        if ( ! $this->should_notify() ) {
+        if ( $stock_status === 'outofstock' ) {
+            global $wpdb;
+            $table = Database::get_subscriptions_table();
+            // Re-arm only completed persistent subscriptions for a new stock cycle.
+            $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=NULL WHERE status='active' AND notified_at IS NOT NULL AND send_claim IS NOT NULL AND ((product_id=%d AND COALESCE(variation_id,0)=0) OR variation_id=%d)",$product_id,$product_id));
             return;
         }
-
-        if ( $stock_status !== 'instock' ) {
-            return;
-        }
+        if ( ! $this->should_notify() || $stock_status !== 'instock' ) { return; }
 
         if ( $product === null ) {
             $product = wc_get_product( $product_id );
@@ -216,7 +218,7 @@ class Core {
 
         // Check if there are active subscribers
         $manager       = new SubscriptionManager();
-        $subscriptions = $manager->get_active_subscriptions_for_product( $parent_id, $variation_id );
+        $subscriptions = $manager->get_active_subscriptions_for_product( $parent_id, $variation_id, 1 );
 
         if ( empty( $subscriptions ) ) {
             return;
@@ -270,7 +272,8 @@ class Core {
     /**
      * Process batch notifications (called by Action Scheduler or directly).
      */
-    public function process_batch_notifications( int $product_id, int $variation_id = 0 ): void {
+    public function process_batch_notifications( int $product_id, int $variation_id = 0, int $after = 0 ): void {
+        if ( ! $this->should_notify() || get_post_meta($product_id, '_stockpulse_disabled', true) === 'yes' ) { return; }
         // Double-check product is still in stock
         $check_id = $variation_id > 0 ? $variation_id : $product_id;
         $product  = wc_get_product( $check_id );
@@ -280,7 +283,7 @@ class Core {
         }
 
         $notification_manager = new NotificationManager();
-        $notification_manager->notify_subscribers( $product_id, $variation_id );
+        $notification_manager->notify_subscribers( $product_id, $variation_id, $after );
     }
 
     /* =====================================================================

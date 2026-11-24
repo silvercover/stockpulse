@@ -3,7 +3,7 @@
  * Plugin Name: StockPulse
  * Plugin URI:  https://example.com/stockpulse
  * Description: WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock products become available.
- * Version:     1.0.1
+ * Version:     1.0.2
  * Author:      Hamed Takmil (aka silvercover)
  * Author URI:  https://silvercover.ir
  * License:     GPL-2.0+
@@ -25,7 +25,7 @@ if ( ! defined( 'ABSPATH' ) ) {
    1. Constants
    ========================================================================= */
 
-define( 'STOCKPULSE_VERSION', '1.0.1' );
+define( 'STOCKPULSE_VERSION', '1.0.2' );
 define( 'STOCKPULSE_FILE', __FILE__ );
 define( 'STOCKPULSE_PATH', plugin_dir_path( __FILE__ ) );
 define( 'STOCKPULSE_URL', plugin_dir_url( __FILE__ ) );
@@ -224,6 +224,10 @@ function stockpulse_init(): void {
     // Run activation if tables don't exist yet
     if ( get_option( 'stockpulse_db_version' ) !== STOCKPULSE_VERSION ) {
         StockPulse\Activator::activate();
+        if ( get_option( 'stockpulse_db_version' ) !== STOCKPULSE_VERSION ) {
+            add_action( 'admin_notices', static function () { echo '<div class="notice notice-error"><p>StockPulse: security database upgrade failed. Notifications are disabled.</p></div>'; } );
+            return;
+        }
     }
 
     $core = new StockPulse\Core();

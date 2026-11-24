@@ -50,22 +50,8 @@ class MyAccount {
         global $wpdb;
         $table = Database::get_subscriptions_table();
 
-        $billing_phone = get_user_meta( $user_id, 'billing_phone', true );
-        $normalized    = '';
-        if ( ! empty( $billing_phone ) ) {
-            $manager    = new SubscriptionManager();
-            $normalized = $manager->normalize_phone( $billing_phone );
-        }
-
-        $where  = '( s.user_id = %d';
+        $where = 's.user_id = %d';
         $values = array( $user_id );
-
-        if ( ! empty( $normalized ) ) {
-            $where   .= ' OR s.phone = %s';
-            $values[] = $normalized;
-        }
-
-        $where .= ' )';
 
         $query = "SELECT s.* FROM {$table} AS s WHERE {$where} ORDER BY s.created_at DESC";
         $items = $wpdb->get_results( $wpdb->prepare( $query, ...$values ), ARRAY_A );
@@ -187,22 +173,8 @@ class MyAccount {
         global $wpdb;
         $table = Database::get_subscriptions_table();
 
-        $billing_phone = get_user_meta( $user_id, 'billing_phone', true );
-        $normalized    = '';
-        if ( ! empty( $billing_phone ) ) {
-            $manager    = new SubscriptionManager();
-            $normalized = $manager->normalize_phone( $billing_phone );
-        }
-
-        $where  = "id = %d AND ( user_id = %d";
+        $where = 'id = %d AND user_id = %d';
         $values = array( $subscription_id, $user_id );
-
-        if ( ! empty( $normalized ) ) {
-            $where   .= " OR phone = %s";
-            $values[] = $normalized;
-        }
-
-        $where .= " )";
 
         $subscription = $wpdb->get_row(
             $wpdb->prepare( "SELECT * FROM {$table} WHERE {$where} AND status = 'active' LIMIT 1", ...$values ),
