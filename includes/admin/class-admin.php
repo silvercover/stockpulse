@@ -224,6 +224,15 @@ class Admin {
         if ( isset( $_POST['password'] ) ) {
             $credentials['password'] = sanitize_text_field( wp_unslash( $_POST['password'] ) );
         }
+        if ( isset( $_POST['account_sid'] ) ) {
+            $credentials['account_sid'] = sanitize_text_field( wp_unslash( $_POST['account_sid'] ) );
+        }
+        if ( isset( $_POST['auth_token'] ) ) {
+            $credentials['auth_token'] = sanitize_text_field( wp_unslash( $_POST['auth_token'] ) );
+        }
+        if ( isset( $_POST['api_secret'] ) ) {
+            $credentials['api_secret'] = sanitize_text_field( wp_unslash( $_POST['api_secret'] ) );
+        }
 
         $channel = new SmsChannel();
         $result  = $channel->test_connection( $gateway, $credentials );

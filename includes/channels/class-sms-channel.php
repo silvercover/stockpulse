@@ -35,6 +35,12 @@ class SmsChannel implements NotificationChannelInterface
                 case 'melipayamak':
                     return $this->send_via_melipayamak($phone, $variables);
 
+                case 'twilio':
+                    return $this->send_via_twilio($phone, $variables);
+
+                case 'vonage':
+                    return $this->send_via_vonage($phone, $variables);
+
                 default:
                     return apply_filters('auto_restock_notifier_send_sms_custom_gateway', array(
                         'success' => false,
@@ -248,6 +254,62 @@ class SmsChannel implements NotificationChannelInterface
     }
 
     /* =====================================================================
+       Twilio
+       ===================================================================== */
+
+    private function send_via_twilio(string $phone, array $variables): array
+    {
+        $account_sid = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_account_sid');
+        $auth_token  = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_auth_token');
+        $sender      = get_option('auto_restock_notifier_twilio_sender', '');
+
+        if (empty($account_sid) || empty($auth_token)) {
+            return array('success' => false, 'message' => __('Twilio Account SID or Auth Token is not configured.', 'auto-restock-notifier'));
+        }
+
+        if (empty($sender)) {
+            return array('success' => false, 'message' => __('Twilio sender number or Messaging Service SID is not configured.', 'auto-restock-notifier'));
+        }
+
+        $message = $this->build_message(get_option('auto_restock_notifier_twilio_template', ''), $variables);
+        if ($message === null) {
+            return array('success' => false, 'message' => __('Twilio SMS template is not configured.', 'auto-restock-notifier'));
+        }
+
+        $driver = new \AutoRestockNotifier\SmsDrivers\TwilioDriver($account_sid, $auth_token);
+
+        return $driver->send($sender, $phone, $message);
+    }
+
+    /* =====================================================================
+       Vonage (Nexmo)
+       ===================================================================== */
+
+    private function send_via_vonage(string $phone, array $variables): array
+    {
+        $api_key    = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_key');
+        $api_secret = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_secret');
+        $sender     = get_option('auto_restock_notifier_vonage_sender', '');
+
+        if (empty($api_key) || empty($api_secret)) {
+            return array('success' => false, 'message' => __('Vonage API Key or API Secret is not configured.', 'auto-restock-notifier'));
+        }
+
+        if (empty($sender)) {
+            return array('success' => false, 'message' => __('Vonage sender ID or number is not configured.', 'auto-restock-notifier'));
+        }
+
+        $message = $this->build_message(get_option('auto_restock_notifier_vonage_template', ''), $variables);
+        if ($message === null) {
+            return array('success' => false, 'message' => __('Vonage SMS template is not configured.', 'auto-restock-notifier'));
+        }
+
+        $driver = new \AutoRestockNotifier\SmsDrivers\VonageDriver($api_key, $api_secret);
+
+        return $driver->send($sender, $phone, $message);
+    }
+
+    /* =====================================================================
        Shared Helpers
        ===================================================================== */
 
@@ -289,6 +351,10 @@ class SmsChannel implements NotificationChannelInterface
                     return $this->test_smsir($credentials);
                 case 'melipayamak':
                     return $this->test_melipayamak($credentials);
+                case 'twilio':
+                    return $this->test_twilio($credentials);
+                case 'vonage':
+                    return $this->test_vonage($credentials);
                 default:
                     return array('success' => false, 'message' => __('Unknown gateway.', 'auto-restock-notifier'));
             }
@@ -366,6 +432,42 @@ class SmsChannel implements NotificationChannelInterface
                 ),
             )
             : array('success' => false, 'message' => $result['message']);
+    }
+
+    private function test_twilio(array $credentials = array()): array
+    {
+        $account_sid = array_key_exists('account_sid', $credentials)
+            ? $credentials['account_sid']
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_account_sid');
+        $auth_token = array_key_exists('auth_token', $credentials)
+            ? $credentials['auth_token']
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_auth_token');
+
+        if (empty($account_sid) || empty($auth_token)) {
+            return array('success' => false, 'message' => __('Twilio Account SID or Auth Token is not configured.', 'auto-restock-notifier'));
+        }
+
+        $driver = new \AutoRestockNotifier\SmsDrivers\TwilioDriver($account_sid, $auth_token);
+
+        return $driver->get_account_info();
+    }
+
+    private function test_vonage(array $credentials = array()): array
+    {
+        $api_key = array_key_exists('api_key', $credentials)
+            ? $credentials['api_key']
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_key');
+        $api_secret = array_key_exists('api_secret', $credentials)
+            ? $credentials['api_secret']
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_secret');
+
+        if (empty($api_key) || empty($api_secret)) {
+            return array('success' => false, 'message' => __('Vonage API Key or API Secret is not configured.', 'auto-restock-notifier'));
+        }
+
+        $driver = new \AutoRestockNotifier\SmsDrivers\VonageDriver($api_key, $api_secret);
+
+        return $driver->get_account_balance();
     }
 
     public function send_test(string $phone, string $gateway = ''): array

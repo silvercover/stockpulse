@@ -20,8 +20,8 @@ class TwilioDriver
 
     public function __construct(string $account_sid, string $auth_token)
     {
-        $this->account_sid = $account_sid;
-        $this->auth_token  = $auth_token;
+        $this->account_sid = trim($account_sid);
+        $this->auth_token  = trim($auth_token);
     }
 
     /**
@@ -33,10 +33,11 @@ class TwilioDriver
      */
     public function send(string $from, string $to, string $message): array
     {
-        $endpoint = $this->base_url . 'Accounts/' . $this->account_sid . '/Messages.json';
+        $endpoint = $this->base_url . 'Accounts/' . rawurlencode($this->account_sid) . '/Messages.json';
 
-        // تبدیل شماره ایرانی به فرمت E.164 در صورت نیاز
-        $to = $this->normalize_phone($to);
+        // تبدیل شماره به فرمت E.164
+        $to   = $this->normalize_phone($to);
+        $from = trim($from);
 
         $body = array(
             'To'   => $to,
@@ -66,11 +67,14 @@ class TwilioDriver
             );
         }
 
-        $code = wp_remote_retrieve_response_code($response);
+        $code = (int) wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (! is_array($data)) {
+            $data = array();
+        }
 
         // Twilio در صورت موفقیت کد 201 و در صورت خطا 4xx برمی‌گردونه
-        if ($code === 201 && ! empty($data['sid'])) {
+        if (($code === 200 || $code === 201) && ! empty($data['sid'])) {
             return array(
                 'success' => true,
                 'message' => __('SMS sent successfully via Twilio.', 'auto-restock-notifier'),
@@ -93,7 +97,7 @@ class TwilioDriver
      */
     public function get_account_info(): array
     {
-        $endpoint = $this->base_url . 'Accounts/' . $this->account_sid . '.json';
+        $endpoint = $this->base_url . 'Accounts/' . rawurlencode($this->account_sid) . '.json';
 
         $response = wp_remote_get($endpoint, array(
             'headers' => array(
@@ -109,8 +113,11 @@ class TwilioDriver
             );
         }
 
-        $code = wp_remote_retrieve_response_code($response);
+        $code = (int) wp_remote_retrieve_response_code($response);
         $data = json_decode(wp_remote_retrieve_body($response), true);
+        if (! is_array($data)) {
+            $data = array();
+        }
 
         if ($code === 200 && ! empty($data['sid'])) {
             return array(
@@ -131,23 +138,23 @@ class TwilioDriver
     }
 
     /**
-     * تبدیل شماره ایرانی به فرمت E.164 (مثلاً 09173085460 → +989173085460)
+     * تبدیل شماره به فرمت E.164 (پشتیبانی از +... بین‌المللی و شماره‌های ایران 09... → +989...)
      */
     private function normalize_phone(string $phone): string
     {
         $phone = trim($phone);
 
-        // اگر با + شروع بشه، فرمت بین‌المللی هست
+        // اگر با + شروع بشه، فرمت بین‌المللی هست (فقط اعداد بعد از + حفظ شوند)
         if (strpos($phone, '+') === 0) {
-            return $phone;
+            return '+' . preg_replace('/[^0-9]/', '', substr($phone, 1));
         }
 
         // حذف کاراکترهای غیر عددی
         $phone = preg_replace('/[^0-9]/', '', $phone);
 
-        // اگر با 0098 شروع شده
-        if (strpos($phone, '0098') === 0) {
-            return '+98' . substr($phone, 4);
+        // اگر با 00 شروع شده (پیش‌شماره بین‌المللی)
+        if (strpos($phone, '00') === 0) {
+            return '+' . substr($phone, 2);
         }
 
         // اگر با 98 شروع شده
@@ -160,7 +167,7 @@ class TwilioDriver
             return '+98' . substr($phone, 1);
         }
 
-        // اگر بدون پیش‌شماره (مثلاً 9173085460)
+        // اگر بدون پیش‌شماره ایران (مثلاً 9173085460)
         if (strlen($phone) === 10 && strpos($phone, '9') === 0) {
             return '+98' . $phone;
         }

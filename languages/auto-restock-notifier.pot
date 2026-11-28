@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "Project-Id-Version: AutoRestockNotifier\n"
-"POT-Creation-Date: 2026-04-01 16:29+0330\n"
+"POT-Creation-Date: 2026-11-28 23:51+0330\n"
 "PO-Revision-Date: 2026-04-01 16:29+0330\n"
 "Last-Translator: \n"
 "Language-Team: \n"
@@ -15,9 +15,7 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: auto-restock-notifier.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
@@ -30,9 +28,7 @@ msgid "Version:"
 msgstr ""
 
 #: includes/admin/class-about-page.php:30
-msgid ""
-"WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-"
-"stock products become available."
+msgid "WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock products become available."
 msgstr ""
 
 #: includes/admin/class-about-page.php:33
@@ -263,8 +259,7 @@ msgid "Mark as Notified: keeps record for statistics, user must re-subscribe."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:119
-msgid ""
-"Persistent: keeps subscription active, user gets notified on every restock."
+msgid "Persistent: keeps subscription active, user gets notified on every restock."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:124
@@ -308,8 +303,7 @@ msgid "Rate Limit (per IP per hour)"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:171
-msgid ""
-"Maximum subscription requests per IP address per hour. Set to 0 to disable."
+msgid "Maximum subscription requests per IP address per hour. Set to 0 to disable."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:176
@@ -317,8 +311,7 @@ msgid "Batch Size"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:182
-msgid ""
-"Number of notifications to send per batch when product becomes available."
+msgid "Number of notifications to send per batch when product becomes available."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:229
@@ -396,9 +389,7 @@ msgid "Template ID"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:351
-msgid ""
-"Enter the numeric Template ID from SMS.ir panel → Developers → Fast Send "
-"Modules."
+msgid "Enter the numeric Template ID from SMS.ir panel → Developers → Fast Send Modules."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:354
@@ -451,9 +442,7 @@ msgstr ""
 #: includes/admin/class-settings-page.php:434
 #: includes/frontend/class-frontend.php:267
 #: includes/frontend/class-shortcode.php:74
-msgid ""
-"This product is currently out of stock. Enter your phone number to be "
-"notified when it becomes available."
+msgid "This product is currently out of stock. Enter your phone number to be notified when it becomes available."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:440
@@ -465,9 +454,7 @@ msgstr ""
 #: includes/frontend/class-frontend.php:112
 #: includes/frontend/class-frontend.php:273
 #: includes/frontend/class-shortcode.php:80
-msgid ""
-"You have already registered for this product. We will notify you when it "
-"becomes available."
+msgid "You have already registered for this product. We will notify you when it becomes available."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:451
@@ -495,9 +482,7 @@ msgid "After Product Gallery"
 msgstr ""
 
 #: includes/admin/class-settings-page.php:472
-msgid ""
-"Note: The exact position may vary depending on your theme. \"Replace Add to "
-"Cart\" hides the default button and quantity field via CSS."
+msgid "Note: The exact position may vary depending on your theme. \"Replace Add to Cart\" hides the default button and quantity field via CSS."
 msgstr ""
 
 #: includes/admin/class-settings-page.php:480
@@ -696,9 +681,7 @@ msgid "Delete Failed Logs Only"
 msgstr ""
 
 #: includes/admin/class-stats-page.php:254
-msgid ""
-"WARNING: This will permanently delete ALL notification logs. This action "
-"cannot be undone. Continue?"
+msgid "WARNING: This will permanently delete ALL notification logs. This action cannot be undone. Continue?"
 msgstr ""
 
 #: includes/admin/class-stats-page.php:255
@@ -1043,11 +1026,7 @@ msgid "View Statistics"
 msgstr ""
 
 #: includes/class-core.php:305
-msgid ""
-"WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\\n"
-"\\n• All waitlist subscriptions\\n• All notification logs\\n• All plugin "
-"settings\\n• Database tables\\n\\nThis action CANNOT be undone.\\n\\nAre you "
-"sure you want to delete Auto Restock Notifier?"
+msgid "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\\n\\n• All waitlist subscriptions\\n• All notification logs\\n• All plugin settings\\n• Database tables\\n\\nThis action CANNOT be undone.\\n\\nAre you sure you want to delete Auto Restock Notifier?"
 msgstr ""
 
 #: includes/class-notification-manager.php:111
@@ -1315,32 +1294,25 @@ msgid "Auto Restock Notifier:"
 msgstr ""
 
 #: auto-restock-notifier.php:183
-msgid ""
-"This plugin cannot function because WooCommerce is not active. Please "
-"install and activate WooCommerce first."
+msgid "This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first."
 msgstr ""
 
 #: auto-restock-notifier.php:260
-msgid ""
-"WooCommerce is required but not active. Auto Restock Notifier is currently non-"
-"functional."
+msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
 msgstr ""
 
 #: auto-restock-notifier.php:284
-msgid ""
-"Warning: Auto Restock Notifier depends on WooCommerce.\n"
+msgid "Warning: Auto Restock Notifier depends on WooCommerce.\n"
 "\n"
 "If you deactivate WooCommerce, Auto Restock Notifier will become non-functional.\n"
 "\n"
-"Your Auto Restock Notifier data (subscriptions, settings) will NOT be deleted and will "
-"be available when you reactivate WooCommerce.\n"
+"Your Auto Restock Notifier data (subscriptions, settings) will NOT be deleted and will be available when you reactivate WooCommerce.\n"
 "\n"
 "Continue?"
 msgstr ""
 
 #: auto-restock-notifier.php:325
-msgid ""
-"WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n"
+msgid "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n"
 "\n"
 "- All waitlist subscriptions\n"
 "- All notification logs\n"
@@ -1361,9 +1333,7 @@ msgid "https://example.com/auto-restock-notifier"
 msgstr ""
 
 #. Description of the plugin/theme
-msgid ""
-"WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-"
-"stock products become available."
+msgid "WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock products become available."
 msgstr ""
 
 #. Author of the plugin/theme
@@ -1641,3 +1611,4 @@ msgstr ""
 #: auto-restock-notifier.php:264
 msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
 msgstr ""
+

@@ -4,7 +4,16 @@ if (!defined('ABSPATH')) { exit; }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 class Secrets {
     private const PREFIX = 'spenc:v1:';
-    private const KEYS = array('auto_restock_notifier_kavenegar_api_key','auto_restock_notifier_smsir_api_key','auto_restock_notifier_melipayamak_username','auto_restock_notifier_melipayamak_password');
+    private const KEYS = array(
+        'auto_restock_notifier_kavenegar_api_key',
+        'auto_restock_notifier_smsir_api_key',
+        'auto_restock_notifier_melipayamak_username',
+        'auto_restock_notifier_melipayamak_password',
+        'auto_restock_notifier_twilio_account_sid',
+        'auto_restock_notifier_twilio_auth_token',
+        'auto_restock_notifier_vonage_api_key',
+        'auto_restock_notifier_vonage_api_secret',
+    );
     public static function sensitive(string $name): bool { return in_array($name,self::KEYS,true); }
     private static function key(): string {
         return hash('sha256', defined('AUTO_RESTOCK_NOTIFIER_SECRET_KEY') ? AUTO_RESTOCK_NOTIFIER_SECRET_KEY : wp_salt('auth') . wp_salt('secure_auth'), true);

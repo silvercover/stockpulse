@@ -217,6 +217,20 @@ class SettingsPage
         $kav_has_creds   = $kav_has_key;
         $smsir_has_creds = $smsir_has_key;
         $meli_has_creds  = $meli_has_user && $meli_has_pass;
+
+        // Twilio settings
+        $twilio_sender   = get_option('auto_restock_notifier_twilio_sender', '');
+        $twilio_template = get_option('auto_restock_notifier_twilio_template', '');
+        $twilio_has_sid  = ! empty(\AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_account_sid'));
+        $twilio_has_tok  = ! empty(\AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_auth_token'));
+        $twilio_has_creds = $twilio_has_sid && $twilio_has_tok;
+
+        // Vonage settings
+        $vonage_sender     = get_option('auto_restock_notifier_vonage_sender', '');
+        $vonage_template   = get_option('auto_restock_notifier_vonage_template', '');
+        $vonage_has_key    = ! empty(\AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_key'));
+        $vonage_has_secret = ! empty(\AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_secret'));
+        $vonage_has_creds  = $vonage_has_key && $vonage_has_secret;
     ?>
         <table class="form-table">
 
@@ -228,6 +242,8 @@ class SettingsPage
                         <option value="kavenegar" <?php selected($gateway, 'kavenegar'); ?>>Kavenegar</option>
                         <option value="smsir" <?php selected($gateway, 'smsir'); ?>>SMS.ir</option>
                         <option value="melipayamak" <?php selected($gateway, 'melipayamak'); ?>>MeliPayamak</option>
+                        <option value="twilio" <?php selected($gateway, 'twilio'); ?>>Twilio</option>
+                        <option value="vonage" <?php selected($gateway, 'vonage'); ?>>Vonage (Nexmo)</option>
                     </select>
                 </td>
             </tr>
@@ -481,6 +497,100 @@ class SettingsPage
                     <textarea name="auto_restock_notifier_melipayamak_template" rows="4" class="large-text" dir="rtl"><?php
                                                                                                             echo esc_textarea($meli_template);
                                                                                                             ?></textarea>
+                        <p class="description">
+                            <?php esc_html_e('Available variables:', 'auto-restock-notifier'); ?><br>
+                            <code>{product_name}</code>, <code>{product_price}</code>,
+                            <code>{product_url}</code>, <code>{customer_name}</code>,
+                            <code>{variation_name}</code>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ============================================
+         Twilio Settings
+         ============================================ -->
+        <div class="sp-gateway-settings sp-settings-twilio" data-has-credentials="<?php echo $twilio_has_creds ? '1' : '0'; ?>" <?php echo $gateway !== 'twilio' ? 'style="display:none;"' : ''; ?>>
+            <h3 class="title"><?php esc_html_e('Twilio Settings', 'auto-restock-notifier'); ?></h3>
+            <table class="form-table">
+                <tr>
+                    <th scope="row"><?php esc_html_e('Account SID', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <?php $this->render_secret_input('auto_restock_notifier_twilio_account_sid', 'text', $twilio_has_sid); ?>
+                        <p class="description">
+                            <?php esc_html_e('Your Twilio Account SID from Twilio Console (starts with AC).', 'auto-restock-notifier'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('Auth Token', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <?php $this->render_secret_input('auto_restock_notifier_twilio_auth_token', 'password', $twilio_has_tok); ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('Sender Number / Messaging Service SID', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <input type="text" name="auto_restock_notifier_twilio_sender"
+                            value="<?php echo esc_attr($twilio_sender); ?>"
+                            class="regular-text" dir="ltr" placeholder="+15017122661 or MG...">
+                        <p class="description">
+                            <?php esc_html_e('Enter a Twilio phone number in E.164 format (e.g. +15017122661) or a Messaging Service SID (starts with MG).', 'auto-restock-notifier'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('SMS Template', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <textarea name="auto_restock_notifier_twilio_template" rows="4" class="large-text"><?php echo esc_textarea($twilio_template); ?></textarea>
+                        <p class="description">
+                            <?php esc_html_e('Available variables:', 'auto-restock-notifier'); ?><br>
+                            <code>{product_name}</code>, <code>{product_price}</code>,
+                            <code>{product_url}</code>, <code>{customer_name}</code>,
+                            <code>{variation_name}</code>
+                        </p>
+                    </td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- ============================================
+         Vonage (Nexmo) Settings
+         ============================================ -->
+        <div class="sp-gateway-settings sp-settings-vonage" data-has-credentials="<?php echo $vonage_has_creds ? '1' : '0'; ?>" <?php echo $gateway !== 'vonage' ? 'style="display:none;"' : ''; ?>>
+            <h3 class="title"><?php esc_html_e('Vonage (Nexmo) Settings', 'auto-restock-notifier'); ?></h3>
+            <table class="form-table">
+                <tr>
+                    <th scope="row"><?php esc_html_e('API Key', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <?php $this->render_secret_input('auto_restock_notifier_vonage_api_key', 'text', $vonage_has_key); ?>
+                        <p class="description">
+                            <?php esc_html_e('Your Vonage API Key from Vonage Dashboard.', 'auto-restock-notifier'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('API Secret', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <?php $this->render_secret_input('auto_restock_notifier_vonage_api_secret', 'password', $vonage_has_secret); ?>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('Sender ID / Number', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <input type="text" name="auto_restock_notifier_vonage_sender"
+                            value="<?php echo esc_attr($vonage_sender); ?>"
+                            class="regular-text" dir="ltr" placeholder="Vonage or +15017122661">
+                        <p class="description">
+                            <?php esc_html_e('Alphanumeric Sender ID (e.g. YourBrand) or a virtual phone number.', 'auto-restock-notifier'); ?>
+                        </p>
+                    </td>
+                </tr>
+                <tr>
+                    <th scope="row"><?php esc_html_e('SMS Template', 'auto-restock-notifier'); ?></th>
+                    <td>
+                        <textarea name="auto_restock_notifier_vonage_template" rows="4" class="large-text"><?php echo esc_textarea($vonage_template); ?></textarea>
                         <p class="description">
                             <?php esc_html_e('Available variables:', 'auto-restock-notifier'); ?><br>
                             <code>{product_name}</code>, <code>{product_price}</code>,
@@ -911,7 +1021,7 @@ class SettingsPage
     private function save_sms(): void
     {
         // Active gateway
-        $allowed_gateways = array('kavenegar', 'smsir', 'melipayamak');
+        $allowed_gateways = array('kavenegar', 'smsir', 'melipayamak', 'twilio', 'vonage');
         $gateway          = 'kavenegar';
         if (isset($_POST['auto_restock_notifier_sms_gateway'])) {
             $raw = sanitize_text_field(wp_unslash($_POST['auto_restock_notifier_sms_gateway']));
@@ -1027,6 +1137,58 @@ class SettingsPage
             $meli_template = sanitize_textarea_field(wp_unslash($_POST['auto_restock_notifier_melipayamak_template']));
         }
         update_option('auto_restock_notifier_melipayamak_template', $meli_template);
+
+        // Twilio settings
+        $twilio_fields = array(
+            'auto_restock_notifier_twilio_account_sid',
+            'auto_restock_notifier_twilio_auth_token',
+            'auto_restock_notifier_twilio_sender',
+        );
+        foreach ($twilio_fields as $key) {
+            if (! isset($_POST[$key])) {
+                continue;
+            }
+            $value = sanitize_text_field(wp_unslash($_POST[$key]));
+            if (\AutoRestockNotifier\Secrets::sensitive($key)) {
+                if ($value !== '' && ! \AutoRestockNotifier\Secrets::save($key, $value)) {
+                    add_settings_error('auto-restock-notifier', 'secret_save_failed', 'Could not encrypt or save SMS credentials.', 'error');
+                }
+            } else {
+                update_option($key, $value);
+            }
+        }
+
+        $twilio_template = '';
+        if (isset($_POST['auto_restock_notifier_twilio_template'])) {
+            $twilio_template = sanitize_textarea_field(wp_unslash($_POST['auto_restock_notifier_twilio_template']));
+        }
+        update_option('auto_restock_notifier_twilio_template', $twilio_template);
+
+        // Vonage settings
+        $vonage_fields = array(
+            'auto_restock_notifier_vonage_api_key',
+            'auto_restock_notifier_vonage_api_secret',
+            'auto_restock_notifier_vonage_sender',
+        );
+        foreach ($vonage_fields as $key) {
+            if (! isset($_POST[$key])) {
+                continue;
+            }
+            $value = sanitize_text_field(wp_unslash($_POST[$key]));
+            if (\AutoRestockNotifier\Secrets::sensitive($key)) {
+                if ($value !== '' && ! \AutoRestockNotifier\Secrets::save($key, $value)) {
+                    add_settings_error('auto-restock-notifier', 'secret_save_failed', 'Could not encrypt or save SMS credentials.', 'error');
+                }
+            } else {
+                update_option($key, $value);
+            }
+        }
+
+        $vonage_template = '';
+        if (isset($_POST['auto_restock_notifier_vonage_template'])) {
+            $vonage_template = sanitize_textarea_field(wp_unslash($_POST['auto_restock_notifier_vonage_template']));
+        }
+        update_option('auto_restock_notifier_vonage_template', $vonage_template);
     }
 
     /* =====================================================================

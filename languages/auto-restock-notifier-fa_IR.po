@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: AutoRestockNotifier\n"
 "POT-Creation-Date: 2026-04-01 23:06+0330\n"
-"PO-Revision-Date: 2026-04-01 23:19+0330\n"
+"PO-Revision-Date: 2026-11-28 23:51+0330\n"
 "Last-Translator: \n"
 "Language-Team: Persian <fa_IR@li.org>\n"
 "Language: fa_IR\n"
@@ -15,27 +15,21 @@ msgstr ""
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
 "X-Poedit-WPHeader: auto-restock-notifier.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
-"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
-"esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
-"_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
+"X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: includes/admin/class-about-page.php:21
 msgid "About Auto Restock Notifier"
-msgstr "درباره Auto Restock Notifier"
+msgstr "درباره آگاه‌ساز موجودی"
 
 #: includes/admin/class-about-page.php:26
 msgid "Version:"
 msgstr "نسخه:"
 
 #: includes/admin/class-about-page.php:30
-msgid ""
-"WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock "
-"products become available."
-msgstr ""
-"مطلع‌کننده موجودی ووکامرس — به مشتریان از طریق پیامک اطلاع دهید که محصولات "
-"ناموجود دوباره موجود شده‌اند."
+msgid "WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock products become available."
+msgstr "مطلع‌کننده موجودی ووکامرس — به مشتریان از طریق پیامک اطلاع دهید که محصولات ناموجود دوباره موجود شده‌اند."
 
 #: includes/admin/class-about-page.php:33
 msgid "Author:"
@@ -117,7 +111,7 @@ msgstr "پیش‌فرض"
 #. Plugin Name of the plugin/theme
 #: includes/admin/class-admin.php:38 includes/admin/class-admin.php:39
 msgid "Auto Restock Notifier"
-msgstr "استاک‌پالس"
+msgstr "آگاه‌ساز موجودی"
 
 #: includes/admin/class-admin.php:49 includes/admin/class-admin.php:50
 msgid "Waitlist"
@@ -183,7 +177,7 @@ msgstr "شماره تلفن الزامی است."
 
 #: includes/admin/class-admin.php:264 includes/admin/class-product-settings.php:21
 msgid "Disable Auto Restock Notifier"
-msgstr "غیرفعال‌سازی Auto Restock Notifier"
+msgstr "غیرفعال‌سازی آگاه‌ساز موجودی"
 
 #: includes/admin/class-admin.php:265
 msgid "Disable back-in-stock notifications for this product."
@@ -201,7 +195,7 @@ msgstr "غیرفعال کردن دکمه «به من اطلاع بده» برا�
 
 #: includes/admin/class-settings-page.php:25
 msgid "Auto Restock Notifier Settings"
-msgstr "تنظیمات Auto Restock Notifier"
+msgstr "تنظیمات آگاه‌ساز موجودی"
 
 #: includes/admin/class-settings-page.php:30
 msgid "General"
@@ -226,7 +220,7 @@ msgstr "فعال‌سازی افزونه"
 
 #: includes/admin/class-settings-page.php:88
 msgid "Enable Auto Restock Notifier globally"
-msgstr "فعال‌سازی Auto Restock Notifier به صورت سراسری"
+msgstr "فعال‌سازی آگاه‌ساز موجودی به صورت سراسری"
 
 #: includes/admin/class-settings-page.php:93
 msgid "Auto Notification"
@@ -258,15 +252,11 @@ msgstr "حذف خودکار: اشتراک را پس از اطلاع‌رسانی
 
 #: includes/admin/class-settings-page.php:118
 msgid "Mark as Notified: keeps record for statistics, user must re-subscribe."
-msgstr ""
-"نشان‌گذاری به‌عنوان مطلع‌شده: سابقه را برای آمار نگه می‌دارد، کاربر باید دوباره "
-"مشترک شود."
+msgstr "نشان‌گذاری به‌عنوان مطلع‌شده: سابقه را برای آمار نگه می‌دارد، کاربر باید دوباره مشترک شود."
 
 #: includes/admin/class-settings-page.php:119
-msgid ""
-"Persistent: keeps subscription active, user gets notified on every restock."
-msgstr ""
-"دائمی: اشتراک را فعال نگه می‌دارد، کاربر با هر بار موجود شدن مجدد مطلع می‌شود."
+msgid "Persistent: keeps subscription active, user gets notified on every restock."
+msgstr "دائمی: اشتراک را فعال نگه می‌دارد، کاربر با هر بار موجود شدن مجدد مطلع می‌شود."
 
 #: includes/admin/class-settings-page.php:124
 msgid "User Visibility"
@@ -309,11 +299,8 @@ msgid "Rate Limit (per IP per hour)"
 msgstr "محدودیت درخواست (در هر IP در ساعت)"
 
 #: includes/admin/class-settings-page.php:171
-msgid ""
-"Maximum subscription requests per IP address per hour. Set to 0 to disable."
-msgstr ""
-"حداکثر درخواست‌های اشتراک در هر آدرس IP در ساعت. برای غیرفعال کردن روی 0 تنظیم "
-"کنید."
+msgid "Maximum subscription requests per IP address per hour. Set to 0 to disable."
+msgstr "حداکثر درخواست‌های اشتراک در هر آدرس IP در ساعت. برای غیرفعال کردن روی 0 تنظیم کنید."
 
 #: includes/admin/class-settings-page.php:176
 msgid "Batch Size"
@@ -404,11 +391,8 @@ msgid "Template ID"
 msgstr "شناسه قالب"
 
 #: includes/admin/class-settings-page.php:352
-msgid ""
-"Enter the numeric Template ID from SMS.ir panel → Developers → Fast Send "
-"Modules."
-msgstr ""
-"شناسه عددی قالب را از پنل SMS.ir → برنامه‌نویسان → ماژول‌های ارسال سریع وارد کنید."
+msgid "Enter the numeric Template ID from SMS.ir panel → Developers → Fast Send Modules."
+msgstr "شناسه عددی قالب را از پنل SMS.ir → برنامه‌نویسان → ماژول‌های ارسال سریع وارد کنید."
 
 #: includes/admin/class-settings-page.php:355
 msgid "Parameter mapping:"
@@ -476,8 +460,7 @@ msgid "Body ID"
 msgstr "شناسه پیامک"
 
 #: includes/admin/class-settings-page.php:454
-msgid ""
-"Enter the numeric Body ID from MeliPayamak panel → SMS Settings → Pattern SMS."
+msgid "Enter the numeric Body ID from MeliPayamak panel → SMS Settings → Pattern SMS."
 msgstr "شناسه عددی قالب را از پنل ملی پیامک یافته و وارد کنید."
 
 #: includes/admin/class-settings-page.php:457
@@ -510,12 +493,8 @@ msgstr "موجود شد به من اطلاع بده"
 #: includes/admin/class-settings-page.php:543
 #: includes/frontend/class-frontend.php:267
 #: includes/frontend/class-shortcode.php:74
-msgid ""
-"This product is currently out of stock. Enter your phone number to be notified "
-"when it becomes available."
-msgstr ""
-"این محصول در حال حاضر ناموجود است. شماره تلفن خود را وارد کنید تا هنگام موجود "
-"شدن به شما اطلاع دهیم."
+msgid "This product is currently out of stock. Enter your phone number to be notified when it becomes available."
+msgstr "این محصول در حال حاضر ناموجود است. شماره تلفن خود را وارد کنید تا هنگام موجود شدن به شما اطلاع دهیم."
 
 #: includes/admin/class-settings-page.php:549
 #: includes/class-subscription-manager.php:83
@@ -526,11 +505,8 @@ msgstr "شماره شما با موفقیت ثبت شد."
 #: includes/frontend/class-frontend.php:112
 #: includes/frontend/class-frontend.php:273
 #: includes/frontend/class-shortcode.php:80
-msgid ""
-"You have already registered for this product. We will notify you when it "
-"becomes available."
-msgstr ""
-"شما قبلاً برای این محصول ثبت‌نام کرده‌اید. هنگام موجود شدن به شما اطلاع خواهیم داد."
+msgid "You have already registered for this product. We will notify you when it becomes available."
+msgstr "شما قبلاً برای این محصول ثبت‌نام کرده‌اید. هنگام موجود شدن به شما اطلاع خواهیم داد."
 
 #: includes/admin/class-settings-page.php:560
 msgid "Position"
@@ -557,12 +533,8 @@ msgid "After Product Gallery"
 msgstr "بعد از گالری محصول"
 
 #: includes/admin/class-settings-page.php:581
-msgid ""
-"Note: The exact position may vary depending on your theme. \"Replace Add to Cart"
-"\" hides the default button and quantity field via CSS."
-msgstr ""
-"توجه: موقعیت دقیق ممکن است بسته به قالب شما متفاوت باشد. «جایگزینی افزودن به "
-"سبد خرید»، دکمه پیش‌فرض و فیلد تعداد را از طریق CSS مخفی می‌کند."
+msgid "Note: The exact position may vary depending on your theme. \"Replace Add to Cart\" hides the default button and quantity field via CSS."
+msgstr "توجه: موقعیت دقیق ممکن است بسته به قالب شما متفاوت باشد. «جایگزینی افزودن به سبد خرید»، دکمه پیش‌فرض و فیلد تعداد را از طریق CSS مخفی می‌کند."
 
 #: includes/admin/class-settings-page.php:589
 msgid "Shortcode"
@@ -676,7 +648,7 @@ msgstr "تنظیمات ذخیره شد."
 
 #: includes/admin/class-stats-page.php:137
 msgid "Auto Restock Notifier Statistics"
-msgstr "آمار Auto Restock Notifier"
+msgstr "آمار آگاه‌ساز موجودی"
 
 #: includes/admin/class-stats-page.php:147
 #: includes/admin/class-waitlist-list-table.php:136
@@ -760,12 +732,8 @@ msgid "Delete Failed Logs Only"
 msgstr "حذف فقط گزارش‌های ناموفق"
 
 #: includes/admin/class-stats-page.php:254
-msgid ""
-"WARNING: This will permanently delete ALL notification logs. This action cannot "
-"be undone. Continue?"
-msgstr ""
-"هشدار: این کار تمام گزارش‌های اعلان را برای همیشه حذف می‌کند. این عمل غیرقابل "
-"بازگشت است. ادامه می‌دهید؟"
+msgid "WARNING: This will permanently delete ALL notification logs. This action cannot be undone. Continue?"
+msgstr "هشدار: این کار تمام گزارش‌های اعلان را برای همیشه حذف می‌کند. این عمل غیرقابل بازگشت است. ادامه می‌دهید؟"
 
 #: includes/admin/class-stats-page.php:255
 msgid "Delete All Logs"
@@ -975,7 +943,7 @@ msgstr "هیچ اشتراکی یافت نشد."
 
 #: includes/admin/class-waitlist-page.php:46
 msgid "Auto Restock Notifier Waitlist"
-msgstr "لیست انتظار Auto Restock Notifier"
+msgstr "لیست انتظار آگاه‌ساز موجودی"
 
 #: includes/admin/class-waitlist-page.php:48
 msgid "Export CSV"
@@ -1109,7 +1077,7 @@ msgstr "قرمز - XL"
 
 #: includes/class-core.php:428
 msgid "Auto Restock Notifier Overview"
-msgstr "مرور کلی Auto Restock Notifier"
+msgstr "مرور کلی آگاه‌ساز موجودی"
 
 #: includes/class-core.php:456
 msgid "Active Subscriptions:"
@@ -1140,16 +1108,8 @@ msgid "View Statistics"
 msgstr "مشاهده آمار"
 
 #: includes/class-core.php:507
-msgid ""
-"WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\\n\\n• "
-"All waitlist subscriptions\\n• All notification logs\\n• All plugin settings"
-"\\n• Database tables\\n\\nThis action CANNOT be undone.\\n\\nAre you sure you "
-"want to delete Auto Restock Notifier?"
-msgstr ""
-"هشدار: با حذف Auto Restock Notifier تمامی داده‌ها برای همیشه حذف خواهند شد از جمله:\\n\\n• "
-"تمام اشتراک‌های لیست انتظار\\n• تمام گزارش‌های اعلان\\n• تمام تنظیمات افزونه\\n• "
-"جداول پایگاه داده\\n\\nاین عمل غیرقابل بازگشت است.\\n\\nآیا از حذف Auto Restock Notifier "
-"اطمینان دارید؟"
+msgid "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\\n\\n• All waitlist subscriptions\\n• All notification logs\\n• All plugin settings\\n• Database tables\\n\\nThis action CANNOT be undone.\\n\\nAre you sure you want to delete Auto Restock Notifier?"
+msgstr "هشدار: با حذف آگاه‌ساز موجودی تمامی داده‌ها برای همیشه حذف خواهند شد از جمله:\\n\\n• تمام اشتراک‌های لیست انتظار\\n• تمام گزارش‌های اعلان\\n• تمام تنظیمات افزونه\\n• جداول پایگاه داده\\n\\nاین عمل غیرقابل بازگشت است.\\n\\nآیا از حذف آگاه‌ساز موجودی اطمینان دارید؟"
 
 #: includes/class-notification-manager.php:111
 msgid "Invalid phone or product."
@@ -1392,48 +1352,38 @@ msgstr "نصب ووکامرس"
 
 #: auto-restock-notifier.php:111
 msgid "Auto Restock Notifier requires WooCommerce to be installed and active."
-msgstr "Auto Restock Notifier نیازمند نصب و فعال بودن ووکامرس است."
+msgstr "آگاه‌ساز موجودی نیازمند نصب و فعال بودن ووکامرس است."
 
 #: auto-restock-notifier.php:182 auto-restock-notifier.php:259
 msgid "Auto Restock Notifier:"
-msgstr "Auto Restock Notifier:"
+msgstr "آگاه‌ساز موجودی:"
 
 #: auto-restock-notifier.php:183
-msgid ""
-"This plugin cannot function because WooCommerce is not active. Please install "
-"and activate WooCommerce first."
-msgstr ""
-"این افزونه نمی‌تواند کار کند زیرا ووکامرس فعال نیست. لطفاً ابتدا ووکامرس را نصب و "
-"فعال کنید."
+msgid "This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first."
+msgstr "این افزونه نمی‌تواند کار کند زیرا ووکامرس فعال نیست. لطفاً ابتدا ووکامرس را نصب و فعال کنید."
 
 #: auto-restock-notifier.php:260
-msgid ""
-"WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
-msgstr "ووکامرس مورد نیاز است اما فعال نیست. Auto Restock Notifier در حال حاضر کار نمی‌کند."
+msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
+msgstr "ووکامرس مورد نیاز است اما فعال نیست. آگاه‌ساز موجودی در حال حاضر کار نمی‌کند."
 
 #: auto-restock-notifier.php:284
-msgid ""
-"Warning: Auto Restock Notifier depends on WooCommerce.\n"
+msgid "Warning: Auto Restock Notifier depends on WooCommerce.\n"
 "\n"
 "If you deactivate WooCommerce, Auto Restock Notifier will become non-functional.\n"
 "\n"
-"Your Auto Restock Notifier data (subscriptions, settings) will NOT be deleted and will be "
-"available when you reactivate WooCommerce.\n"
+"Your Auto Restock Notifier data (subscriptions, settings) will NOT be deleted and will be available when you reactivate WooCommerce.\n"
 "\n"
 "Continue?"
-msgstr ""
-"هشدار: Auto Restock Notifier به ووکامرس وابسته است.\n"
+msgstr "هشدار: آگاه‌ساز موجودی به ووکامرس وابسته است.\n"
 "\n"
 "اگر ووکامرس را غیرفعال کنید، عملکرد افزونه متوقف خواهد شد.\n"
 "\n"
-"داده‌های Auto Restock Notifier شما (اشتراک‌ها، تنظیمات) حذف نخواهند شد و در صورت فعال‌سازی "
-"مجدد ووکامرس در دسترس خواهند بود.\n"
+"داده‌های آگاه‌ساز موجودی شما (اشتراک‌ها، تنظیمات) حذف نخواهند شد و در صورت فعال‌سازی مجدد ووکامرس در دسترس خواهند بود.\n"
 "\n"
 "ادامه می‌دهید؟"
 
 #: auto-restock-notifier.php:325
-msgid ""
-"WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n"
+msgid "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n"
 "\n"
 "- All waitlist subscriptions\n"
 "- All notification logs\n"
@@ -1443,8 +1393,7 @@ msgid ""
 "This action CANNOT be undone.\n"
 "\n"
 "Are you sure you want to delete Auto Restock Notifier?"
-msgstr ""
-"هشدار: با حذف Auto Restock Notifier تمام داده‌ها برای همیشه پاک خواهند شد، از جمله:\n"
+msgstr "هشدار: با حذف آگاه‌ساز موجودی تمام داده‌ها برای همیشه پاک خواهند شد، از جمله:\n"
 "\n"
 "- تمام اشتراک‌های لیست انتظار\n"
 "- تمام گزارش‌های اعلان\n"
@@ -1453,7 +1402,7 @@ msgstr ""
 "\n"
 "این عمل غیرقابل بازگشت است.\n"
 "\n"
-"آیا از حذف Auto Restock Notifier اطمینان دارید؟"
+"آیا از حذف آگاه‌ساز موجودی اطمینان دارید؟"
 
 #: templates/notify-form.php:64
 msgid "09xxxxxxxxx"
@@ -1464,12 +1413,8 @@ msgid "https://example.com/auto-restock-notifier"
 msgstr "https://example.com/auto-restock-notifier"
 
 #. Description of the plugin/theme
-msgid ""
-"WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock "
-"products become available."
-msgstr ""
-"مطلع‌کننده موجودی ووکامرس — به مشتریان از طریق پیامک اطلاع دهید که محصولات "
-"ناموجود دوباره موجود شده‌اند."
+msgid "WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock products become available."
+msgstr "مطلع‌کننده موجودی ووکامرس — به مشتریان از طریق پیامک اطلاع دهید که محصولات ناموجود دوباره موجود شده‌اند."
 
 #. Author of the plugin/theme
 msgid "Hamed Takmil (aka silvercover)"
@@ -1478,81 +1423,6 @@ msgstr "حامد تکمیل (silvercover)"
 #. Author URI of the plugin/theme
 msgid "https://silvercover.ir"
 msgstr ""
-
-#~ msgid "No products found."
-#~ msgstr "هیچ محصولی یافت نشد."
-
-#~ msgid "Invalid subscription."
-#~ msgstr "اشتراک نامعتبر است."
-
-#~ msgid "All Products"
-#~ msgstr "تمامی محصولات"
-
-#~ msgid "Search Phone"
-#~ msgstr "جستجوی تلفن"
-
-#~ msgid "Kavenegar library not found."
-#~ msgstr "کتابخانه کاوه‌نگار یافت نشد."
-
-#~ msgid "Kavenegar connection successful! API key is valid."
-#~ msgstr "اتصال کاوه‌نگار موفقیت‌آمیز بود! کلید API معتبر است."
-
-#~ msgid "Kavenegar connection failed. Please check your API key."
-#~ msgstr "اتصال کاوه‌نگار با شکست مواجه شد. لطفاً کلید API خود را بررسی کنید."
-
-#~ msgid "API key is empty. Please enter your Kavenegar API key first."
-#~ msgstr "کلید API خالی است. لطفاً ابتدا کلید API کاوه‌نگار خود را وارد کنید."
-
-#~ msgid "Invalid JSON response from Kavenegar."
-#~ msgstr "پاسخ JSON نامعتبر از کاوه‌نگار."
-
-#~ msgid "Unknown error."
-#~ msgstr "خطای ناشناخته."
-
-#~ msgid "API key expired."
-#~ msgstr "کلید API منقضی شده است."
-
-#~ msgid "Server error. Please try again later."
-#~ msgstr "خطای سرور. لطفاً بعداً دوباره تلاش کنید."
-
-#~ msgid "Invalid sender number."
-#~ msgstr "شماره فرستنده نامعتبر است."
-
-#~ msgid "Sender number not found."
-#~ msgstr "شماره فرستنده یافت نشد."
-
-#~ msgid "Message length exceeds limit."
-#~ msgstr "طول پیام از حد مجاز بیشتر است."
-
-#~ msgid "Receptor count exceeds limit."
-#~ msgstr "تعداد گیرندگان از حد مجاز بیشتر است."
-
-#~ msgid "Sender number is blocked."
-#~ msgstr "شماره فرستنده مسدود شده است."
-
-#~ msgid "Message text is empty."
-#~ msgstr "متن پیام خالی است."
-
-#~ msgid "Pattern not found."
-#~ msgstr "الگو یافت نشد."
-
-#~ msgid "Pattern tokens do not match."
-#~ msgstr "توکن‌های الگو مطابقت ندارند."
-
-#~ msgid "Pattern is disabled."
-#~ msgstr "الگو غیرفعال است."
-
-#~ msgid "SMS sending is not allowed at this time."
-#~ msgstr "در حال حاضر ارسال پیامک مجاز نیست."
-
-#~ msgid "Receptor is blacklisted."
-#~ msgstr "گیرنده در لیست سیاه قرار دارد."
-
-#~ msgid "Auto Restock Notifier Team"
-#~ msgstr "تیم Auto Restock Notifier"
-
-#~ msgid "https://example.com"
-#~ msgstr "https://example.com"
 
 #: includes/admin/class-about-page.php:30
 msgid "WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock products become available."
@@ -1660,4 +1530,79 @@ msgstr "این افزونه به دلیل غیرفعال بودن ووکامرس
 
 #: auto-restock-notifier.php:264
 msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
-msgstr "ووکامرس مورد نیاز است اما فعال نیست. Auto Restock Notifier در حال حاضر غیرفعال است."
+msgstr "ووکامرس مورد نیاز است اما فعال نیست. آگاه‌ساز موجودی در حال حاضر غیرفعال است."
+
+#~ msgid "No products found."
+#~ msgstr "هیچ محصولی یافت نشد."
+
+#~ msgid "Invalid subscription."
+#~ msgstr "اشتراک نامعتبر است."
+
+#~ msgid "All Products"
+#~ msgstr "تمامی محصولات"
+
+#~ msgid "Search Phone"
+#~ msgstr "جستجوی تلفن"
+
+#~ msgid "Kavenegar library not found."
+#~ msgstr "کتابخانه کاوه‌نگار یافت نشد."
+
+#~ msgid "Kavenegar connection successful! API key is valid."
+#~ msgstr "اتصال کاوه‌نگار موفقیت‌آمیز بود! کلید API معتبر است."
+
+#~ msgid "Kavenegar connection failed. Please check your API key."
+#~ msgstr "اتصال کاوه‌نگار با شکست مواجه شد. لطفاً کلید API خود را بررسی کنید."
+
+#~ msgid "API key is empty. Please enter your Kavenegar API key first."
+#~ msgstr "کلید API خالی است. لطفاً ابتدا کلید API کاوه‌نگار خود را وارد کنید."
+
+#~ msgid "Invalid JSON response from Kavenegar."
+#~ msgstr "پاسخ JSON نامعتبر از کاوه‌نگار."
+
+#~ msgid "Unknown error."
+#~ msgstr "خطای ناشناخته."
+
+#~ msgid "API key expired."
+#~ msgstr "کلید API منقضی شده است."
+
+#~ msgid "Server error. Please try again later."
+#~ msgstr "خطای سرور. لطفاً بعداً دوباره تلاش کنید."
+
+#~ msgid "Invalid sender number."
+#~ msgstr "شماره فرستنده نامعتبر است."
+
+#~ msgid "Sender number not found."
+#~ msgstr "شماره فرستنده یافت نشد."
+
+#~ msgid "Message length exceeds limit."
+#~ msgstr "طول پیام از حد مجاز بیشتر است."
+
+#~ msgid "Receptor count exceeds limit."
+#~ msgstr "تعداد گیرندگان از حد مجاز بیشتر است."
+
+#~ msgid "Sender number is blocked."
+#~ msgstr "شماره فرستنده مسدود شده است."
+
+#~ msgid "Message text is empty."
+#~ msgstr "متن پیام خالی است."
+
+#~ msgid "Pattern not found."
+#~ msgstr "الگو یافت نشد."
+
+#~ msgid "Pattern tokens do not match."
+#~ msgstr "توکن‌های الگو مطابقت ندارند."
+
+#~ msgid "Pattern is disabled."
+#~ msgstr "الگو غیرفعال است."
+
+#~ msgid "SMS sending is not allowed at this time."
+#~ msgstr "در حال حاضر ارسال پیامک مجاز نیست."
+
+#~ msgid "Receptor is blacklisted."
+#~ msgstr "گیرنده در لیست سیاه قرار دارد."
+
+#~ msgid "Auto Restock Notifier Team"
+#~ msgstr "تیم Auto Restock Notifier"
+
+#~ msgid "https://example.com"
+#~ msgstr "https://example.com"

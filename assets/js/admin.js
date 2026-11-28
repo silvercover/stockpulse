@@ -70,6 +70,14 @@
                 return isSecretInputReady('input[name="auto_restock_notifier_melipayamak_username"]') &&
                     isSecretInputReady('input[name="auto_restock_notifier_melipayamak_password"]');
             }
+            if (gateway === 'twilio') {
+                return isSecretInputReady('input[name="auto_restock_notifier_twilio_account_sid"]') &&
+                    isSecretInputReady('input[name="auto_restock_notifier_twilio_auth_token"]');
+            }
+            if (gateway === 'vonage') {
+                return isSecretInputReady('input[name="auto_restock_notifier_vonage_api_key"]') &&
+                    isSecretInputReady('input[name="auto_restock_notifier_vonage_api_secret"]');
+            }
             return true;
         }
 
@@ -113,7 +121,11 @@
                 'input[name="auto_restock_notifier_kavenegar_api_key"], ' +
                 'input[name="auto_restock_notifier_smsir_api_key"], ' +
                 'input[name="auto_restock_notifier_melipayamak_username"], ' +
-                'input[name="auto_restock_notifier_melipayamak_password"]'
+                'input[name="auto_restock_notifier_melipayamak_password"], ' +
+                'input[name="auto_restock_notifier_twilio_account_sid"], ' +
+                'input[name="auto_restock_notifier_twilio_auth_token"], ' +
+                'input[name="auto_restock_notifier_vonage_api_key"], ' +
+                'input[name="auto_restock_notifier_vonage_api_secret"]'
             ).on('input change', updateTestButtonsState);
             toggleGatewaySettings();
         }
@@ -219,6 +231,24 @@
                 }
                 if (!$meliPassInput.prop('disabled') && $.trim($meliPassInput.val() || '') !== '') {
                     requestData.password = $.trim($meliPassInput.val());
+                }
+            } else if (selectedGateway === 'twilio') {
+                var $twilioSidInput = $('input[name="auto_restock_notifier_twilio_account_sid"]');
+                var $twilioTokenInput = $('input[name="auto_restock_notifier_twilio_auth_token"]');
+                if (!$twilioSidInput.prop('disabled') && $.trim($twilioSidInput.val() || '') !== '') {
+                    requestData.account_sid = $.trim($twilioSidInput.val());
+                }
+                if (!$twilioTokenInput.prop('disabled') && $.trim($twilioTokenInput.val() || '') !== '') {
+                    requestData.auth_token = $.trim($twilioTokenInput.val());
+                }
+            } else if (selectedGateway === 'vonage') {
+                var $vonageKeyInput = $('input[name="auto_restock_notifier_vonage_api_key"]');
+                var $vonageSecretInput = $('input[name="auto_restock_notifier_vonage_api_secret"]');
+                if (!$vonageKeyInput.prop('disabled') && $.trim($vonageKeyInput.val() || '') !== '') {
+                    requestData.api_key = $.trim($vonageKeyInput.val());
+                }
+                if (!$vonageSecretInput.prop('disabled') && $.trim($vonageSecretInput.val() || '') !== '') {
+                    requestData.api_secret = $.trim($vonageSecretInput.val());
                 }
             }
 
