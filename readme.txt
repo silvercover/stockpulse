@@ -4,7 +4,7 @@ Tags: woocommerce, back in stock, notify, sms, kavenegar, out of stock
 Requires at least: 5.8
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,13 @@ Currently Kavenegar is supported. More gateways can be added via the driver inte
 Yes, customers can subscribe for specific variations.
 
 == Changelog ==
+
+= 1.0.3 =
+* Optimized frontend asset loading so CSS/JS are only enqueued on out-of-stock products or active shortcodes while keeping page caching compatibility.
+* Synced guest subscription cookie state for simple products on cached pages.
+* Added sortable "Total Requests" and "Active Waiting" columns to the Statistics page.
+* Prefilled logged-in users' phone numbers in the waitlist form.
+* Fixed 404 error on the My Account `stockpulse-waitlist` endpoint by registering the WooCommerce query var and flushing rewrite rules.
 
 = 1.0.0 =
 * Initial release

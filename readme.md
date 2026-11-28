@@ -7,7 +7,7 @@
 
 **Never miss a sale because of an out-of-stock product.**
 
-![Version](https://img.shields.io/badge/Version-1.0.2-blue)
+![Version](https://img.shields.io/badge/Version-1.0.3-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759B)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-5.0%2B-96588A)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4)
@@ -216,6 +216,14 @@ stockpulse/
 ```
 
 ## 📝 Changelog
+
+### v1.0.3 — Performance, UX & Endpoint Fixes
+
+- Restricted frontend CSS/JS and inline styles to out-of-stock products (or variable products with out-of-stock variations) and active shortcodes, preserving full compatibility with page caching plugins.
+- Added client-side cookie subscription sync for simple products on cached pages.
+- Added ascending/descending sorting for **Total Requests** and **Active Waiting** columns on the Statistics page (`stockpulse-stats`).
+- Automatically prefilled the phone input for logged-in users from `billing_phone`, `shipping_phone`, `mobile`, `phone`, `digits_phone_no`, phone-formatted `user_login`, or previous subscriptions.
+- Fixed the 404 Not Found error on `/my-account/stockpulse-waitlist/` by registering the WooCommerce query var and flushing rewrite rules on activation/update.
 
 ### v1.0.2 — Security & Performance Update
 
@@ -504,6 +512,14 @@ define('STOCKPULSE_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 - نسخه‌های پشتیبان قدیمی دیتابیس ممکن است همچنان حاوی اطلاعات رمزنگاری‌نشده باشند.
 
 ## 📝 تاریخچه تغییرات
+
+### نسخه 1.0.3 — بهینه‌سازی عملکرد، تجربه کاربری و رفع خطای برگه لیست انتظار
+
+- جلوگیری از تزریق و بارگذاری کدهای CSS/JS افزونه در صفحات غیرضروری و محصولات موجود (بارگذاری فقط در محصولات ناموجود یا شورت‌کدهای فعال با حفظ سازگاری کامل با افزونه‌های کش).
+- همگام‌سازی وضعیت اشتراک کاربران مهمان از روی کوکی در صفحات کش‌شده برای محصولات ساده.
+- افزودن قابلیت مرتب‌سازی صعودی و نزولی ستون‌های **تعداد کل درخواست‌ها** و **انتظار فعال** در جدول پرتقاضاترین محصولات صفحه آمار.
+- پر شدن خودکار شماره موبایل کاربران لاگین‌شده در فیلد فرم (از متاهای شماره موبایل، نام کاربری با فرمت موبایل یا آخرین اشتراک ثبت‌شده).
+- رفع خطای ۴۰۴ برگه `my-account/stockpulse-waitlist/` با ثبت متغیر کوئری ووکامرس و به‌روزرسانی خودکار قوانین بازنویسی (Rewrite Rules).
 
 ### نسخه 1.0.2 — به‌روزرسانی امنیت و عملکرد
 
