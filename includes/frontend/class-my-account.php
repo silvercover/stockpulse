@@ -13,12 +13,23 @@ class MyAccount {
 
     public function init(): void {
         add_filter( 'woocommerce_account_menu_items', array( $this, 'add_menu_item' ) );
+        add_filter( 'woocommerce_get_query_vars', array( $this, 'add_query_vars' ) );
         add_action( 'init', array( $this, 'register_endpoint' ) );
         add_action( 'woocommerce_account_stockpulse-waitlist_endpoint', array( $this, 'render_content' ) );
     }
 
+    public function add_query_vars( array $vars ): array {
+        $vars['stockpulse-waitlist'] = 'stockpulse-waitlist';
+        return $vars;
+    }
+
     public function register_endpoint(): void {
         add_rewrite_endpoint( 'stockpulse-waitlist', EP_ROOT | EP_PAGES );
+
+        if ( get_option( 'stockpulse_rewrite_rules_flushed' ) !== '1' ) {
+            flush_rewrite_rules( false );
+            update_option( 'stockpulse_rewrite_rules_flushed', '1' );
+        }
     }
 
     public function add_menu_item( array $items ): array {

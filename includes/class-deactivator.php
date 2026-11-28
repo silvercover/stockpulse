@@ -14,5 +14,8 @@ class Deactivator {
             as_unschedule_all_actions( 'stockpulse_continue_notifications' );
             as_unschedule_all_actions( 'stockpulse_cleanup_expired' );
         }
+
+        delete_option( 'stockpulse_rewrite_rules_flushed' );
+        flush_rewrite_rules();
     }
 }

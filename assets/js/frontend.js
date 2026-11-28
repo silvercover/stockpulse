@@ -8,6 +8,20 @@
             this.bindUnsubscribeButtons();
             this.bindVariationChanges();
             this.hideOutOfStockCartElements();
+            this.syncSimpleCookieState();
+        },
+
+        /**
+         * Sync already-subscribed state from cookie for simple products on cached pages.
+         */
+        syncSimpleCookieState: function () {
+            var wrappers = document.querySelectorAll('.sp-notify-form-wrapper[data-is-variable="0"][data-is-subscribed="0"]');
+            wrappers.forEach(function (wrapper) {
+                var productId = wrapper.getAttribute('data-product-id');
+                if (productId && SP_Front.checkCookieSubscription(productId, 0)) {
+                    SP_Front.showAlreadySubscribed(wrapper);
+                }
+            });
         },
 
         /**

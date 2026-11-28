@@ -17,6 +17,10 @@ class Activator
         if ( ! Secrets::migrate() ) { return; }
         self::schedule_events();
 
+        add_rewrite_endpoint('stockpulse-waitlist', EP_ROOT | EP_PAGES);
+        flush_rewrite_rules();
+        update_option('stockpulse_rewrite_rules_flushed', '1');
+
         update_option('stockpulse_db_version', STOCKPULSE_VERSION);
     }
 

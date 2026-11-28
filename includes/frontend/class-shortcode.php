@@ -58,8 +58,7 @@ class Shortcode
 
         $phone = '';
         if (is_user_logged_in()) {
-            $user  = wp_get_current_user();
-            $phone = get_user_meta($user->ID, 'billing_phone', true);
+            $phone = Frontend::get_user_default_phone(get_current_user_id());
         }
 
         $heading_text = get_option('stockpulse_heading_text', '');
@@ -90,6 +89,8 @@ class Shortcode
         if (! $is_variable && $subscription['subscribed']) {
             $is_subscribed = true;
         }
+
+        Frontend::enqueue_frontend_assets();
 
         ob_start();
 

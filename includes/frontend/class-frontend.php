@@ -33,7 +33,29 @@ class Frontend
 
     public function enqueue_assets(): void
     {
-        if (! is_product() && ! $this->is_shortcode_page()) {
+        if (! $this->is_visible_for_current_user()) {
+            return;
+        }
+
+        if (! is_product()) {
+            return;
+        }
+
+        $product = wc_get_product(get_queried_object_id());
+
+        if (! $product instanceof \WC_Product || ! $this->product_needs_assets($product)) {
+            return;
+        }
+
+        self::enqueue_frontend_assets();
+    }
+
+    /**
+     * Enqueue frontend CSS, inline styles, JS, and localized data.
+     */
+    public static function enqueue_frontend_assets(): void
+    {
+        if (wp_script_is('stockpulse-frontend', 'enqueued')) {
             return;
         }
 
@@ -95,7 +117,6 @@ class Frontend
         }
     ';
         }
-
 
         wp_add_inline_style('stockpulse-frontend', $custom_css);
 
@@ -235,7 +256,7 @@ class Frontend
             return;
         }
 
-        if (get_post_meta($product->get_id(), '_stockpulse_disabled', true) === 'yes') {
+        if (! $this->product_needs_assets($product)) {
             return;
         }
 
@@ -275,8 +296,7 @@ class Frontend
 
         $phone = '';
         if (is_user_logged_in()) {
-            $user  = wp_get_current_user();
-            $phone = get_user_meta($user->ID, 'billing_phone', true);
+            $phone = self::get_user_default_phone(get_current_user_id());
         }
 
         $is_subscribed    = false;
@@ -362,12 +382,74 @@ class Frontend
         return true;
     }
 
-    private function is_shortcode_page(): bool
+    /**
+     * Check whether a product needs StockPulse assets/form on the page.
+     */
+    private function product_needs_assets(\WC_Product $product): bool
     {
-        global $post;
-        if (! $post) {
+        if (get_post_meta($product->get_id(), '_stockpulse_disabled', true) === 'yes') {
             return false;
         }
-        return has_shortcode($post->post_content, 'stockpulse_form');
+
+        if ($product->is_type('variable')) {
+            if (! $product->is_in_stock()) {
+                return true;
+            }
+
+            foreach ($product->get_children() as $child_id) {
+                $variation = wc_get_product($child_id);
+                if ($variation && ! $variation->is_in_stock()) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        return ! $product->is_in_stock();
+    }
+
+    /**
+     * Resolve default phone number for a logged-in user.
+     */
+    public static function get_user_default_phone(int $user_id): string
+    {
+        if ($user_id <= 0) {
+            return '';
+        }
+
+        $phone     = '';
+        $meta_keys = array('billing_phone', 'shipping_phone', 'mobile', 'phone', 'digits_phone_no');
+
+        foreach ($meta_keys as $key) {
+            $value = trim((string) get_user_meta($user_id, $key, true));
+            if ($value !== '') {
+                $phone = $value;
+                break;
+            }
+        }
+
+        if ($phone === '') {
+            $user = get_userdata($user_id);
+            if ($user && preg_match('/^(\+98|0)?9\d{9}$/', $user->user_login)) {
+                $phone = $user->user_login;
+            }
+        }
+
+        if ($phone === '') {
+            global $wpdb;
+            $table = \StockPulse\Database::get_subscriptions_table();
+            $last_phone = $wpdb->get_var(
+                $wpdb->prepare(
+                    "SELECT phone FROM {$table} WHERE user_id = %d AND phone <> '' ORDER BY id DESC LIMIT 1",
+                    $user_id
+                )
+            );
+            if (! empty($last_phone)) {
+                $phone = (string) $last_phone;
+            }
+        }
+
+        return (string) apply_filters('stockpulse_user_default_phone', $phone, $user_id);
     }
 }

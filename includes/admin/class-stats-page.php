@@ -82,11 +82,21 @@ class StatsPage {
             $log_failed = (int) ( $log_stats['failed_count'] ?? 0 );
         }
 
-        // Pagination for popular products
+        // Pagination and sorting for popular products
         $current_page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
         $offset       = ( $current_page - 1 ) * $this->per_page;
 
         $stock_filter = isset( $_GET['stock_status'] ) ? sanitize_text_field( wp_unslash( $_GET['stock_status'] ) ) : '';
+
+        $allowed_orderby = array(
+            'demand_count' => 'demand_count',
+            'active_count' => 'active_count',
+        );
+        $raw_orderby = isset( $_GET['orderby'] ) ? sanitize_key( wp_unslash( $_GET['orderby'] ) ) : 'demand_count';
+        $orderby     = $allowed_orderby[ $raw_orderby ] ?? 'demand_count';
+
+        $raw_order = isset( $_GET['order'] ) ? strtoupper( sanitize_key( wp_unslash( $_GET['order'] ) ) ) : 'DESC';
+        $order     = in_array( $raw_order, array( 'ASC', 'DESC' ), true ) ? $raw_order : 'DESC';
 
         $total_products = (int) $wpdb->get_var(
             "SELECT COUNT(*) FROM (
@@ -107,7 +117,7 @@ class StatsPage {
                     SUM(CASE WHEN s.status = 'active' THEN 1 ELSE 0 END) as active_count
                 FROM {$table} AS s
                 GROUP BY s.product_id, s.variation_id
-                ORDER BY demand_count DESC
+                ORDER BY {$orderby} {$order}, s.product_id ASC
                 LIMIT %d OFFSET %d",
                 $this->per_page,
                 $offset
@@ -266,6 +276,12 @@ class StatsPage {
             <div class="sp-stats-filters">
                 <form method="get">
                     <input type="hidden" name="page" value="stockpulse-stats">
+                    <?php if ( isset( $_GET['orderby'] ) ) : ?>
+                        <input type="hidden" name="orderby" value="<?php echo esc_attr( $orderby ); ?>">
+                    <?php endif; ?>
+                    <?php if ( isset( $_GET['order'] ) ) : ?>
+                        <input type="hidden" name="order" value="<?php echo esc_attr( strtolower( $order ) ); ?>">
+                    <?php endif; ?>
                     <select name="stock_status">
                         <option value=""><?php esc_html_e( 'All Stock Statuses', 'stockpulse' ); ?></option>
                         <option value="outofstock" <?php selected( $stock_filter, 'outofstock' ); ?>>
@@ -289,8 +305,8 @@ class StatsPage {
                             <th><?php esc_html_e( 'Product', 'stockpulse' ); ?></th>
                             <th><?php esc_html_e( 'Variation', 'stockpulse' ); ?></th>
                             <th><?php esc_html_e( 'Stock Status', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Total Requests', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Active Waiting', 'stockpulse' ); ?></th>
+                            <?php $this->render_sortable_header( 'demand_count', __( 'Total Requests', 'stockpulse' ), $orderby, $order ); ?>
+                            <?php $this->render_sortable_header( 'active_count', __( 'Active Waiting', 'stockpulse' ), $orderby, $order ); ?>
                         </tr>
                     </thead>
                     <tbody>
@@ -362,6 +378,12 @@ class StatsPage {
                         if ( ! empty( $stock_filter ) ) {
                             $pagination_args['add_args']['stock_status'] = $stock_filter;
                         }
+                        if ( isset( $_GET['orderby'] ) ) {
+                            $pagination_args['add_args']['orderby'] = $orderby;
+                        }
+                        if ( isset( $_GET['order'] ) ) {
+                            $pagination_args['add_args']['order'] = strtolower( $order );
+                        }
 
                         echo paginate_links( $pagination_args );
                         ?>
@@ -380,6 +402,35 @@ class StatsPage {
 
             <?php endif; ?>
         </div>
+        <?php
+    }
+
+    /**
+     * Render a sortable table header cell using WordPress admin sorting classes.
+     */
+    private function render_sortable_header( string $column, string $label, string $current_orderby, string $current_order ): void {
+        $is_sorted  = ( $current_orderby === $column );
+        $order_lc   = strtolower( $current_order );
+        $next_order = ( $is_sorted && $order_lc === 'desc' ) ? 'asc' : 'desc';
+        $class      = $is_sorted ? 'sorted ' . $order_lc : 'sortable desc';
+
+        $url = add_query_arg(
+            array(
+                'orderby' => $column,
+                'order'   => $next_order,
+                'paged'   => 1,
+            )
+        );
+        ?>
+        <th scope="col" class="manage-column <?php echo esc_attr( $class ); ?>">
+            <a href="<?php echo esc_url( $url ); ?>">
+                <span><?php echo esc_html( $label ); ?></span>
+                <span class="sorting-indicators">
+                    <span class="sorting-indicator asc" aria-hidden="true"></span>
+                    <span class="sorting-indicator desc" aria-hidden="true"></span>
+                </span>
+            </a>
+        </th>
         <?php
     }
 
