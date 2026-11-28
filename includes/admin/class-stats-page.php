@@ -1,8 +1,8 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
-use StockPulse\Database;
+use AutoRestockNotifier\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -146,9 +146,9 @@ class StatsPage {
 
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e( 'StockPulse Statistics', 'stockpulse' ); ?></h1>
+            <h1><?php esc_html_e( 'Auto Restock Notifier Statistics', 'auto-restock-notifier' ); ?></h1>
 
-            <?php settings_errors( 'stockpulse_stats' ); ?>
+            <?php settings_errors( 'auto_restock_notifier_stats' ); ?>
 
             <!-- Summary Cards -->
             <div class="sp-stats-cards">
@@ -156,74 +156,74 @@ class StatsPage {
                     <div class="sp-stat-icon">📋</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( number_format_i18n( $stats['active_count'] ) ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Active', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Active', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
                 <div class="sp-stat-card sp-stat-notified">
                     <div class="sp-stat-icon">📨</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( number_format_i18n( $stats['notified_count'] ) ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Notified', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Notified', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
                 <div class="sp-stat-card sp-stat-converted">
                     <div class="sp-stat-icon">🛒</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( number_format_i18n( $stats['converted_count'] ) ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Converted', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Converted', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
                 <div class="sp-stat-card sp-stat-rate">
                     <div class="sp-stat-icon">📊</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( $conversion_rate . '%' ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Conversion Rate', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Conversion Rate', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
                 <div class="sp-stat-card">
                     <div class="sp-stat-icon">📅</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( number_format_i18n( $today_count ) ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Today', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Today', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
                 <div class="sp-stat-card">
                     <div class="sp-stat-icon">📆</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( number_format_i18n( $recent_count ) ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Last 7 Days', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Last 7 Days', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
                 <div class="sp-stat-card">
                     <div class="sp-stat-icon">📁</div>
                     <div class="sp-stat-content">
                         <div class="sp-stat-number"><?php echo esc_html( number_format_i18n( $stats['total'] ) ); ?></div>
-                        <div class="sp-stat-label"><?php esc_html_e( 'Total', 'stockpulse' ); ?></div>
+                        <div class="sp-stat-label"><?php esc_html_e( 'Total', 'auto-restock-notifier' ); ?></div>
                     </div>
                 </div>
             </div>
 
             <!-- Notification Logs Management -->
-            <h2><?php esc_html_e( 'Notification Logs', 'stockpulse' ); ?></h2>
+            <h2><?php esc_html_e( 'Notification Logs', 'auto-restock-notifier' ); ?></h2>
 
             <div class="sp-logs-summary">
                 <table class="widefat" style="max-width:600px;">
                     <tbody>
                         <tr>
-                            <td><strong><?php esc_html_e( 'Total Log Records', 'stockpulse' ); ?></strong></td>
+                            <td><strong><?php esc_html_e( 'Total Log Records', 'auto-restock-notifier' ); ?></strong></td>
                             <td><?php echo esc_html( number_format_i18n( $log_count ) ); ?></td>
                         </tr>
                         <tr>
-                            <td><strong><?php esc_html_e( 'Sent Successfully', 'stockpulse' ); ?></strong></td>
+                            <td><strong><?php esc_html_e( 'Sent Successfully', 'auto-restock-notifier' ); ?></strong></td>
                             <td><span style="color:green;"><?php echo esc_html( number_format_i18n( $log_sent ) ); ?></span></td>
                         </tr>
                         <tr>
-                            <td><strong><?php esc_html_e( 'Failed', 'stockpulse' ); ?></strong></td>
+                            <td><strong><?php esc_html_e( 'Failed', 'auto-restock-notifier' ); ?></strong></td>
                             <td><span style="color:red;"><?php echo esc_html( number_format_i18n( $log_failed ) ); ?></span></td>
                         </tr>
                         <?php if ( ! empty( $log_oldest ) ) : ?>
                             <tr>
-                                <td><strong><?php esc_html_e( 'Oldest Record', 'stockpulse' ); ?></strong></td>
+                                <td><strong><?php esc_html_e( 'Oldest Record', 'auto-restock-notifier' ); ?></strong></td>
                                 <td><?php echo esc_html( wp_date( 'Y/m/d H:i', strtotime( $log_oldest ) ) ); ?></td>
                             </tr>
                         <?php endif; ?>
@@ -233,38 +233,38 @@ class StatsPage {
                 <?php if ( $log_count > 0 ) : ?>
                     <div class="sp-logs-actions" style="margin-top:15px;">
                         <form method="post" style="display:inline-block; margin-left:10px;">
-                            <?php wp_nonce_field( 'stockpulse_purge_logs', '_sp_purge_nonce' ); ?>
+                            <?php wp_nonce_field( 'auto_restock_notifier_purge_logs', '_sp_purge_nonce' ); ?>
                             <input type="hidden" name="sp_purge_logs" value="older_than_30">
                             <button type="submit" class="button"
-                                    onclick="return confirm('<?php echo esc_js( __( 'Delete all notification logs older than 30 days?', 'stockpulse' ) ); ?>')">
-                                <?php esc_html_e( 'Delete Logs Older Than 30 Days', 'stockpulse' ); ?>
+                                    onclick="return confirm('<?php echo esc_js( __( 'Delete all notification logs older than 30 days?', 'auto-restock-notifier' ) ); ?>')">
+                                <?php esc_html_e( 'Delete Logs Older Than 30 Days', 'auto-restock-notifier' ); ?>
                             </button>
                         </form>
 
                         <form method="post" style="display:inline-block; margin-left:10px;">
-                            <?php wp_nonce_field( 'stockpulse_purge_logs', '_sp_purge_nonce' ); ?>
+                            <?php wp_nonce_field( 'auto_restock_notifier_purge_logs', '_sp_purge_nonce' ); ?>
                             <input type="hidden" name="sp_purge_logs" value="older_than_60">
                             <button type="submit" class="button"
-                                    onclick="return confirm('<?php echo esc_js( __( 'Delete all notification logs older than 60 days?', 'stockpulse' ) ); ?>')">
-                                <?php esc_html_e( 'Delete Logs Older Than 60 Days', 'stockpulse' ); ?>
+                                    onclick="return confirm('<?php echo esc_js( __( 'Delete all notification logs older than 60 days?', 'auto-restock-notifier' ) ); ?>')">
+                                <?php esc_html_e( 'Delete Logs Older Than 60 Days', 'auto-restock-notifier' ); ?>
                             </button>
                         </form>
 
                         <form method="post" style="display:inline-block; margin-left:10px;">
-                            <?php wp_nonce_field( 'stockpulse_purge_logs', '_sp_purge_nonce' ); ?>
+                            <?php wp_nonce_field( 'auto_restock_notifier_purge_logs', '_sp_purge_nonce' ); ?>
                             <input type="hidden" name="sp_purge_logs" value="failed_only">
                             <button type="submit" class="button"
-                                    onclick="return confirm('<?php echo esc_js( __( 'Delete all failed notification logs?', 'stockpulse' ) ); ?>')">
-                                <?php esc_html_e( 'Delete Failed Logs Only', 'stockpulse' ); ?>
+                                    onclick="return confirm('<?php echo esc_js( __( 'Delete all failed notification logs?', 'auto-restock-notifier' ) ); ?>')">
+                                <?php esc_html_e( 'Delete Failed Logs Only', 'auto-restock-notifier' ); ?>
                             </button>
                         </form>
 
                         <form method="post" style="display:inline-block; margin-left:10px;">
-                            <?php wp_nonce_field( 'stockpulse_purge_logs', '_sp_purge_nonce' ); ?>
+                            <?php wp_nonce_field( 'auto_restock_notifier_purge_logs', '_sp_purge_nonce' ); ?>
                             <input type="hidden" name="sp_purge_logs" value="all">
                             <button type="submit" class="button button-link-delete"
-                                    onclick="return confirm('<?php echo esc_js( __( 'WARNING: This will permanently delete ALL notification logs. This action cannot be undone. Continue?', 'stockpulse' ) ); ?>')">
-                                <?php esc_html_e( 'Delete All Logs', 'stockpulse' ); ?>
+                                    onclick="return confirm('<?php echo esc_js( __( 'WARNING: This will permanently delete ALL notification logs. This action cannot be undone. Continue?', 'auto-restock-notifier' ) ); ?>')">
+                                <?php esc_html_e( 'Delete All Logs', 'auto-restock-notifier' ); ?>
                             </button>
                         </form>
                     </div>
@@ -272,12 +272,12 @@ class StatsPage {
             </div>
 
             <!-- Most Demanded Products -->
-            <h2 style="margin-top:30px;"><?php esc_html_e( 'Most Demanded Products', 'stockpulse' ); ?></h2>
+            <h2 style="margin-top:30px;"><?php esc_html_e( 'Most Demanded Products', 'auto-restock-notifier' ); ?></h2>
 
             <!-- Filters -->
             <div class="sp-stats-filters">
                 <form method="get">
-                    <input type="hidden" name="page" value="stockpulse-stats">
+                    <input type="hidden" name="page" value="auto-restock-notifier-stats">
                     <?php if ( isset( $_GET['orderby'] ) ) : ?>
                         <input type="hidden" name="orderby" value="<?php echo esc_attr( $orderby ); ?>">
                     <?php endif; ?>
@@ -285,30 +285,30 @@ class StatsPage {
                         <input type="hidden" name="order" value="<?php echo esc_attr( strtolower( $order ) ); ?>">
                     <?php endif; ?>
                     <select name="stock_status">
-                        <option value=""><?php esc_html_e( 'All Stock Statuses', 'stockpulse' ); ?></option>
+                        <option value=""><?php esc_html_e( 'All Stock Statuses', 'auto-restock-notifier' ); ?></option>
                         <option value="outofstock" <?php selected( $stock_filter, 'outofstock' ); ?>>
-                            <?php esc_html_e( 'Out of Stock Only', 'stockpulse' ); ?>
+                            <?php esc_html_e( 'Out of Stock Only', 'auto-restock-notifier' ); ?>
                         </option>
                         <option value="instock" <?php selected( $stock_filter, 'instock' ); ?>>
-                            <?php esc_html_e( 'In Stock Only', 'stockpulse' ); ?>
+                            <?php esc_html_e( 'In Stock Only', 'auto-restock-notifier' ); ?>
                         </option>
                     </select>
-                    <?php submit_button( __( 'Filter', 'stockpulse' ), 'secondary', 'filter_action', false ); ?>
+                    <?php submit_button( __( 'Filter', 'auto-restock-notifier' ), 'secondary', 'filter_action', false ); ?>
                 </form>
             </div>
 
             <?php if ( empty( $popular_products ) ) : ?>
-                <p><?php esc_html_e( 'No data available yet.', 'stockpulse' ); ?></p>
+                <p><?php esc_html_e( 'No data available yet.', 'auto-restock-notifier' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th><?php esc_html_e( 'Product', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Variation', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Stock Status', 'stockpulse' ); ?></th>
-                            <?php $this->render_sortable_header( 'demand_count', __( 'Total Requests', 'stockpulse' ), $orderby, $order ); ?>
-                            <?php $this->render_sortable_header( 'active_count', __( 'Active Waiting', 'stockpulse' ), $orderby, $order ); ?>
+                            <th><?php esc_html_e( 'Product', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Variation', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Stock Status', 'auto-restock-notifier' ); ?></th>
+                            <?php $this->render_sortable_header( 'demand_count', __( 'Total Requests', 'auto-restock-notifier' ), $orderby, $order ); ?>
+                            <?php $this->render_sortable_header( 'active_count', __( 'Active Waiting', 'auto-restock-notifier' ), $orderby, $order ); ?>
                         </tr>
                     </thead>
                     <tbody>
@@ -350,9 +350,9 @@ class StatsPage {
                                 <td><?php echo esc_html( $variation_label ); ?></td>
                                 <td>
                                     <?php if ( $in_stock ) : ?>
-                                        <span style="color:green;">&#10003; <?php esc_html_e( 'In Stock', 'stockpulse' ); ?></span>
+                                        <span style="color:green;">&#10003; <?php esc_html_e( 'In Stock', 'auto-restock-notifier' ); ?></span>
                                     <?php else : ?>
-                                        <span style="color:red;">&#10007; <?php esc_html_e( 'Out of Stock', 'stockpulse' ); ?></span>
+                                        <span style="color:red;">&#10007; <?php esc_html_e( 'Out of Stock', 'auto-restock-notifier' ); ?></span>
                                     <?php endif; ?>
                                 </td>
                                 <td><strong><?php echo esc_html( number_format_i18n( $row['demand_count'] ) ); ?></strong></td>
@@ -371,8 +371,8 @@ class StatsPage {
                             'format'    => '',
                             'current'   => $current_page,
                             'total'     => $total_pages,
-                            'prev_text' => '&laquo; ' . __( 'Previous', 'stockpulse' ),
-                            'next_text' => __( 'Next', 'stockpulse' ) . ' &raquo;',
+                            'prev_text' => '&laquo; ' . __( 'Previous', 'auto-restock-notifier' ),
+                            'next_text' => __( 'Next', 'auto-restock-notifier' ) . ' &raquo;',
                             'type'      => 'plain',
                             'add_args'  => array(),
                         );
@@ -393,7 +393,7 @@ class StatsPage {
                             <?php
                             printf(
                                 /* translators: 1: current page number, 2: total pages, 3: total products */
-                                esc_html__( 'Page %1$d of %2$d (%3$d products)', 'stockpulse' ),
+                                esc_html__( 'Page %1$d of %2$d (%3$d products)', 'auto-restock-notifier' ),
                                 absint( $current_page ),
                                 absint( $total_pages ),
                                 absint( $total_products )
@@ -451,8 +451,8 @@ class StatsPage {
 
         $nonce = sanitize_text_field( wp_unslash( $_POST['_sp_purge_nonce'] ) );
 
-        if ( ! wp_verify_nonce( $nonce, 'stockpulse_purge_logs' ) ) {
-            add_settings_error( 'stockpulse_stats', 'nonce_failed', __( 'Security check failed.', 'stockpulse' ), 'error' );
+        if ( ! wp_verify_nonce( $nonce, 'auto_restock_notifier_purge_logs' ) ) {
+            add_settings_error( 'auto_restock_notifier_stats', 'nonce_failed', __( 'Security check failed.', 'auto-restock-notifier' ), 'error' );
             return;
         }
 
@@ -464,7 +464,7 @@ class StatsPage {
         $log_table = Database::get_notifications_log_table();
 
         if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $log_table ) ) !== $log_table ) {
-            add_settings_error( 'stockpulse_stats', 'no_table', __( 'Log table does not exist.', 'stockpulse' ), 'error' );
+            add_settings_error( 'auto_restock_notifier_stats', 'no_table', __( 'Log table does not exist.', 'auto-restock-notifier' ), 'error' );
             return;
         }
 
@@ -496,26 +496,26 @@ class StatsPage {
                 break;
 
             default:
-                add_settings_error( 'stockpulse_stats', 'invalid_action', __( 'Invalid purge action.', 'stockpulse' ), 'error' );
+                add_settings_error( 'auto_restock_notifier_stats', 'invalid_action', __( 'Invalid purge action.', 'auto-restock-notifier' ), 'error' );
                 return;
         }
 
         if ( $deleted !== false ) {
             $messages = array(
-                'older_than_30' => __( 'Logs older than 30 days have been deleted.', 'stockpulse' ),
-                'older_than_60' => __( 'Logs older than 60 days have been deleted.', 'stockpulse' ),
-                'failed_only'   => __( 'All failed logs have been deleted.', 'stockpulse' ),
-                'all'           => __( 'All notification logs have been deleted.', 'stockpulse' ),
+                'older_than_30' => __( 'Logs older than 30 days have been deleted.', 'auto-restock-notifier' ),
+                'older_than_60' => __( 'Logs older than 60 days have been deleted.', 'auto-restock-notifier' ),
+                'failed_only'   => __( 'All failed logs have been deleted.', 'auto-restock-notifier' ),
+                'all'           => __( 'All notification logs have been deleted.', 'auto-restock-notifier' ),
             );
 
             add_settings_error(
-                'stockpulse_stats',
+                'auto_restock_notifier_stats',
                 'purge_success',
-                $messages[ $action ] ?? __( 'Logs purged.', 'stockpulse' ),
+                $messages[ $action ] ?? __( 'Logs purged.', 'auto-restock-notifier' ),
                 'success'
             );
         } else {
-            add_settings_error( 'stockpulse_stats', 'purge_failed', __( 'Failed to purge logs.', 'stockpulse' ), 'error' );
+            add_settings_error( 'auto_restock_notifier_stats', 'purge_failed', __( 'Failed to purge logs.', 'auto-restock-notifier' ), 'error' );
         }
     }
 }

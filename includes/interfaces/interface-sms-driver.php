@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse\Interfaces;
+namespace AutoRestockNotifier\Interfaces;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

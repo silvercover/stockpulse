@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -21,41 +21,41 @@ class SubscriptionManager {
         $product_id   = absint( $data['product_id'] ?? 0 );
         $variation_id = absint( $data['variation_id'] ?? 0 );
         $ip_address   = $this->get_client_ip();
-        $visibility = get_option( 'stockpulse_user_visibility', 'both' );
-        if ( get_option( 'stockpulse_enabled', 'yes' ) !== 'yes' || ( $visibility === 'logged_in' && ! is_user_logged_in() ) || ( $visibility === 'guest' && is_user_logged_in() ) ) {
-            return array( 'success' => false, 'message' => __( 'Notifications are not available for this product.', 'stockpulse' ) );
+        $visibility = get_option( 'auto_restock_notifier_user_visibility', 'both' );
+        if ( get_option( 'auto_restock_notifier_enabled', 'yes' ) !== 'yes' || ( $visibility === 'logged_in' && ! is_user_logged_in() ) || ( $visibility === 'guest' && is_user_logged_in() ) ) {
+            return array( 'success' => false, 'message' => __( 'Notifications are not available for this product.', 'auto-restock-notifier' ) );
         }
 
         if ( empty( $phone ) || $product_id <= 0 ) {
-            return array( 'success' => false, 'message' => __( 'Phone number and product are required.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'Phone number and product are required.', 'auto-restock-notifier' ) );
         }
 
         $phone = $this->normalize_phone( $phone );
 
         if ( ! $this->validate_phone( $phone ) ) {
-            return array( 'success' => false, 'message' => __( 'Invalid phone number format.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'Invalid phone number format.', 'auto-restock-notifier' ) );
         }
 
         // Security: verify product is actually out of stock
         $parent = wc_get_product( $product_id );
         $product = wc_get_product( $variation_id ?: $product_id );
         if ( ! $parent || ! $product || $parent->get_status() !== 'publish' || $parent->is_type( 'variation' ) || post_password_required( $product_id ) || $product->get_status() !== 'publish' || ( $variation_id && ( ! $parent->is_type( 'variable' ) || ! $product->is_type( 'variation' ) || $product->get_parent_id() !== $product_id ) ) || ( ! $variation_id && $parent->is_type( 'variable' ) ) ) {
-            return array( 'success' => false, 'message' => __( 'Invalid product.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'Invalid product.', 'auto-restock-notifier' ) );
         }
         if ( $product->is_in_stock() ) {
-            return array( 'success' => false, 'message' => __( 'This product is currently in stock.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'This product is currently in stock.', 'auto-restock-notifier' ) );
         }
 
-        if ( get_post_meta( $product_id, '_stockpulse_disabled', true ) === 'yes' ) {
-            return array( 'success' => false, 'message' => __( 'Notifications are not available for this product.', 'stockpulse' ) );
+        if ( get_post_meta( $product_id, '_auto_restock_notifier_disabled', true ) === 'yes' ) {
+            return array( 'success' => false, 'message' => __( 'Notifications are not available for this product.', 'auto-restock-notifier' ) );
         }
 
         if ( $this->rate_limiter->is_rate_limited( $ip_address ) ) {
-            return array( 'success' => false, 'message' => __( 'Too many requests. Please try again later.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'Too many requests. Please try again later.', 'auto-restock-notifier' ) );
         }
 
         if ( $this->find_active_subscription_id( $product_id, $variation_id ) || $this->subscription_exists( $phone, $product_id, $variation_id ) ) {
-            return array( 'success' => false, 'message' => __( 'You are already subscribed for this product.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'You are already subscribed for this product.', 'auto-restock-notifier' ) );
         }
 
         global $wpdb;
@@ -81,18 +81,18 @@ class SubscriptionManager {
         );
 
         if ( $inserted === false ) {
-            return array( 'success' => false, 'message' => __( 'An error occurred. Please try again.', 'stockpulse' ) );
+            return array( 'success' => false, 'message' => __( 'An error occurred. Please try again.', 'auto-restock-notifier' ) );
         }
 
         $subscription_id = $wpdb->insert_id;
 
         if ( $token ) { $this->set_subscription_cookie( $product_id, $variation_id, $token ); }
 
-        do_action( 'stockpulse_subscription_created', $subscription_id, $product_id, $variation_id, $phone );
+        do_action( 'auto_restock_notifier_subscription_created', $subscription_id, $product_id, $variation_id, $phone );
 
-        $success_message = get_option( 'stockpulse_success_message', '' );
+        $success_message = get_option( 'auto_restock_notifier_success_message', '' );
         if ( empty( $success_message ) ) {
-            $success_message = __( 'Your number has been successfully registered.', 'stockpulse' );
+            $success_message = __( 'Your number has been successfully registered.', 'auto-restock-notifier' );
         }
 
         return array( 'success' => true, 'message' => $success_message );
@@ -268,7 +268,7 @@ class SubscriptionManager {
     }
 
     public function cleanup_expired(): int {
-        $expire_days = absint( get_option( 'stockpulse_expire_days', 90 ) );
+        $expire_days = absint( get_option( 'auto_restock_notifier_expire_days', 90 ) );
         if ( $expire_days <= 0 ) {
             return 0;
         }
@@ -318,7 +318,7 @@ class SubscriptionManager {
      */
     private function get_client_ip(): string {
         // Only trust proxy headers if explicitly configured
-        $trusted_proxy_headers = apply_filters( 'stockpulse_trusted_proxy_headers', array() );
+        $trusted_proxy_headers = apply_filters( 'auto_restock_notifier_trusted_proxy_headers', array() );
 
         foreach ( $trusted_proxy_headers as $key ) {
             $key = strtoupper( str_replace( '-', '_', $key ) );
@@ -354,9 +354,9 @@ class SubscriptionManager {
     private function write_owner_cookie( array $existing ): void {
         $value = wp_json_encode( $existing );
         if ( ! headers_sent() ) {
-            setcookie( 'stockpulse_owners', $value, array( 'expires' => time() + 90 * DAY_IN_SECONDS, 'path' => COOKIEPATH ?: '/', 'domain' => COOKIE_DOMAIN ?: '', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ) );
+            setcookie( 'auto_restock_notifier_owners', $value, array( 'expires' => time() + 90 * DAY_IN_SECONDS, 'path' => COOKIEPATH ?: '/', 'domain' => COOKIE_DOMAIN ?: '', 'secure' => is_ssl(), 'httponly' => true, 'samesite' => 'Lax' ) );
         }
-        $_COOKIE['stockpulse_owners'] = $value;
+        $_COOKIE['auto_restock_notifier_owners'] = $value;
     }
 
     /**
@@ -373,7 +373,7 @@ class SubscriptionManager {
      * Prevents cookie manipulation from causing issues.
      */
     private function parse_subscription_cookie(): array {
-        $raw = isset( $_COOKIE['stockpulse_owners'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['stockpulse_owners'] ) ) : '';
+        $raw = isset( $_COOKIE['auto_restock_notifier_owners'] ) ? sanitize_text_field( wp_unslash( $_COOKIE['auto_restock_notifier_owners'] ) ) : '';
         if ( ! is_string( $raw ) || strlen( $raw ) > 4096 ) { return array(); }
         $decoded = json_decode( wp_unslash( $raw ), true );
         $valid = array();

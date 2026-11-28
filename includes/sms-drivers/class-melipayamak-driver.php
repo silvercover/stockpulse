@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse\SmsDrivers;
+namespace AutoRestockNotifier\SmsDrivers;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -56,7 +56,7 @@ class MelipayamakDriver {
         if ( $code === 200 && (int) $ret_status === 1 ) {
             return array(
                 'success' => true,
-                'message' => __( 'SMS sent successfully via MeliPayamak.', 'stockpulse' ),
+                'message' => __( 'SMS sent successfully via MeliPayamak.', 'auto-restock-notifier' ),
             );
         }
 
@@ -64,7 +64,7 @@ class MelipayamakDriver {
             'success' => false,
             'message' => ! empty( $str_status )
                 ? $str_status
-                : __( 'Unknown error from MeliPayamak.', 'stockpulse' ),
+                : __( 'Unknown error from MeliPayamak.', 'auto-restock-notifier' ),
         );
     }
 
@@ -109,7 +109,7 @@ class MelipayamakDriver {
         if ( $code === 200 && (int) $ret_status === 1 ) {
             return array(
                 'success' => true,
-                'message' => __( 'SMS sent successfully via MeliPayamak pattern.', 'stockpulse' ),
+                'message' => __( 'SMS sent successfully via MeliPayamak pattern.', 'auto-restock-notifier' ),
             );
         }
 
@@ -117,7 +117,7 @@ class MelipayamakDriver {
             'success' => false,
             'message' => ! empty( $str_status )
                 ? $str_status
-                : __( 'Failed to send SMS via MeliPayamak pattern.', 'stockpulse' ),
+                : __( 'Failed to send SMS via MeliPayamak pattern.', 'auto-restock-notifier' ),
         );
     }
 
@@ -153,7 +153,7 @@ class MelipayamakDriver {
             if ( $credit >= 0 ) {
                 return array(
                     'success' => true,
-                    'message' => __( 'Connection successful.', 'stockpulse' ),
+                    'message' => __( 'Connection successful.', 'auto-restock-notifier' ),
                     'credit'  => $credit,
                 );
             }
@@ -161,7 +161,7 @@ class MelipayamakDriver {
 
         return array(
             'success' => false,
-            'message' => $data['StrRetStatus'] ?? __( 'Failed to get credit. Check username/password.', 'stockpulse' ),
+            'message' => $data['StrRetStatus'] ?? __( 'Failed to get credit. Check username/password.', 'auto-restock-notifier' ),
             'credit'  => 0,
         );
     }

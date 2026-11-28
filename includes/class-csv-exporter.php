@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -56,7 +56,7 @@ class CsvExporter
             $results = $wpdb->get_results("SELECT s.* FROM {$table} AS s WHERE {$where_clause} ORDER BY s.id DESC", ARRAY_A);
         }
 
-        $filename = 'stockpulse-export-' . gmdate('Y-m-d-His') . '.csv';
+        $filename = 'auto-restock-notifier-export-' . gmdate('Y-m-d-His') . '.csv';
 
         // Security headers
         header('Content-Type: text/csv; charset=utf-8');

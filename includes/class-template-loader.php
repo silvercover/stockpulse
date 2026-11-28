@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -12,12 +12,12 @@ class TemplateLoader {
      * Locate a template file.
      *
      * Search order:
-     * 1. yourtheme/stockpulse/{template_name}
+     * 1. yourtheme/auto-restock-notifier/{template_name}
      * 2. yourtheme/{template_name}
      * 3. plugin/templates/{template_name}
      *
      * @param string $template_name Template file name (e.g. 'notify-form.php').
-     * @param string $template_path Optional. Theme subdirectory to search in. Default 'stockpulse/'.
+     * @param string $template_path Optional. Theme subdirectory to search in. Default 'auto-restock-notifier/'.
      * @param string $default_path  Optional. Plugin default template path.
      * @return string Full path to the located template file.
      */
@@ -30,7 +30,7 @@ class TemplateLoader {
             $default_path = self::get_plugin_template_path();
         }
 
-        // 1. Look in theme/stockpulse/
+        // 1. Look in theme/auto-restock-notifier/
         $template = locate_template( array(
             trailingslashit( $template_path ) . $template_name,
             $template_name,
@@ -41,7 +41,7 @@ class TemplateLoader {
             $template = trailingslashit( $default_path ) . $template_name;
         }
 
-        return apply_filters( 'stockpulse_locate_template', $template, $template_name, $template_path );
+        return apply_filters( 'auto_restock_notifier_locate_template', $template, $template_name, $template_path );
     }
 
     /**
@@ -60,27 +60,27 @@ class TemplateLoader {
         }
 
         // Allow filtering args before template is loaded
-        $args = apply_filters( 'stockpulse_template_args_' . sanitize_file_name( $template_name ), $args );
+        $args = apply_filters( 'auto_restock_notifier_template_args_' . sanitize_file_name( $template_name ), $args );
 
         // Extract variables so they are available in the template
         if ( ! empty( $args ) && is_array( $args ) ) {
             extract( $args, EXTR_SKIP ); // phpcs:ignore WordPress.PHP.DontExtract.extract_extract
         }
 
-        do_action( 'stockpulse_before_template_' . sanitize_file_name( $template_name ), $args );
+        do_action( 'auto_restock_notifier_before_template_' . sanitize_file_name( $template_name ), $args );
 
         include $template;
 
-        do_action( 'stockpulse_after_template_' . sanitize_file_name( $template_name ), $args );
+        do_action( 'auto_restock_notifier_after_template_' . sanitize_file_name( $template_name ), $args );
     }
 
     /**
      * Get the theme template subdirectory name.
      *
-     * @return string Default: 'stockpulse'
+     * @return string Default: 'auto-restock-notifier'
      */
     public static function get_theme_template_path(): string {
-        return apply_filters( 'stockpulse_theme_template_path', 'stockpulse' );
+        return apply_filters( 'auto_restock_notifier_theme_template_path', 'auto-restock-notifier' );
     }
 
     /**
@@ -89,7 +89,7 @@ class TemplateLoader {
      * @return string
      */
     public static function get_plugin_template_path(): string {
-        return STOCKPULSE_PATH . 'templates/';
+        return AUTO_RESTOCK_NOTIFIER_PATH . 'templates/';
     }
 
     /**

@@ -1,8 +1,8 @@
 <?php
 
-namespace StockPulse\Channels;
+namespace AutoRestockNotifier\Channels;
 
-use StockPulse\Interfaces\NotificationChannelInterface;
+use AutoRestockNotifier\Interfaces\NotificationChannelInterface;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -14,13 +14,13 @@ class SmsChannel implements NotificationChannelInterface
     public function send(string $phone, array $variables = array(), string $gateway = ''): array
     {
         if ($gateway === '') {
-            $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+            $gateway = get_option('auto_restock_notifier_sms_gateway', 'kavenegar');
         }
 
         if (empty($phone)) {
             return array(
                 'success' => false,
-                'message' => __('Phone number is empty.', 'stockpulse'),
+                'message' => __('Phone number is empty.', 'auto-restock-notifier'),
             );
         }
 
@@ -36,9 +36,9 @@ class SmsChannel implements NotificationChannelInterface
                     return $this->send_via_melipayamak($phone, $variables);
 
                 default:
-                    return apply_filters('stockpulse_send_sms_custom_gateway', array(
+                    return apply_filters('auto_restock_notifier_send_sms_custom_gateway', array(
                         'success' => false,
-                        'message' => __('Unknown SMS gateway.', 'stockpulse'),
+                        'message' => __('Unknown SMS gateway.', 'auto-restock-notifier'),
                     ), $gateway, $phone, $variables);
             }
         } catch (\Exception $e) {
@@ -55,18 +55,18 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_kavenegar(string $phone, array $variables): array
     {
-        $api_key   = \StockPulse\Secrets::get('stockpulse_kavenegar_api_key');
-        $sender    = get_option('stockpulse_kavenegar_sender', '');
-        $send_mode = get_option('stockpulse_kavenegar_send_mode', 'pattern');
+        $api_key   = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_kavenegar_api_key');
+        $sender    = get_option('auto_restock_notifier_kavenegar_sender', '');
+        $send_mode = get_option('auto_restock_notifier_kavenegar_send_mode', 'pattern');
 
         if (empty($api_key)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar API key is not configured.', 'stockpulse'),
+                'message' => __('Kavenegar API key is not configured.', 'auto-restock-notifier'),
             );
         }
 
-        $driver = new \StockPulse\SmsDrivers\KavenegarDriver($api_key);
+        $driver = new \AutoRestockNotifier\SmsDrivers\KavenegarDriver($api_key);
 
         if ($send_mode === 'pattern') {
             return $this->kavenegar_send_pattern($driver, $phone, $variables);
@@ -77,12 +77,12 @@ class SmsChannel implements NotificationChannelInterface
 
     private function kavenegar_send_pattern($driver, string $phone, array $variables): array
     {
-        $pattern_name = get_option('stockpulse_kavenegar_pattern_name', '');
+        $pattern_name = get_option('auto_restock_notifier_kavenegar_pattern_name', '');
 
         if (empty($pattern_name)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar pattern name is not configured.', 'stockpulse'),
+                'message' => __('Kavenegar pattern name is not configured.', 'auto-restock-notifier'),
             );
         }
 
@@ -108,15 +108,15 @@ class SmsChannel implements NotificationChannelInterface
         if (empty($sender)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar sender number is not configured.', 'stockpulse'),
+                'message' => __('Kavenegar sender number is not configured.', 'auto-restock-notifier'),
             );
         }
 
-        $message = $this->build_message(get_option('stockpulse_kavenegar_template', ''), $variables);
+        $message = $this->build_message(get_option('auto_restock_notifier_kavenegar_template', ''), $variables);
         if ($message === null) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar SMS template is not configured.', 'stockpulse'),
+                'message' => __('Kavenegar SMS template is not configured.', 'auto-restock-notifier'),
             );
         }
 
@@ -129,15 +129,15 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_smsir(string $phone, array $variables): array
     {
-        $api_key   = \StockPulse\Secrets::get('stockpulse_smsir_api_key');
-        $sender    = get_option('stockpulse_smsir_sender', '');
-        $send_mode = get_option('stockpulse_smsir_send_mode', 'pattern');
+        $api_key   = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_smsir_api_key');
+        $sender    = get_option('auto_restock_notifier_smsir_sender', '');
+        $send_mode = get_option('auto_restock_notifier_smsir_send_mode', 'pattern');
 
         if (empty($api_key)) {
-            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'auto-restock-notifier'));
         }
 
-        $driver = new \StockPulse\SmsDrivers\SmsirDriver($api_key);
+        $driver = new \AutoRestockNotifier\SmsDrivers\SmsirDriver($api_key);
 
         if ($send_mode === 'pattern') {
             return $this->smsir_send_pattern($driver, $phone, $variables);
@@ -148,13 +148,13 @@ class SmsChannel implements NotificationChannelInterface
 
     private function smsir_send_pattern($driver, string $phone, array $variables): array
     {
-        $template_id = get_option('stockpulse_smsir_template_id', '');
+        $template_id = get_option('auto_restock_notifier_smsir_template_id', '');
 
         if (empty($template_id)) {
-            return array('success' => false, 'message' => __('SMS.ir template ID is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('SMS.ir template ID is not configured.', 'auto-restock-notifier'));
         }
 
-        $params = apply_filters('stockpulse_smsir_parameter_mapping', array(
+        $params = apply_filters('auto_restock_notifier_smsir_parameter_mapping', array(
             'PRODUCTNAME'   => $variables['product_name'] ?? '',
             'PRODUCTPRICE'  => $variables['product_price'] ?? '',
             'PRODUCTURL'    => $variables['product_url'] ?? '',
@@ -172,12 +172,12 @@ class SmsChannel implements NotificationChannelInterface
     private function smsir_send_plain($driver, string $phone, array $variables, string $sender): array
     {
         if (empty($sender)) {
-            return array('success' => false, 'message' => __('SMS.ir sender number is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('SMS.ir sender number is not configured.', 'auto-restock-notifier'));
         }
 
-        $message = $this->build_message(get_option('stockpulse_smsir_template', ''), $variables);
+        $message = $this->build_message(get_option('auto_restock_notifier_smsir_template', ''), $variables);
         if ($message === null) {
-            return array('success' => false, 'message' => __('SMS.ir SMS template is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('SMS.ir SMS template is not configured.', 'auto-restock-notifier'));
         }
 
         return $driver->send($sender, $phone, $message);
@@ -189,16 +189,16 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_melipayamak(string $phone, array $variables): array
     {
-        $username  = \StockPulse\Secrets::get('stockpulse_melipayamak_username');
-        $password  = \StockPulse\Secrets::get('stockpulse_melipayamak_password');
-        $sender    = get_option('stockpulse_melipayamak_sender', '');
-        $send_mode = get_option('stockpulse_melipayamak_send_mode', 'pattern');
+        $username  = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_username');
+        $password  = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_password');
+        $sender    = get_option('auto_restock_notifier_melipayamak_sender', '');
+        $send_mode = get_option('auto_restock_notifier_melipayamak_send_mode', 'pattern');
 
         if (empty($username) || empty($password)) {
-            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'auto-restock-notifier'));
         }
 
-        $driver = new \StockPulse\SmsDrivers\MelipayamakDriver($username, $password);
+        $driver = new \AutoRestockNotifier\SmsDrivers\MelipayamakDriver($username, $password);
 
         if ($send_mode === 'pattern') {
             return $this->melipayamak_send_pattern($driver, $phone, $variables);
@@ -209,15 +209,15 @@ class SmsChannel implements NotificationChannelInterface
 
     private function melipayamak_send_pattern($driver, string $phone, array $variables): array
     {
-        $body_id = get_option('stockpulse_melipayamak_body_id', '');
+        $body_id = get_option('auto_restock_notifier_melipayamak_body_id', '');
 
         if (empty($body_id)) {
-            return array('success' => false, 'message' => __('MeliPayamak Body ID is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('MeliPayamak Body ID is not configured.', 'auto-restock-notifier'));
         }
 
         // MeliPayamak uses ordered semicolon-separated parameters
         // Default order: customer_name; product_name; product_price; product_url; variation_name
-        $param_order = apply_filters('stockpulse_melipayamak_parameter_order', array(
+        $param_order = apply_filters('auto_restock_notifier_melipayamak_parameter_order', array(
             'customer_name',
             'product_name',
             'product_price',
@@ -236,12 +236,12 @@ class SmsChannel implements NotificationChannelInterface
     private function melipayamak_send_plain($driver, string $phone, array $variables, string $sender): array
     {
         if (empty($sender)) {
-            return array('success' => false, 'message' => __('MeliPayamak sender number is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('MeliPayamak sender number is not configured.', 'auto-restock-notifier'));
         }
 
-        $message = $this->build_message(get_option('stockpulse_melipayamak_template', ''), $variables);
+        $message = $this->build_message(get_option('auto_restock_notifier_melipayamak_template', ''), $variables);
         if ($message === null) {
-            return array('success' => false, 'message' => __('MeliPayamak SMS template is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('MeliPayamak SMS template is not configured.', 'auto-restock-notifier'));
         }
 
         return $driver->send($sender, $phone, $message);
@@ -266,7 +266,7 @@ class SmsChannel implements NotificationChannelInterface
             '{phone}'          => $variables['phone'] ?? '',
         );
 
-        $replacements = apply_filters('stockpulse_sms_template_replacements', $replacements, $variables);
+        $replacements = apply_filters('auto_restock_notifier_sms_template_replacements', $replacements, $variables);
 
         return str_replace(array_keys($replacements), array_values($replacements), $template);
     }
@@ -278,7 +278,7 @@ class SmsChannel implements NotificationChannelInterface
     public function test_connection(string $gateway = '', array $credentials = array()): array
     {
         if ($gateway === '') {
-            $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+            $gateway = get_option('auto_restock_notifier_sms_gateway', 'kavenegar');
         }
 
         try {
@@ -290,7 +290,7 @@ class SmsChannel implements NotificationChannelInterface
                 case 'melipayamak':
                     return $this->test_melipayamak($credentials);
                 default:
-                    return array('success' => false, 'message' => __('Unknown gateway.', 'stockpulse'));
+                    return array('success' => false, 'message' => __('Unknown gateway.', 'auto-restock-notifier'));
             }
         } catch (\Exception $e) {
             return array('success' => false, 'message' => $e->getMessage());
@@ -301,16 +301,16 @@ class SmsChannel implements NotificationChannelInterface
     {
         $api_key = array_key_exists('api_key', $credentials)
             ? $credentials['api_key']
-            : \StockPulse\Secrets::get('stockpulse_kavenegar_api_key');
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_kavenegar_api_key');
 
         if (empty($api_key)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar API key is not configured.', 'stockpulse'),
+                'message' => __('Kavenegar API key is not configured.', 'auto-restock-notifier'),
             );
         }
 
-        $driver = new \StockPulse\SmsDrivers\KavenegarDriver($api_key);
+        $driver = new \AutoRestockNotifier\SmsDrivers\KavenegarDriver($api_key);
 
         return $driver->get_account_info();
     }
@@ -319,13 +319,13 @@ class SmsChannel implements NotificationChannelInterface
     {
         $api_key = array_key_exists('api_key', $credentials)
             ? $credentials['api_key']
-            : \StockPulse\Secrets::get('stockpulse_smsir_api_key');
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_smsir_api_key');
 
         if (empty($api_key)) {
-            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'auto-restock-notifier'));
         }
 
-        $driver = new \StockPulse\SmsDrivers\SmsirDriver($api_key);
+        $driver = new \AutoRestockNotifier\SmsDrivers\SmsirDriver($api_key);
         $result = $driver->get_credit();
 
         return $result['success']
@@ -333,7 +333,7 @@ class SmsChannel implements NotificationChannelInterface
                 'success' => true,
                 'message' => sprintf(
                     /* translators: %s: remaining SMS credit */
-                    __('SMS.ir connection successful! Credit: %s', 'stockpulse'),
+                    __('SMS.ir connection successful! Credit: %s', 'auto-restock-notifier'),
                     number_format_i18n($result['credit'])
                 ),
             )
@@ -344,16 +344,16 @@ class SmsChannel implements NotificationChannelInterface
     {
         $username = array_key_exists('username', $credentials)
             ? $credentials['username']
-            : \StockPulse\Secrets::get('stockpulse_melipayamak_username');
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_username');
         $password = array_key_exists('password', $credentials)
             ? $credentials['password']
-            : \StockPulse\Secrets::get('stockpulse_melipayamak_password');
+            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_password');
 
         if (empty($username) || empty($password)) {
-            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'stockpulse'));
+            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'auto-restock-notifier'));
         }
 
-        $driver = new \StockPulse\SmsDrivers\MelipayamakDriver($username, $password);
+        $driver = new \AutoRestockNotifier\SmsDrivers\MelipayamakDriver($username, $password);
         $result = $driver->get_credit();
 
         return $result['success']
@@ -361,7 +361,7 @@ class SmsChannel implements NotificationChannelInterface
                 'success' => true,
                 'message' => sprintf(
                     /* translators: %s: remaining SMS credit */
-                    __('MeliPayamak connection successful! Credit: %s', 'stockpulse'),
+                    __('MeliPayamak connection successful! Credit: %s', 'auto-restock-notifier'),
                     number_format_i18n($result['credit'])
                 ),
             )
@@ -371,11 +371,11 @@ class SmsChannel implements NotificationChannelInterface
     public function send_test(string $phone, string $gateway = ''): array
     {
         return $this->send($phone, array(
-            'customer_name'  => __('Test Customer', 'stockpulse'),
-            'product_name'   => __('Test Product', 'stockpulse'),
+            'customer_name'  => __('Test Customer', 'auto-restock-notifier'),
+            'product_name'   => __('Test Product', 'auto-restock-notifier'),
             'product_price'  => '100,000 تومان',
             'product_url'    => home_url('/test-product/'),
-            'variation_name' => __('Red - XL', 'stockpulse'),
+            'variation_name' => __('Red - XL', 'auto-restock-notifier'),
             'phone'          => $phone,
         ), $gateway);
     }

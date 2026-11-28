@@ -1,6 +1,6 @@
 <?php
 /**
- * StockPulse — Notify Me form template.
+ * Auto Restock Notifier — Notify Me form template.
  *
  * @var int    $product_id
  * @var int    $variation_id
@@ -61,7 +61,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         type="tel"
                         class="sp-phone-input"
                         name="sp_phone"
-                        placeholder="<?php echo esc_attr__( '09xxxxxxxxx', 'stockpulse' ); ?>"
+                        placeholder="<?php echo esc_attr__( '09xxxxxxxxx', 'auto-restock-notifier' ); ?>"
                         value="<?php echo esc_attr( $phone ); ?>"
                         inputmode="numeric"
                         pattern="^(\+98|0)?9\d{9}$"

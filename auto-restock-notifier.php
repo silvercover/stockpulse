@@ -1,14 +1,14 @@
 <?php
 /**
- * Plugin Name: StockPulse
- * Plugin URI:  https://silvercover.ir/stockpulse
+ * Plugin Name: Auto Restock Notifier
+ * Plugin URI:  https://silvercover.ir/auto-restock-notifier
  * Description: WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock products become available.
  * Version:     1.0.4
  * Author:      Hamed Takmil (aka silvercover)
  * Author URI:  https://silvercover.ir
  * License:     GPL-2.0+
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: stockpulse
+ * Text Domain: auto-restock-notifier
  * Domain Path: /languages
  * Requires at least: 5.8
  * Requires PHP: 7.4
@@ -25,11 +25,11 @@ if ( ! defined( 'ABSPATH' ) ) {
    1. Constants
    ========================================================================= */
 
-define( 'STOCKPULSE_VERSION', '1.0.4' );
-define( 'STOCKPULSE_FILE', __FILE__ );
-define( 'STOCKPULSE_PATH', plugin_dir_path( __FILE__ ) );
-define( 'STOCKPULSE_URL', plugin_dir_url( __FILE__ ) );
-define( 'STOCKPULSE_BASENAME', plugin_basename( __FILE__ ) );
+define( 'AUTO_RESTOCK_NOTIFIER_VERSION', '1.0.4' );
+define( 'AUTO_RESTOCK_NOTIFIER_FILE', __FILE__ );
+define( 'AUTO_RESTOCK_NOTIFIER_PATH', plugin_dir_path( __FILE__ ) );
+define( 'AUTO_RESTOCK_NOTIFIER_URL', plugin_dir_url( __FILE__ ) );
+define( 'AUTO_RESTOCK_NOTIFIER_BASENAME', plugin_basename( __FILE__ ) );
 
 /* =========================================================================
    2. WooCommerce Feature Compatibility Declarations
@@ -61,7 +61,7 @@ add_action( 'before_woocommerce_init', function () {
    3. Helper: Check if WooCommerce is active
    ========================================================================= */
 
-function stockpulse_is_woocommerce_active(): bool {
+function auto_restock_notifier_is_woocommerce_active(): bool {
     $active_plugins = (array) get_option( 'active_plugins', array() );
 
     if ( is_multisite() ) {
@@ -79,10 +79,10 @@ function stockpulse_is_woocommerce_active(): bool {
    4. Inline notice under plugin row on plugins.php
    ========================================================================= */
 
-add_action( 'after_plugin_row_' . STOCKPULSE_BASENAME, 'stockpulse_plugin_row_notice', 10, 2 );
+add_action( 'after_plugin_row_' . AUTO_RESTOCK_NOTIFIER_BASENAME, 'auto_restock_notifier_plugin_row_notice', 10, 2 );
 
-function stockpulse_plugin_row_notice( $plugin_file, $plugin_data ): void {
-    if ( stockpulse_is_woocommerce_active() ) {
+function auto_restock_notifier_plugin_row_notice( $plugin_file, $plugin_data ): void {
+    if ( auto_restock_notifier_is_woocommerce_active() ) {
         return;
     }
 
@@ -94,21 +94,21 @@ function stockpulse_plugin_row_notice( $plugin_file, $plugin_data ): void {
             admin_url( 'plugins.php?action=activate&plugin=woocommerce/woocommerce.php' ),
             'activate-plugin_woocommerce/woocommerce.php'
         );
-        $action_text = __( 'Activate WooCommerce', 'stockpulse' );
+        $action_text = __( 'Activate WooCommerce', 'auto-restock-notifier' );
     } else {
         $action_url  = admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' );
-        $action_text = __( 'Install WooCommerce', 'stockpulse' );
+        $action_text = __( 'Install WooCommerce', 'auto-restock-notifier' );
     }
 
     $wp_list_table = _get_list_table( 'WP_Plugins_List_Table' );
     $columns_count = $wp_list_table->get_column_count();
 
-    echo '<tr class="plugin-update-tr active" id="stockpulse-wc-notice">';
+    echo '<tr class="plugin-update-tr active" id="auto-restock-notifier-wc-notice">';
     echo '<td colspan="' . esc_attr( $columns_count ) . '" class="plugin-update colspanchange">';
     echo '<div class="update-message notice inline notice-error notice-alt" style="padding:8px 12px; margin:0;">';
     echo '<p>';
     echo '<span class="dashicons dashicons-warning" style="color:#d63638;"></span> ';
-    echo '<strong>' . esc_html__( 'StockPulse requires WooCommerce to be installed and active.', 'stockpulse' ) . '</strong> ';
+    echo '<strong>' . esc_html__( 'Auto Restock Notifier requires WooCommerce to be installed and active.', 'auto-restock-notifier' ) . '</strong> ';
     echo '<a href="' . esc_url( $action_url ) . '">' . esc_html( $action_text ) . '</a>';
     echo '</p>';
     echo '</div>';
@@ -119,46 +119,46 @@ function stockpulse_plugin_row_notice( $plugin_file, $plugin_data ): void {
 /**
  * Fallback: ensure row notice hook fires even when plugin is inactive.
  */
-add_action( 'admin_init', 'stockpulse_register_row_notice_fallback' );
+add_action( 'admin_init', 'auto_restock_notifier_register_row_notice_fallback' );
 
-function stockpulse_register_row_notice_fallback(): void {
-    if ( stockpulse_is_woocommerce_active() ) {
+function auto_restock_notifier_register_row_notice_fallback(): void {
+    if ( auto_restock_notifier_is_woocommerce_active() ) {
         return;
     }
 
-    add_action( 'after_plugin_row_' . STOCKPULSE_BASENAME, 'stockpulse_plugin_row_notice', 10, 2 );
+    add_action( 'after_plugin_row_' . AUTO_RESTOCK_NOTIFIER_BASENAME, 'auto_restock_notifier_plugin_row_notice', 10, 2 );
 }
 
 /* =========================================================================
    5. Activation Hook
    ========================================================================= */
 
-register_activation_hook( __FILE__, 'stockpulse_activation_check' );
+register_activation_hook( __FILE__, 'auto_restock_notifier_activation_check' );
 
-function stockpulse_activation_check(): void {
-    if ( ! stockpulse_is_woocommerce_active() ) {
-        set_transient( 'stockpulse_activation_notice', true, 30 );
+function auto_restock_notifier_activation_check(): void {
+    if ( ! auto_restock_notifier_is_woocommerce_active() ) {
+        set_transient( 'auto_restock_notifier_activation_notice', true, 30 );
         return;
     }
 
-    require_once STOCKPULSE_PATH . 'autoload.php';
+    require_once AUTO_RESTOCK_NOTIFIER_PATH . 'autoload.php';
 
-    StockPulse\Activator::activate();
+    AutoRestockNotifier\Activator::activate();
 }
 
 /**
  * Show activation notice if WooCommerce was missing during activation.
  */
-add_action( 'admin_notices', 'stockpulse_activation_missing_wc_notice' );
+add_action( 'admin_notices', 'auto_restock_notifier_activation_missing_wc_notice' );
 
-function stockpulse_activation_missing_wc_notice(): void {
-    if ( ! get_transient( 'stockpulse_activation_notice' ) ) {
+function auto_restock_notifier_activation_missing_wc_notice(): void {
+    if ( ! get_transient( 'auto_restock_notifier_activation_notice' ) ) {
         return;
     }
 
-    delete_transient( 'stockpulse_activation_notice' );
+    delete_transient( 'auto_restock_notifier_activation_notice' );
 
-    if ( stockpulse_is_woocommerce_active() ) {
+    if ( auto_restock_notifier_is_woocommerce_active() ) {
         return;
     }
 
@@ -170,17 +170,17 @@ function stockpulse_activation_missing_wc_notice(): void {
             admin_url( 'plugins.php?action=activate&plugin=woocommerce/woocommerce.php' ),
             'activate-plugin_woocommerce/woocommerce.php'
         );
-        $action_text = __( 'Activate WooCommerce', 'stockpulse' );
+        $action_text = __( 'Activate WooCommerce', 'auto-restock-notifier' );
     } else {
         $action_url  = admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' );
-        $action_text = __( 'Install WooCommerce', 'stockpulse' );
+        $action_text = __( 'Install WooCommerce', 'auto-restock-notifier' );
     }
 
     ?>
     <div class="notice notice-error">
         <p>
-            <strong><?php esc_html_e( 'StockPulse:', 'stockpulse' ); ?></strong>
-            <?php esc_html_e( 'This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first.', 'stockpulse' ); ?>
+            <strong><?php esc_html_e( 'Auto Restock Notifier:', 'auto-restock-notifier' ); ?></strong>
+            <?php esc_html_e( 'This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first.', 'auto-restock-notifier' ); ?>
         </p>
         <p>
             <a href="<?php echo esc_url( $action_url ); ?>" class="button button-primary">
@@ -195,42 +195,42 @@ function stockpulse_activation_missing_wc_notice(): void {
    6. Deactivation Hook
    ========================================================================= */
 
-register_deactivation_hook( __FILE__, 'stockpulse_deactivation' );
+register_deactivation_hook( __FILE__, 'auto_restock_notifier_deactivation' );
 
-function stockpulse_deactivation(): void {
-    if ( ! stockpulse_is_woocommerce_active() ) {
+function auto_restock_notifier_deactivation(): void {
+    if ( ! auto_restock_notifier_is_woocommerce_active() ) {
         return;
     }
 
-    require_once STOCKPULSE_PATH . 'autoload.php';
+    require_once AUTO_RESTOCK_NOTIFIER_PATH . 'autoload.php';
 
-    StockPulse\Deactivator::deactivate();
+    AutoRestockNotifier\Deactivator::deactivate();
 }
 
 /* =========================================================================
    7. Initialize Plugin — only if WooCommerce is active
    ========================================================================= */
 
-add_action( 'plugins_loaded', 'stockpulse_init', 20 );
+add_action( 'plugins_loaded', 'auto_restock_notifier_init', 20 );
 
-function stockpulse_init(): void {
-    if ( ! stockpulse_is_woocommerce_active() ) {
-        add_action( 'admin_notices', 'stockpulse_wc_missing_notice' );
+function auto_restock_notifier_init(): void {
+    if ( ! auto_restock_notifier_is_woocommerce_active() ) {
+        add_action( 'admin_notices', 'auto_restock_notifier_wc_missing_notice' );
         return;
     }
 
-    require_once STOCKPULSE_PATH . 'autoload.php';
+    require_once AUTO_RESTOCK_NOTIFIER_PATH . 'autoload.php';
 
     // Run activation if tables don't exist yet
-    if ( get_option( 'stockpulse_db_version' ) !== STOCKPULSE_VERSION ) {
-        StockPulse\Activator::activate();
-        if ( get_option( 'stockpulse_db_version' ) !== STOCKPULSE_VERSION ) {
-            add_action( 'admin_notices', static function () { echo '<div class="notice notice-error"><p>StockPulse: security database upgrade failed. Notifications are disabled.</p></div>'; } );
+    if ( get_option( 'auto_restock_notifier_db_version' ) !== AUTO_RESTOCK_NOTIFIER_VERSION ) {
+        AutoRestockNotifier\Activator::activate();
+        if ( get_option( 'auto_restock_notifier_db_version' ) !== AUTO_RESTOCK_NOTIFIER_VERSION ) {
+            add_action( 'admin_notices', static function () { echo '<div class="notice notice-error"><p>Auto Restock Notifier: security database upgrade failed. Notifications are disabled.</p></div>'; } );
             return;
         }
     }
 
-    $core = new StockPulse\Core();
+    $core = new AutoRestockNotifier\Core();
     $core->run();
 }
 
@@ -238,7 +238,7 @@ function stockpulse_init(): void {
    8. Persistent admin notice when WooCommerce is not active
    ========================================================================= */
 
-function stockpulse_wc_missing_notice(): void {
+function auto_restock_notifier_wc_missing_notice(): void {
     if ( ! current_user_can( 'activate_plugins' ) ) {
         return;
     }
@@ -251,17 +251,17 @@ function stockpulse_wc_missing_notice(): void {
             admin_url( 'plugins.php?action=activate&plugin=woocommerce/woocommerce.php' ),
             'activate-plugin_woocommerce/woocommerce.php'
         );
-        $action_text = __( 'Activate WooCommerce', 'stockpulse' );
+        $action_text = __( 'Activate WooCommerce', 'auto-restock-notifier' );
     } else {
         $action_url  = admin_url( 'plugin-install.php?s=woocommerce&tab=search&type=term' );
-        $action_text = __( 'Install WooCommerce', 'stockpulse' );
+        $action_text = __( 'Install WooCommerce', 'auto-restock-notifier' );
     }
 
     ?>
     <div class="notice notice-error">
         <p>
-            <strong><?php esc_html_e( 'StockPulse:', 'stockpulse' ); ?></strong>
-            <?php esc_html_e( 'WooCommerce is required but not active. StockPulse is currently non-functional.', 'stockpulse' ); ?>
+            <strong><?php esc_html_e( 'Auto Restock Notifier:', 'auto-restock-notifier' ); ?></strong>
+            <?php esc_html_e( 'WooCommerce is required but not active. Auto Restock Notifier is currently non-functional.', 'auto-restock-notifier' ); ?>
         </p>
         <p>
             <a href="<?php echo esc_url( $action_url ); ?>" class="button button-primary">
@@ -276,17 +276,17 @@ function stockpulse_wc_missing_notice(): void {
    9. Warning before deactivating WooCommerce (JS confirm on plugins.php)
    ========================================================================= */
 
-add_action( 'admin_footer-plugins.php', 'stockpulse_wc_deactivation_warning' );
+add_action( 'admin_footer-plugins.php', 'auto_restock_notifier_wc_deactivation_warning' );
 
-function stockpulse_wc_deactivation_warning(): void {
-    if ( ! stockpulse_is_woocommerce_active() ) {
+function auto_restock_notifier_wc_deactivation_warning(): void {
+    if ( ! auto_restock_notifier_is_woocommerce_active() ) {
         return;
     }
 
     $wc_plugin = 'woocommerce/woocommerce.php';
     $warning   = __(
-        "Warning: StockPulse depends on WooCommerce.\n\nIf you deactivate WooCommerce, StockPulse will become non-functional.\n\nYour StockPulse data (subscriptions, settings) will NOT be deleted and will be available when you reactivate WooCommerce.\n\nContinue?",
-        'stockpulse'
+        "Warning: Auto Restock Notifier depends on WooCommerce.\n\nIf you deactivate WooCommerce, Auto Restock Notifier will become non-functional.\n\nYour Auto Restock Notifier data (subscriptions, settings) will NOT be deleted and will be available when you reactivate WooCommerce.\n\nContinue?",
+        'auto-restock-notifier'
     );
 
     ?>
@@ -315,16 +315,16 @@ function stockpulse_wc_deactivation_warning(): void {
 }
 
 /* =========================================================================
-   10. Warning before deleting StockPulse (JS confirm on plugins.php)
+   10. Warning before deleting Auto Restock Notifier (JS confirm on plugins.php)
    ========================================================================= */
 
-add_action( 'admin_footer-plugins.php', 'stockpulse_uninstall_warning' );
+add_action( 'admin_footer-plugins.php', 'auto_restock_notifier_uninstall_warning' );
 
-function stockpulse_uninstall_warning(): void {
-    $plugin_file = STOCKPULSE_BASENAME;
+function auto_restock_notifier_uninstall_warning(): void {
+    $plugin_file = AUTO_RESTOCK_NOTIFIER_BASENAME;
     $warning     = __(
-        "WARNING: Deleting StockPulse will permanently remove ALL data including:\n\n- All waitlist subscriptions\n- All notification logs\n- All plugin settings\n- Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete StockPulse?",
-        'stockpulse'
+        "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n\n- All waitlist subscriptions\n- All notification logs\n- All plugin settings\n- Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete Auto Restock Notifier?",
+        'auto-restock-notifier'
     );
 
     ?>
@@ -382,10 +382,10 @@ function stockpulse_uninstall_warning(): void {
    11. Screen Options: Waitlist per page
    ========================================================================= */
 
-add_filter( 'set-screen-option', 'stockpulse_set_screen_option', 10, 3 );
+add_filter( 'set-screen-option', 'auto_restock_notifier_set_screen_option', 10, 3 );
 
-function stockpulse_set_screen_option( $status, $option, $value ) {
-    if ( $option === 'stockpulse_waitlist_per_page' ) {
+function auto_restock_notifier_set_screen_option( $status, $option, $value ) {
+    if ( $option === 'auto_restock_notifier_waitlist_per_page' ) {
         return absint( $value );
     }
     return $status;

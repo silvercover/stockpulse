@@ -1,8 +1,8 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
-use StockPulse\Database;
+use AutoRestockNotifier\Database;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -30,13 +30,13 @@ class WaitlistListTable extends \WP_List_Table
     {
         return array(
             'cb'           => '<input type="checkbox" />',
-            'id'           => __('ID', 'stockpulse'),
-            'product_name' => __('Product', 'stockpulse'),
-            'variation'    => __('Variation', 'stockpulse'),
-            'phone'        => __('Phone', 'stockpulse'),
-            'status'       => __('Status', 'stockpulse'),
-            'created_at'   => __('Date', 'stockpulse'),
-            'actions'      => __('Actions', 'stockpulse'),
+            'id'           => __('ID', 'auto-restock-notifier'),
+            'product_name' => __('Product', 'auto-restock-notifier'),
+            'variation'    => __('Variation', 'auto-restock-notifier'),
+            'phone'        => __('Phone', 'auto-restock-notifier'),
+            'status'       => __('Status', 'auto-restock-notifier'),
+            'created_at'   => __('Date', 'auto-restock-notifier'),
+            'actions'      => __('Actions', 'auto-restock-notifier'),
         );
     }
 
@@ -53,8 +53,8 @@ class WaitlistListTable extends \WP_List_Table
     protected function get_bulk_actions(): array
     {
         return array(
-            'bulk_delete' => __('Delete', 'stockpulse'),
-            'bulk_notify' => __('Send Notification', 'stockpulse'),
+            'bulk_delete' => __('Delete', 'auto-restock-notifier'),
+            'bulk_notify' => __('Send Notification', 'auto-restock-notifier'),
         );
     }
 
@@ -77,15 +77,15 @@ class WaitlistListTable extends \WP_List_Table
         $product    = wc_get_product($product_id);
 
         if (! $product) {
-            return sprintf('#%d (%s)', $product_id, __('Deleted', 'stockpulse'));
+            return sprintf('#%d (%s)', $product_id, __('Deleted', 'auto-restock-notifier'));
         }
 
         $edit_link = get_edit_post_link($product_id);
         $in_stock  = $product->is_in_stock();
 
         $stock_badge = $in_stock
-            ? '<span class="sp-stock-badge sp-stock-instock">' . esc_html__('In Stock', 'stockpulse') . '</span>'
-            : '<span class="sp-stock-badge sp-stock-outofstock">' . esc_html__('Out of Stock', 'stockpulse') . '</span>';
+            ? '<span class="sp-stock-badge sp-stock-instock">' . esc_html__('In Stock', 'auto-restock-notifier') . '</span>'
+            : '<span class="sp-stock-badge sp-stock-outofstock">' . esc_html__('Out of Stock', 'auto-restock-notifier') . '</span>';
 
         return sprintf(
             '<a href="%s"><strong>%s</strong></a><br><small>#%d</small> %s',
@@ -121,8 +121,8 @@ class WaitlistListTable extends \WP_List_Table
 
         $in_stock    = $variation->is_in_stock();
         $stock_badge = $in_stock
-            ? '<span class="sp-stock-badge sp-stock-instock">' . esc_html__('In Stock', 'stockpulse') . '</span>'
-            : '<span class="sp-stock-badge sp-stock-outofstock">' . esc_html__('Out of Stock', 'stockpulse') . '</span>';
+            ? '<span class="sp-stock-badge sp-stock-instock">' . esc_html__('In Stock', 'auto-restock-notifier') . '</span>'
+            : '<span class="sp-stock-badge sp-stock-outofstock">' . esc_html__('Out of Stock', 'auto-restock-notifier') . '</span>';
 
         return esc_html(implode(' - ', $parts)) . '<br>' . $stock_badge;
     }
@@ -135,11 +135,11 @@ class WaitlistListTable extends \WP_List_Table
     protected function column_status($item): string
     {
         $statuses = array(
-            'active'    => '<span class="sp-status sp-status-active">' . esc_html__('Active', 'stockpulse') . '</span>',
-            'notified'  => '<span class="sp-status sp-status-notified">' . esc_html__('Notified', 'stockpulse') . '</span>',
-            'converted' => '<span class="sp-status sp-status-converted">' . esc_html__('Converted', 'stockpulse') . '</span>',
-            'cancelled' => '<span class="sp-status sp-status-cancelled">' . esc_html__('Cancelled', 'stockpulse') . '</span>',
-            'expired'   => '<span class="sp-status sp-status-expired">' . esc_html__('Expired', 'stockpulse') . '</span>',
+            'active'    => '<span class="sp-status sp-status-active">' . esc_html__('Active', 'auto-restock-notifier') . '</span>',
+            'notified'  => '<span class="sp-status sp-status-notified">' . esc_html__('Notified', 'auto-restock-notifier') . '</span>',
+            'converted' => '<span class="sp-status sp-status-converted">' . esc_html__('Converted', 'auto-restock-notifier') . '</span>',
+            'cancelled' => '<span class="sp-status sp-status-cancelled">' . esc_html__('Cancelled', 'auto-restock-notifier') . '</span>',
+            'expired'   => '<span class="sp-status sp-status-expired">' . esc_html__('Expired', 'auto-restock-notifier') . '</span>',
         );
 
         return $statuses[$item['status']] ?? esc_html($item['status']);
@@ -155,7 +155,7 @@ class WaitlistListTable extends \WP_List_Table
             esc_attr(wp_date('Y/m/d H:i:s', $timestamp)),
             esc_html(wp_date('Y/m/d', $timestamp)),
             esc_html($time_diff),
-            esc_html__('ago', 'stockpulse')
+            esc_html__('ago', 'auto-restock-notifier')
         );
     }
 
@@ -168,7 +168,7 @@ class WaitlistListTable extends \WP_List_Table
         $actions = '<div class="sp-row-actions">';
 
         if ($item['status'] === 'active') {
-            $notify_nonce = wp_create_nonce('stockpulse_row_action_notify_' . $item['id']);
+            $notify_nonce = wp_create_nonce('auto_restock_notifier_row_action_notify_' . $item['id']);
             $actions .= sprintf(
                 '<button type="button" class="button button-small sp-btn-notify sp-row-action-btn"
                          data-action="notify"
@@ -178,13 +178,13 @@ class WaitlistListTable extends \WP_List_Table
                          title="%s">%s</button> ',
                 absint($item['id']),
                 esc_attr($notify_nonce),
-                esc_attr__('Send notification to this subscriber?', 'stockpulse'),
-                esc_attr__('Send notification', 'stockpulse'),
-                esc_html__('Notify', 'stockpulse')
+                esc_attr__('Send notification to this subscriber?', 'auto-restock-notifier'),
+                esc_attr__('Send notification', 'auto-restock-notifier'),
+                esc_html__('Notify', 'auto-restock-notifier')
             );
         }
 
-        $delete_nonce = wp_create_nonce('stockpulse_row_action_delete_' . $item['id']);
+        $delete_nonce = wp_create_nonce('auto_restock_notifier_row_action_delete_' . $item['id']);
         $actions .= sprintf(
             '<button type="button" class="button button-small sp-btn-delete sp-row-action-btn"
                      data-action="delete"
@@ -194,9 +194,9 @@ class WaitlistListTable extends \WP_List_Table
                      title="%s">%s</button>',
             absint($item['id']),
             esc_attr($delete_nonce),
-            esc_attr__('Are you sure you want to delete this subscription?', 'stockpulse'),
-            esc_attr__('Delete subscription', 'stockpulse'),
-            esc_html__('Delete', 'stockpulse')
+            esc_attr__('Are you sure you want to delete this subscription?', 'auto-restock-notifier'),
+            esc_attr__('Delete subscription', 'auto-restock-notifier'),
+            esc_html__('Delete', 'auto-restock-notifier')
         );
 
         $actions .= '</div>';
@@ -223,14 +223,14 @@ class WaitlistListTable extends \WP_List_Table
 
             <!-- Status Filter -->
             <select name="status">
-                <option value=""><?php esc_html_e('All Statuses', 'stockpulse'); ?></option>
+                <option value=""><?php esc_html_e('All Statuses', 'auto-restock-notifier'); ?></option>
                 <?php
                 $statuses = array(
-                    'active'    => __('Active', 'stockpulse'),
-                    'notified'  => __('Notified', 'stockpulse'),
-                    'converted' => __('Converted', 'stockpulse'),
-                    'cancelled' => __('Cancelled', 'stockpulse'),
-                    'expired'   => __('Expired', 'stockpulse'),
+                    'active'    => __('Active', 'auto-restock-notifier'),
+                    'notified'  => __('Notified', 'auto-restock-notifier'),
+                    'converted' => __('Converted', 'auto-restock-notifier'),
+                    'cancelled' => __('Cancelled', 'auto-restock-notifier'),
+                    'expired'   => __('Expired', 'auto-restock-notifier'),
                 );
                 foreach ($statuses as $value => $label) {
                     printf(
@@ -255,7 +255,7 @@ class WaitlistListTable extends \WP_List_Table
             if (! is_wp_error($categories) && ! empty($categories)) :
             ?>
                 <select name="product_cat">
-                    <option value=""><?php esc_html_e('All Categories', 'stockpulse'); ?></option>
+                    <option value=""><?php esc_html_e('All Categories', 'auto-restock-notifier'); ?></option>
                     <?php
                     foreach ($categories as $cat) {
                         printf(
@@ -274,7 +274,7 @@ class WaitlistListTable extends \WP_List_Table
                 <input type="hidden" name="product_id" value="<?php echo esc_attr( absint( $_REQUEST['product_id'] ) ); ?>">
             <?php endif; ?>
 
-            <?php submit_button(__('Filter', 'stockpulse'), '', 'filter_action', false); ?>
+            <?php submit_button(__('Filter', 'auto-restock-notifier'), '', 'filter_action', false); ?>
         </div>
     <?php
     }
@@ -295,7 +295,7 @@ class WaitlistListTable extends \WP_List_Table
                 id="<?php echo esc_attr($input_id); ?>-search-input"
                 name="s"
                 value="<?php echo esc_attr($search_value); ?>"
-                placeholder="<?php esc_attr_e('Phone number or product name...', 'stockpulse'); ?>">
+                placeholder="<?php esc_attr_e('Phone number or product name...', 'auto-restock-notifier'); ?>">
             <?php submit_button($text, '', '', false, array('id' => 'search-submit')); ?>
         </p>
 <?php
@@ -309,7 +309,7 @@ class WaitlistListTable extends \WP_List_Table
         global $wpdb;
 
         $table    = Database::get_subscriptions_table();
-        $per_page = $this->get_items_per_page('stockpulse_waitlist_per_page', 20);
+        $per_page = $this->get_items_per_page('auto_restock_notifier_waitlist_per_page', 20);
         $page     = $this->get_pagenum();
         $offset   = ($page - 1) * $per_page;
 
@@ -442,7 +442,7 @@ class WaitlistListTable extends \WP_List_Table
 
     public function no_items(): void
     {
-        esc_html_e('No subscriptions found.', 'stockpulse');
+        esc_html_e('No subscriptions found.', 'auto-restock-notifier');
     }
 
     /**

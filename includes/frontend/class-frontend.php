@@ -1,8 +1,8 @@
 <?php
 
-namespace StockPulse\Frontend;
+namespace AutoRestockNotifier\Frontend;
 
-use StockPulse\SubscriptionManager;
+use AutoRestockNotifier\SubscriptionManager;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -15,17 +15,17 @@ class Frontend
 
     public function init(): void
     {
-        if (get_option('stockpulse_enabled', 'yes') !== 'yes') {
+        if (get_option('auto_restock_notifier_enabled', 'yes') !== 'yes') {
             return;
         }
 
         add_action('wp_enqueue_scripts', array($this, 'enqueue_assets'));
-        add_action('wp_ajax_stockpulse_subscribe', array($this, 'ajax_subscribe'));
-        add_action('wp_ajax_nopriv_stockpulse_subscribe', array($this, 'ajax_subscribe'));
-        add_action('wp_ajax_stockpulse_unsubscribe', array($this, 'ajax_unsubscribe'));
-        add_action('wp_ajax_nopriv_stockpulse_unsubscribe', array($this, 'ajax_unsubscribe'));
-        add_action('wp_ajax_stockpulse_check_subscription', array($this, 'ajax_check_subscription'));
-        add_action('wp_ajax_nopriv_stockpulse_check_subscription', array($this, 'ajax_check_subscription'));
+        add_action('wp_ajax_auto_restock_notifier_subscribe', array($this, 'ajax_subscribe'));
+        add_action('wp_ajax_nopriv_auto_restock_notifier_subscribe', array($this, 'ajax_subscribe'));
+        add_action('wp_ajax_auto_restock_notifier_unsubscribe', array($this, 'ajax_unsubscribe'));
+        add_action('wp_ajax_nopriv_auto_restock_notifier_unsubscribe', array($this, 'ajax_unsubscribe'));
+        add_action('wp_ajax_auto_restock_notifier_check_subscription', array($this, 'ajax_check_subscription'));
+        add_action('wp_ajax_nopriv_auto_restock_notifier_check_subscription', array($this, 'ajax_check_subscription'));
 
         $this->register_display_hooks();
 
@@ -57,23 +57,23 @@ class Frontend
      */
     public static function enqueue_frontend_assets(): void
     {
-        if (wp_script_is('stockpulse-frontend', 'enqueued')) {
+        if (wp_script_is('auto-restock-notifier-frontend', 'enqueued')) {
             return;
         }
 
         wp_enqueue_style(
-            'stockpulse-frontend',
-            STOCKPULSE_URL . 'assets/css/frontend.css',
+            'auto-restock-notifier-frontend',
+            AUTO_RESTOCK_NOTIFIER_URL . 'assets/css/frontend.css',
             array(),
-            STOCKPULSE_VERSION
+            AUTO_RESTOCK_NOTIFIER_VERSION
         );
 
-        $btn_bg     = get_option('stockpulse_btn_bg_color', '#0073aa');
-        $btn_text   = get_option('stockpulse_btn_text_color', '#ffffff');
-        $label_clr  = get_option('stockpulse_label_color', '#333333');
-        $btn_radius = get_option('stockpulse_btn_border_radius', '6');
-        $box_bg     = get_option('stockpulse_box_bg_color', '#fafafa');
-        $position   = get_option('stockpulse_display_position', 'replace_cart');
+        $btn_bg     = get_option('auto_restock_notifier_btn_bg_color', '#0073aa');
+        $btn_text   = get_option('auto_restock_notifier_btn_text_color', '#ffffff');
+        $label_clr  = get_option('auto_restock_notifier_label_color', '#333333');
+        $btn_radius = get_option('auto_restock_notifier_btn_border_radius', '6');
+        $box_bg     = get_option('auto_restock_notifier_box_bg_color', '#fafafa');
+        $position   = get_option('auto_restock_notifier_display_position', 'replace_cart');
 
         $custom_css = sprintf(
             '.sp-submit-btn { background-color: %1$s !important; color: %2$s !important; border-radius: %4$spx !important; }
@@ -120,39 +120,39 @@ class Frontend
     ';
         }
 
-        wp_add_inline_style('stockpulse-frontend', $custom_css);
+        wp_add_inline_style('auto-restock-notifier-frontend', $custom_css);
 
         wp_enqueue_script(
-            'stockpulse-frontend',
-            STOCKPULSE_URL . 'assets/js/frontend.js',
+            'auto-restock-notifier-frontend',
+            AUTO_RESTOCK_NOTIFIER_URL . 'assets/js/frontend.js',
             array(),
-            STOCKPULSE_VERSION,
+            AUTO_RESTOCK_NOTIFIER_VERSION,
             true
         );
 
-        $already_text = get_option('stockpulse_already_subscribed_text', '');
+        $already_text = get_option('auto_restock_notifier_already_subscribed_text', '');
         if (empty($already_text)) {
-            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'stockpulse');
+            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'auto-restock-notifier');
         }
 
-        wp_localize_script('stockpulse-frontend', 'sp_front', array(
+        wp_localize_script('auto-restock-notifier-frontend', 'sp_front', array(
             'ajax_url'     => admin_url('admin-ajax.php'),
-            'nonce'        => wp_create_nonce('stockpulse_subscribe_nonce'),
+            'nonce'        => wp_create_nonce('auto_restock_notifier_subscribe_nonce'),
             'already_text' => $already_text,
             'i18n'         => array(
-                'submitting'      => __('Submitting...', 'stockpulse'),
-                'error_generic'   => __('An error occurred. Please try again.', 'stockpulse'),
-                'error_phone'     => __('Please enter a valid phone number.', 'stockpulse'),
-                'unsubscribing'   => __('Cancelling...', 'stockpulse'),
-                'unsubscribed'    => __('Your subscription has been cancelled.', 'stockpulse'),
-                'unsubscribe_btn' => __('Cancel Subscription', 'stockpulse'),
+                'submitting'      => __('Submitting...', 'auto-restock-notifier'),
+                'error_generic'   => __('An error occurred. Please try again.', 'auto-restock-notifier'),
+                'error_phone'     => __('Please enter a valid phone number.', 'auto-restock-notifier'),
+                'unsubscribing'   => __('Cancelling...', 'auto-restock-notifier'),
+                'unsubscribed'    => __('Your subscription has been cancelled.', 'auto-restock-notifier'),
+                'unsubscribe_btn' => __('Cancel Subscription', 'auto-restock-notifier'),
             ),
         ));
     }
 
     public function ajax_subscribe(): void
     {
-        check_ajax_referer('stockpulse_subscribe_nonce', 'nonce');
+        check_ajax_referer('auto_restock_notifier_subscribe_nonce', 'nonce');
 
         $data = array(
             'phone'        => sanitize_text_field(wp_unslash($_POST['phone'] ?? '')),
@@ -175,21 +175,21 @@ class Frontend
 
     public function ajax_unsubscribe(): void
     {
-        check_ajax_referer('stockpulse_subscribe_nonce', 'nonce');
+        check_ajax_referer('auto_restock_notifier_subscribe_nonce', 'nonce');
 
         $product_id   = absint($_POST['product_id'] ?? 0);
         $variation_id = absint($_POST['variation_id'] ?? 0);
         $phone        = sanitize_text_field(wp_unslash($_POST['phone'] ?? ''));
 
         if ($product_id <= 0) {
-            wp_send_json_error(array('message' => __('Invalid product.', 'stockpulse')));
+            wp_send_json_error(array('message' => __('Invalid product.', 'auto-restock-notifier')));
         }
 
         $manager         = new SubscriptionManager();
         $subscription_id = $manager->find_active_subscription_id($product_id, $variation_id, $phone);
 
         if (! $subscription_id) {
-            wp_send_json_error(array('message' => __('No active subscription found.', 'stockpulse')));
+            wp_send_json_error(array('message' => __('No active subscription found.', 'auto-restock-notifier')));
         }
 
         $result = $manager->update_status($subscription_id, 'cancelled');
@@ -197,17 +197,17 @@ class Frontend
         if ($result) {
             $manager->remove_subscription_cookie($product_id, $variation_id);
             wp_send_json_success(array(
-                'message'      => __('Your subscription has been cancelled.', 'stockpulse'),
+                'message'      => __('Your subscription has been cancelled.', 'auto-restock-notifier'),
                 'unsubscribed' => true,
             ));
         }
 
-        wp_send_json_error(array('message' => __('Failed to cancel subscription.', 'stockpulse')));
+        wp_send_json_error(array('message' => __('Failed to cancel subscription.', 'auto-restock-notifier')));
     }
 
     public function ajax_check_subscription(): void
     {
-        check_ajax_referer('stockpulse_subscribe_nonce', 'nonce');
+        check_ajax_referer('auto_restock_notifier_subscribe_nonce', 'nonce');
 
         $product_id   = absint($_POST['product_id'] ?? 0);
         $variation_id = absint($_POST['variation_id'] ?? 0);
@@ -278,22 +278,22 @@ class Frontend
         $manager      = new SubscriptionManager();
         $subscription = $manager->has_active_subscription($product_id, $variation_id);
 
-        $heading_text = get_option('stockpulse_heading_text', '');
-        $desc_text    = get_option('stockpulse_description_text', '');
-        $button_text  = get_option('stockpulse_button_text', '');
-        $already_text = get_option('stockpulse_already_subscribed_text', '');
+        $heading_text = get_option('auto_restock_notifier_heading_text', '');
+        $desc_text    = get_option('auto_restock_notifier_description_text', '');
+        $button_text  = get_option('auto_restock_notifier_button_text', '');
+        $already_text = get_option('auto_restock_notifier_already_subscribed_text', '');
 
         if (empty($heading_text)) {
-            $heading_text = __('Notify Me When Available', 'stockpulse');
+            $heading_text = __('Notify Me When Available', 'auto-restock-notifier');
         }
         if (empty($desc_text)) {
-            $desc_text = __('This product is currently out of stock. Enter your phone number to be notified when it becomes available.', 'stockpulse');
+            $desc_text = __('This product is currently out of stock. Enter your phone number to be notified when it becomes available.', 'auto-restock-notifier');
         }
         if (empty($button_text)) {
-            $button_text = __('Notify Me When Available', 'stockpulse');
+            $button_text = __('Notify Me When Available', 'auto-restock-notifier');
         }
         if (empty($already_text)) {
-            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'stockpulse');
+            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'auto-restock-notifier');
         }
 
         $phone = '';
@@ -302,14 +302,14 @@ class Frontend
         }
 
         $is_subscribed    = false;
-        $unsubscribe_text = __('Cancel Subscription', 'stockpulse');
+        $unsubscribe_text = __('Cancel Subscription', 'auto-restock-notifier');
 
         if (! $is_variable && $subscription['subscribed']) {
             $is_subscribed = true;
         }
 
         // Use TemplateLoader instead of direct include
-        \StockPulse\TemplateLoader::load('notify-form.php', array(
+        \AutoRestockNotifier\TemplateLoader::load('notify-form.php', array(
             'product_id'       => $product_id,
             'variation_id'     => $variation_id,
             'is_variable'      => $is_variable,
@@ -329,7 +329,7 @@ class Frontend
      */
     private function is_visible_for_current_user(): bool
     {
-        $visibility = get_option('stockpulse_user_visibility', 'both');
+        $visibility = get_option('auto_restock_notifier_user_visibility', 'both');
 
         switch ($visibility) {
             case 'logged_in':
@@ -344,7 +344,7 @@ class Frontend
 
     private function register_display_hooks(): void
     {
-        $position = get_option('stockpulse_display_position', 'replace_cart');
+        $position = get_option('auto_restock_notifier_display_position', 'replace_cart');
 
         switch ($position) {
             case 'before_price':
@@ -378,18 +378,18 @@ class Frontend
         if ($product->is_in_stock()) {
             return false;
         }
-        if (get_post_meta($product->get_id(), '_stockpulse_disabled', true) === 'yes') {
+        if (get_post_meta($product->get_id(), '_auto_restock_notifier_disabled', true) === 'yes') {
             return false;
         }
         return true;
     }
 
     /**
-     * Check whether a product needs StockPulse assets/form on the page.
+     * Check whether a product needs Auto Restock Notifier assets/form on the page.
      */
     private function product_needs_assets(\WC_Product $product): bool
     {
-        if (get_post_meta($product->get_id(), '_stockpulse_disabled', true) === 'yes') {
+        if (get_post_meta($product->get_id(), '_auto_restock_notifier_disabled', true) === 'yes') {
             return false;
         }
 
@@ -440,7 +440,7 @@ class Frontend
 
         if ($phone === '') {
             global $wpdb;
-            $table = \StockPulse\Database::get_subscriptions_table();
+            $table = \AutoRestockNotifier\Database::get_subscriptions_table();
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
             $last_phone = $wpdb->get_var(
                 $wpdb->prepare(
@@ -453,6 +453,6 @@ class Frontend
             }
         }
 
-        return (string) apply_filters('stockpulse_user_default_phone', $phone, $user_id);
+        return (string) apply_filters('auto_restock_notifier_user_default_phone', $phone, $user_id);
     }
 }

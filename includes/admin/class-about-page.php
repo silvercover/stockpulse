@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -15,24 +15,24 @@ class AboutPage
             return;
         }
 
-        $plugin_data = get_plugin_data(STOCKPULSE_FILE);
+        $plugin_data = get_plugin_data(AUTO_RESTOCK_NOTIFIER_FILE);
 ?>
         <div class="wrap">
-            <h1><?php echo esc_html__('About StockPulse', 'stockpulse'); ?></h1>
+            <h1><?php echo esc_html__('About Auto Restock Notifier', 'auto-restock-notifier'); ?></h1>
 
             <div class="card" style="max-width: 600px;">
-                <h2><?php echo esc_html($plugin_data['Name'] ?? 'StockPulse'); ?></h2>
+                <h2><?php echo esc_html($plugin_data['Name'] ?? 'Auto Restock Notifier'); ?></h2>
                 <p>
-                    <strong><?php echo esc_html__('Version:', 'stockpulse'); ?></strong>
-                    <?php echo esc_html($plugin_data['Version'] ?? STOCKPULSE_VERSION); ?>
+                    <strong><?php echo esc_html__('Version:', 'auto-restock-notifier'); ?></strong>
+                    <?php echo esc_html($plugin_data['Version'] ?? AUTO_RESTOCK_NOTIFIER_VERSION); ?>
                 </p>
                 <p>
-                    <?php echo esc_html__('WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock products become available.', 'stockpulse'); ?>
+                    <?php echo esc_html__('WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock products become available.', 'auto-restock-notifier'); ?>
                 </p>
                 <p>
-                    <strong><?php echo esc_html__('Author:', 'stockpulse'); ?></strong>
+                    <strong><?php echo esc_html__('Author:', 'auto-restock-notifier'); ?></strong>
                     <?php
-                    $author_name = $plugin_data['AuthorName'] ?? wp_strip_all_tags($plugin_data['Author'] ?? 'StockPulse Team');
+                    $author_name = $plugin_data['AuthorName'] ?? wp_strip_all_tags($plugin_data['Author'] ?? 'Auto Restock Notifier Team');
                     if (! empty($plugin_data['AuthorURI'])) {
                         printf(
                             '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
@@ -47,76 +47,76 @@ class AboutPage
             </div>
 
             <div class="card" style="max-width: 600px; margin-top: 20px;">
-                <h2><?php echo esc_html__('System Information', 'stockpulse'); ?></h2>
+                <h2><?php echo esc_html__('System Information', 'auto-restock-notifier'); ?></h2>
                 <table class="widefat striped" style="max-width: 100%;">
                     <tbody>
                         <tr>
-                            <td><strong><?php echo esc_html__('PHP Version', 'stockpulse'); ?></strong></td>
+                            <td><strong><?php echo esc_html__('PHP Version', 'auto-restock-notifier'); ?></strong></td>
                             <td><?php echo esc_html(phpversion()); ?></td>
                         </tr>
                         <tr>
-                            <td><strong><?php echo esc_html__('WordPress Version', 'stockpulse'); ?></strong></td>
+                            <td><strong><?php echo esc_html__('WordPress Version', 'auto-restock-notifier'); ?></strong></td>
                             <td><?php echo esc_html(get_bloginfo('version')); ?></td>
                         </tr>
                         <tr>
-                            <td><strong><?php echo esc_html__('WooCommerce Version', 'stockpulse'); ?></strong></td>
+                            <td><strong><?php echo esc_html__('WooCommerce Version', 'auto-restock-notifier'); ?></strong></td>
                             <td>
                                 <?php
                                 if (defined('WC_VERSION')) {
                                     echo esc_html(WC_VERSION);
                                 } else {
-                                    echo esc_html__('Not Active', 'stockpulse');
+                                    echo esc_html__('Not Active', 'auto-restock-notifier');
                                 }
                                 ?>
                             </td>
                         </tr>
                         <tr>
-                            <td><strong><?php echo esc_html__('Active SMS Gateway', 'stockpulse'); ?></strong></td>
-                            <td><?php echo esc_html(ucfirst(get_option('stockpulse_sms_gateway', 'kavenegar'))); ?></td>
+                            <td><strong><?php echo esc_html__('Active SMS Gateway', 'auto-restock-notifier'); ?></strong></td>
+                            <td><?php echo esc_html(ucfirst(get_option('auto_restock_notifier_sms_gateway', 'kavenegar'))); ?></td>
                         </tr>
                         <tr>
-                            <td><strong><?php echo esc_html__('Action Scheduler', 'stockpulse'); ?></strong></td>
+                            <td><strong><?php echo esc_html__('Action Scheduler', 'auto-restock-notifier'); ?></strong></td>
                             <td>
                                 <?php
                                 if (function_exists('as_enqueue_async_action')) {
-                                    echo '<span style="color:green;">&#10003; ' . esc_html__('Available', 'stockpulse') . '</span>';
+                                    echo '<span style="color:green;">&#10003; ' . esc_html__('Available', 'auto-restock-notifier') . '</span>';
                                 } else {
-                                    echo '<span style="color:red;">&#10007; ' . esc_html__('Not Available', 'stockpulse') . '</span>';
+                                    echo '<span style="color:red;">&#10007; ' . esc_html__('Not Available', 'auto-restock-notifier') . '</span>';
                                 }
                                 ?>
                             </td>
                         </tr>
                         <tr>
-                            <td><strong><?php echo esc_html__('Database Version', 'stockpulse'); ?></strong></td>
-                            <td><?php echo esc_html(get_option('stockpulse_db_version', '—')); ?></td>
+                            <td><strong><?php echo esc_html__('Database Version', 'auto-restock-notifier'); ?></strong></td>
+                            <td><?php echo esc_html(get_option('auto_restock_notifier_db_version', '—')); ?></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
             <!-- Template Overrides -->
             <div class="card" style="max-width: 600px; margin-top: 20px;">
-                <h2><?php esc_html_e('Template Overrides', 'stockpulse'); ?></h2>
+                <h2><?php esc_html_e('Template Overrides', 'auto-restock-notifier'); ?></h2>
                 <p class="description">
                     <?php
                     printf(
                         /* translators: %s: theme template path */
-                        esc_html__('To override a template, copy it from %1$s to %2$s in your theme.', 'stockpulse'),
-                        '<code>plugins/stockpulse/templates/</code>',
-                        '<code>yourtheme/stockpulse/</code>'
+                        esc_html__('To override a template, copy it from %1$s to %2$s in your theme.', 'auto-restock-notifier'),
+                        '<code>plugins/auto-restock-notifier/templates/</code>',
+                        '<code>yourtheme/auto-restock-notifier/</code>'
                     );
                     ?>
                 </p>
                 <table class="widefat striped" style="max-width: 100%; margin-top: 10px;">
                     <thead>
                         <tr>
-                            <th><?php esc_html_e('Template', 'stockpulse'); ?></th>
-                            <th><?php esc_html_e('Status', 'stockpulse'); ?></th>
-                            <th><?php esc_html_e('Override Path', 'stockpulse'); ?></th>
+                            <th><?php esc_html_e('Template', 'auto-restock-notifier'); ?></th>
+                            <th><?php esc_html_e('Status', 'auto-restock-notifier'); ?></th>
+                            <th><?php esc_html_e('Override Path', 'auto-restock-notifier'); ?></th>
                         </tr>
                     </thead>
                     <tbody>
                         <?php
-                        $overrides = \StockPulse\TemplateLoader::get_template_overrides();
+                        $overrides = \AutoRestockNotifier\TemplateLoader::get_template_overrides();
                         foreach ($overrides as $override) :
                         ?>
                             <tr>
@@ -124,11 +124,11 @@ class AboutPage
                                 <td>
                                     <?php if ($override['is_overridden']) : ?>
                                         <span style="color: #d63638; font-weight: 600;">
-                                            &#9888; <?php esc_html_e('Overridden', 'stockpulse'); ?>
+                                            &#9888; <?php esc_html_e('Overridden', 'auto-restock-notifier'); ?>
                                         </span>
                                     <?php else : ?>
                                         <span style="color: green;">
-                                            &#10003; <?php esc_html_e('Default', 'stockpulse'); ?>
+                                            &#10003; <?php esc_html_e('Default', 'auto-restock-notifier'); ?>
                                         </span>
                                     <?php endif; ?>
                                 </td>

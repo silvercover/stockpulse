@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse\SmsDrivers;
+namespace AutoRestockNotifier\SmsDrivers;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -73,13 +73,13 @@ class TwilioDriver
         if ($code === 201 && ! empty($data['sid'])) {
             return array(
                 'success' => true,
-                'message' => __('SMS sent successfully via Twilio.', 'stockpulse'),
+                'message' => __('SMS sent successfully via Twilio.', 'auto-restock-notifier'),
                 'sid'     => $data['sid'],
                 'status'  => $data['status'] ?? '',
             );
         }
 
-        $error_message = $data['message'] ?? __('Failed to send SMS via Twilio.', 'stockpulse');
+        $error_message = $data['message'] ?? __('Failed to send SMS via Twilio.', 'auto-restock-notifier');
         $error_code    = $data['code'] ?? $code;
 
         return array(
@@ -117,7 +117,7 @@ class TwilioDriver
                 'success' => true,
                 'message' => sprintf(
                     /* translators: 1: account friendly name, 2: status */
-                    __('Twilio connection successful! Account: %1$s, Status: %2$s', 'stockpulse'),
+                    __('Twilio connection successful! Account: %1$s, Status: %2$s', 'auto-restock-notifier'),
                     $data['friendly_name'] ?? 'N/A',
                     $data['status'] ?? 'N/A'
                 ),
@@ -126,7 +126,7 @@ class TwilioDriver
 
         return array(
             'success' => false,
-            'message' => $data['message'] ?? __('Twilio authentication failed.', 'stockpulse'),
+            'message' => $data['message'] ?? __('Twilio authentication failed.', 'auto-restock-notifier'),
         );
     }
 

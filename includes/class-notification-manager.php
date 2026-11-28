@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -19,7 +19,7 @@ class NotificationManager {
      */
     public function notify_subscribers( int $product_id, int $variation_id = 0, int $after = 0 ): array {
         $manager = new SubscriptionManager();
-        $size = max(1,min(20,absint(get_option('stockpulse_batch_size',50))));
+        $size = max(1,min(20,absint(get_option('auto_restock_notifier_batch_size',50))));
         $subscriptions = $manager->get_active_subscriptions_for_product($product_id,$variation_id,$size,$after);
         $result = array('success'=>0,'failed'=>0);
         foreach ($subscriptions as $subscription) {
@@ -30,12 +30,12 @@ class NotificationManager {
         if (count($subscriptions)===$size) {
             $args = array($product_id,$variation_id,$after);
             if (function_exists('as_enqueue_async_action')) {
-                as_enqueue_async_action('stockpulse_continue_notifications',$args,'stockpulse',true);
-            } elseif (!wp_next_scheduled('stockpulse_continue_notifications',$args)) {
-                wp_schedule_single_event(time()+10,'stockpulse_continue_notifications',$args);
+                as_enqueue_async_action('auto_restock_notifier_continue_notifications',$args,'auto-restock-notifier',true);
+            } elseif (!wp_next_scheduled('auto_restock_notifier_continue_notifications',$args)) {
+                wp_schedule_single_event(time()+10,'auto_restock_notifier_continue_notifications',$args);
             }
         }
-        do_action('stockpulse_batch_notifications_complete',$product_id,$variation_id,$result);
+        do_action('auto_restock_notifier_batch_notifications_complete',$product_id,$variation_id,$result);
         return $result;
     }
 
@@ -75,7 +75,7 @@ class NotificationManager {
             // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
             $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=NULL WHERE id=%d AND send_claim=%s", $subscription_id, $claim));
             if ($force && !$product) {
-                $this->log_notification($subscription, false, __('Product not found.', 'stockpulse'));
+                $this->log_notification($subscription, false, __('Product not found.', 'auto-restock-notifier'));
             }
             return false;
         }
@@ -123,14 +123,14 @@ class NotificationManager {
         $variation_id = absint( $subscription['variation_id'] ?? 0 );
 
         if ( empty( $phone ) || $product_id <= 0 ) {
-            $this->log_notification( $subscription, false, __( 'Invalid phone or product.', 'stockpulse' ) );
+            $this->log_notification( $subscription, false, __( 'Invalid phone or product.', 'auto-restock-notifier' ) );
             return false;
         }
 
         $product = wc_get_product( $variation_id ?: $product_id );
 
         if ( ! $product ) {
-            $this->log_notification( $subscription, false, __( 'Product not found.', 'stockpulse' ) );
+            $this->log_notification( $subscription, false, __( 'Product not found.', 'auto-restock-notifier' ) );
             return false;
         }
 
@@ -148,7 +148,7 @@ class NotificationManager {
             $result['message'] ?? ''
         );
 
-        do_action( 'stockpulse_notification_sent', $subscription, $result );
+        do_action( 'auto_restock_notifier_notification_sent', $subscription, $result );
 
         return $result['success'];
     }
@@ -187,7 +187,7 @@ class NotificationManager {
             'variation_id'   => $variation_id,
         );
 
-        return apply_filters( 'stockpulse_notification_variables', $variables, $subscription, $product );
+        return apply_filters( 'auto_restock_notifier_notification_variables', $variables, $subscription, $product );
     }
 
     /**
@@ -227,9 +227,9 @@ class NotificationManager {
         }
 
         // 5: Configurable fallback
-        $fallback = get_option( 'stockpulse_customer_name_fallback', '' );
+        $fallback = get_option( 'auto_restock_notifier_customer_name_fallback', '' );
         if ( empty( $fallback ) ) {
-            $fallback = __( 'مشتری گرامی', 'stockpulse' );
+            $fallback = __( 'مشتری گرامی', 'auto-restock-notifier' );
         }
 
         return $fallback;
@@ -335,7 +335,7 @@ class NotificationManager {
      */
     private function after_notification_sent( array $subscription, SubscriptionManager $manager ): void {
         $subscription_id = absint( $subscription['id'] );
-        $action          = get_option( 'stockpulse_after_notify_action', 'notified' );
+        $action          = get_option( 'auto_restock_notifier_after_notify_action', 'notified' );
 
         switch ( $action ) {
             case 'auto_delete':
@@ -364,7 +364,7 @@ class NotificationManager {
                 break;
         }
 
-        do_action( 'stockpulse_after_notification_action', $subscription_id, $action, $subscription );
+        do_action( 'auto_restock_notifier_after_notification_action', $subscription_id, $action, $subscription );
     }
 
     /**
@@ -400,9 +400,9 @@ class NotificationManager {
         );
 
         if ( $success ) {
-            do_action( 'stockpulse_notification_logged_success', $subscription );
+            do_action( 'auto_restock_notifier_notification_logged_success', $subscription );
         } else {
-            do_action( 'stockpulse_notification_logged_failed', $subscription, $message );
+            do_action( 'auto_restock_notifier_notification_logged_failed', $subscription, $message );
         }
     }
 }

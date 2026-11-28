@@ -1,8 +1,8 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
-use StockPulse\Channels\SmsChannel;
+use AutoRestockNotifier\Channels\SmsChannel;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -15,8 +15,8 @@ class Admin {
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 
         // AJAX handlers
-        add_action( 'wp_ajax_stockpulse_test_connection', array( $this, 'ajax_test_connection' ) );
-        add_action( 'wp_ajax_stockpulse_send_test_sms', array( $this, 'ajax_send_test_sms' ) );
+        add_action( 'wp_ajax_auto_restock_notifier_test_connection', array( $this, 'ajax_test_connection' ) );
+        add_action( 'wp_ajax_auto_restock_notifier_send_test_sms', array( $this, 'ajax_send_test_sms' ) );
 
         // Screen options
         add_filter( 'set-screen-option', array( $this, 'set_screen_option' ), 10, 3 );
@@ -36,57 +36,57 @@ class Admin {
 
     public function register_menus(): void {
         $waitlist_hook = add_menu_page(
-            __( 'StockPulse', 'stockpulse' ),
-            __( 'StockPulse', 'stockpulse' ),
+            __( 'Auto Restock Notifier', 'auto-restock-notifier' ),
+            __( 'Auto Restock Notifier', 'auto-restock-notifier' ),
             'manage_woocommerce',
-            'stockpulse',
+            'auto-restock-notifier',
             array( $this, 'render_waitlist_page' ),
             'dashicons-bell',
             56
         );
 
         add_submenu_page(
-            'stockpulse',
-            __( 'Waitlist', 'stockpulse' ),
-            __( 'Waitlist', 'stockpulse' ),
+            'auto-restock-notifier',
+            __( 'Waitlist', 'auto-restock-notifier' ),
+            __( 'Waitlist', 'auto-restock-notifier' ),
             'manage_woocommerce',
-            'stockpulse',
+            'auto-restock-notifier',
             array( $this, 'render_waitlist_page' )
         );
 
         add_submenu_page(
-            'stockpulse',
-            __( 'Settings', 'stockpulse' ),
-            __( 'Settings', 'stockpulse' ),
+            'auto-restock-notifier',
+            __( 'Settings', 'auto-restock-notifier' ),
+            __( 'Settings', 'auto-restock-notifier' ),
             'manage_woocommerce',
-            'stockpulse-settings',
+            'auto-restock-notifier-settings',
             array( $this, 'render_settings_page' )
         );
 
         add_submenu_page(
-            'stockpulse',
-            __( 'Statistics', 'stockpulse' ),
-            __( 'Statistics', 'stockpulse' ),
+            'auto-restock-notifier',
+            __( 'Statistics', 'auto-restock-notifier' ),
+            __( 'Statistics', 'auto-restock-notifier' ),
             'manage_woocommerce',
-            'stockpulse-stats',
+            'auto-restock-notifier-stats',
             array( $this, 'render_stats_page' )
         );
 
         add_submenu_page(
-            'stockpulse',
-            __( 'Notification Logs', 'stockpulse' ),
-            __( 'Notification Logs', 'stockpulse' ),
+            'auto-restock-notifier',
+            __( 'Notification Logs', 'auto-restock-notifier' ),
+            __( 'Notification Logs', 'auto-restock-notifier' ),
             'manage_woocommerce',
-            'stockpulse-logs',
+            'auto-restock-notifier-logs',
             array( $this, 'render_logs_page' )
         );
 
         add_submenu_page(
-            'stockpulse',
-            __( 'About', 'stockpulse' ),
-            __( 'About', 'stockpulse' ),
+            'auto-restock-notifier',
+            __( 'About', 'auto-restock-notifier' ),
+            __( 'About', 'auto-restock-notifier' ),
             'manage_woocommerce',
-            'stockpulse-about',
+            'auto-restock-notifier-about',
             array( $this, 'render_about_page' )
         );
 
@@ -129,9 +129,9 @@ class Admin {
 
     public function add_screen_options(): void {
         add_screen_option( 'per_page', array(
-            'label'   => __( 'Subscriptions per page', 'stockpulse' ),
+            'label'   => __( 'Subscriptions per page', 'auto-restock-notifier' ),
             'default' => 20,
-            'option'  => 'stockpulse_waitlist_per_page',
+            'option'  => 'auto_restock_notifier_waitlist_per_page',
         ) );
     }
 
@@ -144,7 +144,7 @@ class Admin {
      * @return mixed
      */
     public function set_screen_option( $status, string $option, $value ) {
-        if ( $option === 'stockpulse_waitlist_per_page' ) {
+        if ( $option === 'auto_restock_notifier_waitlist_per_page' ) {
             return absint( $value );
         }
         return $status;
@@ -159,11 +159,11 @@ class Admin {
         $current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 
         $our_pages = array(
-            'stockpulse',
-            'stockpulse-settings',
-            'stockpulse-stats',
-            'stockpulse-logs',
-            'stockpulse-about',
+            'auto-restock-notifier',
+            'auto-restock-notifier-settings',
+            'auto-restock-notifier-stats',
+            'auto-restock-notifier-logs',
+            'auto-restock-notifier-about',
         );
 
         if ( ! in_array( $current_page, $our_pages, true ) ) {
@@ -171,32 +171,32 @@ class Admin {
         }
 
         wp_enqueue_style(
-            'stockpulse-admin',
-            STOCKPULSE_URL . 'assets/css/admin.css',
+            'auto-restock-notifier-admin',
+            AUTO_RESTOCK_NOTIFIER_URL . 'assets/css/admin.css',
             array(),
-            STOCKPULSE_VERSION
+            AUTO_RESTOCK_NOTIFIER_VERSION
         );
 
         wp_enqueue_script(
-            'stockpulse-admin',
-            STOCKPULSE_URL . 'assets/js/admin.js',
+            'auto-restock-notifier-admin',
+            AUTO_RESTOCK_NOTIFIER_URL . 'assets/js/admin.js',
             array( 'jquery' ),
-            STOCKPULSE_VERSION,
+            AUTO_RESTOCK_NOTIFIER_VERSION,
             true
         );
 
-        wp_localize_script( 'stockpulse-admin', 'sp_admin', array(
+        wp_localize_script( 'auto-restock-notifier-admin', 'sp_admin', array(
             'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'nonce'    => wp_create_nonce( 'stockpulse_admin_nonce' ),
+            'nonce'    => wp_create_nonce( 'auto_restock_notifier_admin_nonce' ),
             'i18n'     => array(
-                'confirm_delete'       => __( 'Are you sure you want to delete?', 'stockpulse' ),
-                'confirm_notify'       => __( 'Are you sure you want to send notifications?', 'stockpulse' ),
-                'testing_connection'   => __( 'Testing connection...', 'stockpulse' ),
-                'sending_test_sms'     => __( 'Sending test SMS...', 'stockpulse' ),
-                'sending_notification' => __( 'Sending notification...', 'stockpulse' ),
-                'success'              => __( 'Success', 'stockpulse' ),
-                'error'                => __( 'Error', 'stockpulse' ),
-                'no_results'           => __( 'No items selected.', 'stockpulse' ),
+                'confirm_delete'       => __( 'Are you sure you want to delete?', 'auto-restock-notifier' ),
+                'confirm_notify'       => __( 'Are you sure you want to send notifications?', 'auto-restock-notifier' ),
+                'testing_connection'   => __( 'Testing connection...', 'auto-restock-notifier' ),
+                'sending_test_sms'     => __( 'Sending test SMS...', 'auto-restock-notifier' ),
+                'sending_notification' => __( 'Sending notification...', 'auto-restock-notifier' ),
+                'success'              => __( 'Success', 'auto-restock-notifier' ),
+                'error'                => __( 'Error', 'auto-restock-notifier' ),
+                'no_results'           => __( 'No items selected.', 'auto-restock-notifier' ),
             ),
         ) );
     }
@@ -206,10 +206,10 @@ class Admin {
        ===================================================================== */
 
     public function ajax_test_connection(): void {
-        check_ajax_referer( 'stockpulse_admin_nonce', 'nonce' );
+        check_ajax_referer( 'auto_restock_notifier_admin_nonce', 'nonce' );
 
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'stockpulse' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'auto-restock-notifier' ) ) );
         }
 
         $gateway     = isset( $_POST['gateway'] ) ? sanitize_key( wp_unslash( $_POST['gateway'] ) ) : '';
@@ -240,17 +240,17 @@ class Admin {
        ===================================================================== */
 
     public function ajax_send_test_sms(): void {
-        check_ajax_referer( 'stockpulse_admin_nonce', 'nonce' );
+        check_ajax_referer( 'auto_restock_notifier_admin_nonce', 'nonce' );
 
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'stockpulse' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'auto-restock-notifier' ) ) );
         }
 
         $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
         $gateway = isset( $_POST['gateway'] ) ? sanitize_key( wp_unslash( $_POST['gateway'] ) ) : '';
 
         if ( empty( $phone ) ) {
-            wp_send_json_error( array( 'message' => __( 'Phone number is required.', 'stockpulse' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Phone number is required.', 'auto-restock-notifier' ) ) );
         }
 
         $channel = new SmsChannel();
@@ -271,7 +271,7 @@ class Admin {
         if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
                 'custom_order_tables',
-                STOCKPULSE_FILE,
+                AUTO_RESTOCK_NOTIFIER_FILE,
                 true
             );
         }
@@ -288,12 +288,12 @@ class Admin {
             return;
         }
 
-        $disabled = get_post_meta( $post->ID, '_stockpulse_disabled', true );
+        $disabled = get_post_meta( $post->ID, '_auto_restock_notifier_disabled', true );
 
         woocommerce_wp_checkbox( array(
-            'id'          => '_stockpulse_disabled',
-            'label'       => __( 'Disable StockPulse', 'stockpulse' ),
-            'description' => __( 'Disable back-in-stock notifications for this product.', 'stockpulse' ),
+            'id'          => '_auto_restock_notifier_disabled',
+            'label'       => __( 'Disable Auto Restock Notifier', 'auto-restock-notifier' ),
+            'description' => __( 'Disable back-in-stock notifications for this product.', 'auto-restock-notifier' ),
             'value'       => $disabled === 'yes' ? 'yes' : 'no',
         ) );
 
@@ -304,7 +304,7 @@ class Admin {
         if ( $count > 0 ) {
             printf(
                 '<p class="form-field"><strong>%s</strong> %s</p>',
-                esc_html__( 'Active Waitlist Subscribers:', 'stockpulse' ),
+                esc_html__( 'Active Waitlist Subscribers:', 'auto-restock-notifier' ),
                 esc_html( number_format_i18n( $count ) )
             );
         }
@@ -316,8 +316,8 @@ class Admin {
         }
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before woocommerce_process_product_meta.
-        $disabled = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
-        update_post_meta( $post_id, '_stockpulse_disabled', $disabled );
+        $disabled = isset( $_POST['_auto_restock_notifier_disabled'] ) ? 'yes' : 'no';
+        update_post_meta( $post_id, '_auto_restock_notifier_disabled', $disabled );
     }
 
     /**
@@ -340,7 +340,7 @@ class Admin {
 
         $waitlist_url = add_query_arg(
             array(
-                'page'       => 'stockpulse',
+                'page'       => 'auto-restock-notifier',
                 'product_id' => $post->ID,
                 'status'     => 'active',
             ),
@@ -349,14 +349,14 @@ class Admin {
         ?>
         <div class="misc-pub-section sp-submitbox-waitlist">
             <span class="dashicons dashicons-bell" style="color:#8c8f94;vertical-align:text-bottom;margin-left:4px;"></span>
-            <?php esc_html_e( 'منتظران اعلام موجودی:', 'stockpulse' ); ?>
+            <?php esc_html_e( 'منتظران اعلام موجودی:', 'auto-restock-notifier' ); ?>
             <strong>
                 <a href="<?php echo esc_url( $waitlist_url ); ?>">
                     <?php
                     echo esc_html(
                         sprintf(
                             /* translators: %s: number of active waitlist subscribers */
-                            __( '%s نفر', 'stockpulse' ),
+                            __( '%s نفر', 'auto-restock-notifier' ),
                             number_format_i18n( $count )
                         )
                     );
@@ -373,7 +373,7 @@ class Admin {
      */
     private function get_active_subscriber_count( int $product_id ): int {
         global $wpdb;
-        $table = \StockPulse\Database::get_subscriptions_table();
+        $table = \AutoRestockNotifier\Database::get_subscriptions_table();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $count = $wpdb->get_var( $wpdb->prepare(

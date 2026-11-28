@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -17,16 +17,16 @@ class ProductSettings {
         global $post;
 
         woocommerce_wp_checkbox( [
-            'id'          => '_stockpulse_disabled',
-            'label'       => __( 'Disable StockPulse', 'stockpulse' ),
-            'description' => __( 'Disable "Notify Me" button for this product.', 'stockpulse' ),
-            'value'       => get_post_meta( $post->ID, '_stockpulse_disabled', true ),
+            'id'          => '_auto_restock_notifier_disabled',
+            'label'       => __( 'Disable Auto Restock Notifier', 'auto-restock-notifier' ),
+            'description' => __( 'Disable "Notify Me" button for this product.', 'auto-restock-notifier' ),
+            'value'       => get_post_meta( $post->ID, '_auto_restock_notifier_disabled', true ),
         ] );
     }
 
     public function save_product_field( int $post_id ): void {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before woocommerce_process_product_meta.
-        $value = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
-        update_post_meta( $post_id, '_stockpulse_disabled', $value );
+        $value = isset( $_POST['_auto_restock_notifier_disabled'] ) ? 'yes' : 'no';
+        update_post_meta( $post_id, '_auto_restock_notifier_disabled', $value );
     }
 }

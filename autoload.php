@@ -6,7 +6,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 spl_autoload_register( function ( $class ) {
 
-    $namespace = 'StockPulse\\';
+    $namespace = 'AutoRestockNotifier\\';
 
     if ( strpos( $class, $namespace ) !== 0 ) {
         return;
@@ -45,7 +45,7 @@ spl_autoload_register( function ( $class ) {
         $file_name = 'class-' . $file_name;
     }
 
-    $file = STOCKPULSE_PATH . $directory . $file_name . '.php';
+    $file = AUTO_RESTOCK_NOTIFIER_PATH . $directory . $file_name . '.php';
 
     if ( file_exists( $file ) ) {
         require_once $file;
@@ -54,8 +54,8 @@ spl_autoload_register( function ( $class ) {
 
     // Fallback: manual class-to-file map for edge cases
     $fallback_map = array(
-        'StockPulse\\Frontend\\MyAccount' => 'includes/frontend/class-my-account.php',
-        'StockPulse\\Admin\\StatsPage'    => 'includes/admin/class-stats-page.php',
+        'AutoRestockNotifier\\Frontend\\MyAccount' => 'includes/frontend/class-my-account.php',
+        'AutoRestockNotifier\\Admin\\StatsPage'    => 'includes/admin/class-stats-page.php',
     );
 
     $full_class = $namespace . $relative_class;
@@ -68,7 +68,7 @@ spl_autoload_register( function ( $class ) {
     }
 
     if ( isset( $fallback_map[ $class ] ) ) {
-        $fallback_file = STOCKPULSE_PATH . $fallback_map[ $class ];
+        $fallback_file = AUTO_RESTOCK_NOTIFIER_PATH . $fallback_map[ $class ];
         if ( file_exists( $fallback_file ) ) {
             require_once $fallback_file;
         }

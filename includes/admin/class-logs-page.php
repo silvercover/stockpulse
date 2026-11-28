@@ -1,8 +1,8 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
-use StockPulse\Database;
+use AutoRestockNotifier\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -26,8 +26,8 @@ class LogsPage {
         if ( ! $table_exists ) {
             ?>
             <div class="wrap">
-                <h1><?php esc_html_e( 'Notification Logs', 'stockpulse' ); ?></h1>
-                <p><?php esc_html_e( 'Log table does not exist.', 'stockpulse' ); ?></p>
+                <h1><?php esc_html_e( 'Notification Logs', 'auto-restock-notifier' ); ?></h1>
+                <p><?php esc_html_e( 'Log table does not exist.', 'auto-restock-notifier' ); ?></p>
             </div>
             <?php
             return;
@@ -110,63 +110,63 @@ class LogsPage {
         $has_filters = ( $status_filter !== '' || $date_from !== '' || $date_to !== '' || $search !== '' );
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e( 'Notification Logs', 'stockpulse' ); ?></h1>
+            <h1><?php esc_html_e( 'Notification Logs', 'auto-restock-notifier' ); ?></h1>
 
             <!-- Filters -->
             <div class="sp-stats-filters" style="margin:15px 0;">
                 <form method="get" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <input type="hidden" name="page" value="stockpulse-logs">
+                    <input type="hidden" name="page" value="auto-restock-notifier-logs">
 
                     <select name="status">
-                        <option value=""><?php esc_html_e( 'All Statuses', 'stockpulse' ); ?></option>
+                        <option value=""><?php esc_html_e( 'All Statuses', 'auto-restock-notifier' ); ?></option>
                         <option value="sent" <?php selected( $status_filter, 'sent' ); ?>>
-                            <?php esc_html_e( 'Sent Successfully', 'stockpulse' ); ?>
+                            <?php esc_html_e( 'Sent Successfully', 'auto-restock-notifier' ); ?>
                         </option>
                         <option value="failed" <?php selected( $status_filter, 'failed' ); ?>>
-                            <?php esc_html_e( 'Failed', 'stockpulse' ); ?>
+                            <?php esc_html_e( 'Failed', 'auto-restock-notifier' ); ?>
                         </option>
                     </select>
 
                     <label>
-                        <?php esc_html_e( 'From:', 'stockpulse' ); ?>
+                        <?php esc_html_e( 'From:', 'auto-restock-notifier' ); ?>
                         <input type="date" name="date_from" value="<?php echo esc_attr( $date_from ); ?>">
                     </label>
 
                     <label>
-                        <?php esc_html_e( 'To:', 'stockpulse' ); ?>
+                        <?php esc_html_e( 'To:', 'auto-restock-notifier' ); ?>
                         <input type="date" name="date_to" value="<?php echo esc_attr( $date_to ); ?>">
                     </label>
 
                     <input type="search"
                            name="s"
                            value="<?php echo esc_attr( $search ); ?>"
-                           placeholder="<?php echo esc_attr__( 'Search phone or message...', 'stockpulse' ); ?>"
+                           placeholder="<?php echo esc_attr__( 'Search phone or message...', 'auto-restock-notifier' ); ?>"
                            class="regular-text"
                            style="max-width:220px;">
 
-                    <?php submit_button( __( 'Filter', 'stockpulse' ), 'secondary', 'filter_action', false ); ?>
+                    <?php submit_button( __( 'Filter', 'auto-restock-notifier' ), 'secondary', 'filter_action', false ); ?>
 
                     <?php if ( $has_filters ) : ?>
-                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=stockpulse-logs' ) ); ?>" class="button">
-                            <?php esc_html_e( 'Reset', 'stockpulse' ); ?>
+                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=auto-restock-notifier-logs' ) ); ?>" class="button">
+                            <?php esc_html_e( 'Reset', 'auto-restock-notifier' ); ?>
                         </a>
                     <?php endif; ?>
                 </form>
             </div>
 
             <?php if ( empty( $logs ) ) : ?>
-                <p><?php esc_html_e( 'No notification logs found.', 'stockpulse' ); ?></p>
+                <p><?php esc_html_e( 'No notification logs found.', 'auto-restock-notifier' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th><?php esc_html_e( 'Product', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Phone', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Channel', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Status', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Message', 'stockpulse' ); ?></th>
-                            <th><?php esc_html_e( 'Date', 'stockpulse' ); ?></th>
+                            <th><?php esc_html_e( 'Product', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Phone', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Channel', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Status', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Message', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Date', 'auto-restock-notifier' ); ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -194,8 +194,8 @@ class LogsPage {
                             $is_sent      = ( $row['status'] ?? '' ) === 'sent';
                             $status_class = $is_sent ? 'sp-status-active' : 'sp-status-expired';
                             $status_label = $is_sent
-                                ? __( 'Sent', 'stockpulse' )
-                                : __( 'Failed', 'stockpulse' );
+                                ? __( 'Sent', 'auto-restock-notifier' )
+                                : __( 'Failed', 'auto-restock-notifier' );
 
                             $sent_at_local = '—';
                             if ( ! empty( $row['sent_at'] ) ) {
@@ -254,8 +254,8 @@ class LogsPage {
                                 'format'    => '',
                                 'current'   => $current_page,
                                 'total'     => $total_pages,
-                                'prev_text' => '&laquo; ' . __( 'Previous', 'stockpulse' ),
-                                'next_text' => __( 'Next', 'stockpulse' ) . ' &raquo;',
+                                'prev_text' => '&laquo; ' . __( 'Previous', 'auto-restock-notifier' ),
+                                'next_text' => __( 'Next', 'auto-restock-notifier' ) . ' &raquo;',
                                 'type'      => 'plain',
                                 'add_args'  => $add_args,
                             ) )
@@ -265,7 +265,7 @@ class LogsPage {
                             <?php
                             printf(
                                 /* translators: 1: current page number, 2: total pages, 3: total records */
-                                esc_html__( 'Page %1$d of %2$d (%3$d records)', 'stockpulse' ),
+                                esc_html__( 'Page %1$d of %2$d (%3$d records)', 'auto-restock-notifier' ),
                                 absint( $current_page ),
                                 absint( $total_pages ),
                                 absint( $total_items )

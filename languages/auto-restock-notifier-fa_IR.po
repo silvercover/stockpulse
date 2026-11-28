@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: StockPulse\n"
+"Project-Id-Version: AutoRestockNotifier\n"
 "POT-Creation-Date: 2026-04-01 23:06+0330\n"
 "PO-Revision-Date: 2026-04-01 23:19+0330\n"
 "Last-Translator: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: stockpulse.php\n"
+"X-Poedit-WPHeader: auto-restock-notifier.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;"
 "esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;"
@@ -22,8 +22,8 @@ msgstr ""
 "X-Poedit-SearchPathExcluded-0: *.js\n"
 
 #: includes/admin/class-about-page.php:21
-msgid "About StockPulse"
-msgstr "درباره StockPulse"
+msgid "About Auto Restock Notifier"
+msgstr "درباره Auto Restock Notifier"
 
 #: includes/admin/class-about-page.php:26
 msgid "Version:"
@@ -116,7 +116,7 @@ msgstr "پیش‌فرض"
 
 #. Plugin Name of the plugin/theme
 #: includes/admin/class-admin.php:38 includes/admin/class-admin.php:39
-msgid "StockPulse"
+msgid "Auto Restock Notifier"
 msgstr "استاک‌پالس"
 
 #: includes/admin/class-admin.php:49 includes/admin/class-admin.php:50
@@ -182,8 +182,8 @@ msgid "Phone number is required."
 msgstr "شماره تلفن الزامی است."
 
 #: includes/admin/class-admin.php:264 includes/admin/class-product-settings.php:21
-msgid "Disable StockPulse"
-msgstr "غیرفعال‌سازی StockPulse"
+msgid "Disable Auto Restock Notifier"
+msgstr "غیرفعال‌سازی Auto Restock Notifier"
 
 #: includes/admin/class-admin.php:265
 msgid "Disable back-in-stock notifications for this product."
@@ -200,8 +200,8 @@ msgid "Disable \"Notify Me\" button for this product."
 msgstr "غیرفعال کردن دکمه «به من اطلاع بده» برای این محصول."
 
 #: includes/admin/class-settings-page.php:25
-msgid "StockPulse Settings"
-msgstr "تنظیمات StockPulse"
+msgid "Auto Restock Notifier Settings"
+msgstr "تنظیمات Auto Restock Notifier"
 
 #: includes/admin/class-settings-page.php:30
 msgid "General"
@@ -225,8 +225,8 @@ msgid "Enable Plugin"
 msgstr "فعال‌سازی افزونه"
 
 #: includes/admin/class-settings-page.php:88
-msgid "Enable StockPulse globally"
-msgstr "فعال‌سازی StockPulse به صورت سراسری"
+msgid "Enable Auto Restock Notifier globally"
+msgstr "فعال‌سازی Auto Restock Notifier به صورت سراسری"
 
 #: includes/admin/class-settings-page.php:93
 msgid "Auto Notification"
@@ -675,8 +675,8 @@ msgid "Settings saved."
 msgstr "تنظیمات ذخیره شد."
 
 #: includes/admin/class-stats-page.php:137
-msgid "StockPulse Statistics"
-msgstr "آمار StockPulse"
+msgid "Auto Restock Notifier Statistics"
+msgstr "آمار Auto Restock Notifier"
 
 #: includes/admin/class-stats-page.php:147
 #: includes/admin/class-waitlist-list-table.php:136
@@ -974,8 +974,8 @@ msgid "No subscriptions found."
 msgstr "هیچ اشتراکی یافت نشد."
 
 #: includes/admin/class-waitlist-page.php:46
-msgid "StockPulse Waitlist"
-msgstr "لیست انتظار StockPulse"
+msgid "Auto Restock Notifier Waitlist"
+msgstr "لیست انتظار Auto Restock Notifier"
 
 #: includes/admin/class-waitlist-page.php:48
 msgid "Export CSV"
@@ -1108,8 +1108,8 @@ msgid "Red - XL"
 msgstr "قرمز - XL"
 
 #: includes/class-core.php:428
-msgid "StockPulse Overview"
-msgstr "مرور کلی StockPulse"
+msgid "Auto Restock Notifier Overview"
+msgstr "مرور کلی Auto Restock Notifier"
 
 #: includes/class-core.php:456
 msgid "Active Subscriptions:"
@@ -1141,14 +1141,14 @@ msgstr "مشاهده آمار"
 
 #: includes/class-core.php:507
 msgid ""
-"WARNING: Deleting StockPulse will permanently remove ALL data including:\\n\\n• "
+"WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\\n\\n• "
 "All waitlist subscriptions\\n• All notification logs\\n• All plugin settings"
 "\\n• Database tables\\n\\nThis action CANNOT be undone.\\n\\nAre you sure you "
-"want to delete StockPulse?"
+"want to delete Auto Restock Notifier?"
 msgstr ""
-"هشدار: با حذف StockPulse تمامی داده‌ها برای همیشه حذف خواهند شد از جمله:\\n\\n• "
+"هشدار: با حذف Auto Restock Notifier تمامی داده‌ها برای همیشه حذف خواهند شد از جمله:\\n\\n• "
 "تمام اشتراک‌های لیست انتظار\\n• تمام گزارش‌های اعلان\\n• تمام تنظیمات افزونه\\n• "
-"جداول پایگاه داده\\n\\nاین عمل غیرقابل بازگشت است.\\n\\nآیا از حذف StockPulse "
+"جداول پایگاه داده\\n\\nاین عمل غیرقابل بازگشت است.\\n\\nآیا از حذف Auto Restock Notifier "
 "اطمینان دارید؟"
 
 #: includes/class-notification-manager.php:111
@@ -1382,23 +1382,23 @@ msgstr "پیامک با موفقیت از طریق قالب ارسال شد."
 msgid "Failed to get credit."
 msgstr "دریافت اعتبار با شکست مواجه شد."
 
-#: stockpulse.php:97 stockpulse.php:173 stockpulse.php:250
+#: auto-restock-notifier.php:97 auto-restock-notifier.php:173 auto-restock-notifier.php:250
 msgid "Activate WooCommerce"
 msgstr "فعال‌سازی ووکامرس"
 
-#: stockpulse.php:100 stockpulse.php:176 stockpulse.php:253
+#: auto-restock-notifier.php:100 auto-restock-notifier.php:176 auto-restock-notifier.php:253
 msgid "Install WooCommerce"
 msgstr "نصب ووکامرس"
 
-#: stockpulse.php:111
-msgid "StockPulse requires WooCommerce to be installed and active."
-msgstr "StockPulse نیازمند نصب و فعال بودن ووکامرس است."
+#: auto-restock-notifier.php:111
+msgid "Auto Restock Notifier requires WooCommerce to be installed and active."
+msgstr "Auto Restock Notifier نیازمند نصب و فعال بودن ووکامرس است."
 
-#: stockpulse.php:182 stockpulse.php:259
-msgid "StockPulse:"
-msgstr "StockPulse:"
+#: auto-restock-notifier.php:182 auto-restock-notifier.php:259
+msgid "Auto Restock Notifier:"
+msgstr "Auto Restock Notifier:"
 
-#: stockpulse.php:183
+#: auto-restock-notifier.php:183
 msgid ""
 "This plugin cannot function because WooCommerce is not active. Please install "
 "and activate WooCommerce first."
@@ -1406,34 +1406,34 @@ msgstr ""
 "این افزونه نمی‌تواند کار کند زیرا ووکامرس فعال نیست. لطفاً ابتدا ووکامرس را نصب و "
 "فعال کنید."
 
-#: stockpulse.php:260
+#: auto-restock-notifier.php:260
 msgid ""
-"WooCommerce is required but not active. StockPulse is currently non-functional."
-msgstr "ووکامرس مورد نیاز است اما فعال نیست. StockPulse در حال حاضر کار نمی‌کند."
+"WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
+msgstr "ووکامرس مورد نیاز است اما فعال نیست. Auto Restock Notifier در حال حاضر کار نمی‌کند."
 
-#: stockpulse.php:284
+#: auto-restock-notifier.php:284
 msgid ""
-"Warning: StockPulse depends on WooCommerce.\n"
+"Warning: Auto Restock Notifier depends on WooCommerce.\n"
 "\n"
-"If you deactivate WooCommerce, StockPulse will become non-functional.\n"
+"If you deactivate WooCommerce, Auto Restock Notifier will become non-functional.\n"
 "\n"
-"Your StockPulse data (subscriptions, settings) will NOT be deleted and will be "
+"Your Auto Restock Notifier data (subscriptions, settings) will NOT be deleted and will be "
 "available when you reactivate WooCommerce.\n"
 "\n"
 "Continue?"
 msgstr ""
-"هشدار: StockPulse به ووکامرس وابسته است.\n"
+"هشدار: Auto Restock Notifier به ووکامرس وابسته است.\n"
 "\n"
 "اگر ووکامرس را غیرفعال کنید، عملکرد افزونه متوقف خواهد شد.\n"
 "\n"
-"داده‌های StockPulse شما (اشتراک‌ها، تنظیمات) حذف نخواهند شد و در صورت فعال‌سازی "
+"داده‌های Auto Restock Notifier شما (اشتراک‌ها، تنظیمات) حذف نخواهند شد و در صورت فعال‌سازی "
 "مجدد ووکامرس در دسترس خواهند بود.\n"
 "\n"
 "ادامه می‌دهید؟"
 
-#: stockpulse.php:325
+#: auto-restock-notifier.php:325
 msgid ""
-"WARNING: Deleting StockPulse will permanently remove ALL data including:\n"
+"WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n"
 "\n"
 "- All waitlist subscriptions\n"
 "- All notification logs\n"
@@ -1442,9 +1442,9 @@ msgid ""
 "\n"
 "This action CANNOT be undone.\n"
 "\n"
-"Are you sure you want to delete StockPulse?"
+"Are you sure you want to delete Auto Restock Notifier?"
 msgstr ""
-"هشدار: با حذف StockPulse تمام داده‌ها برای همیشه پاک خواهند شد، از جمله:\n"
+"هشدار: با حذف Auto Restock Notifier تمام داده‌ها برای همیشه پاک خواهند شد، از جمله:\n"
 "\n"
 "- تمام اشتراک‌های لیست انتظار\n"
 "- تمام گزارش‌های اعلان\n"
@@ -1453,15 +1453,15 @@ msgstr ""
 "\n"
 "این عمل غیرقابل بازگشت است.\n"
 "\n"
-"آیا از حذف StockPulse اطمینان دارید؟"
+"آیا از حذف Auto Restock Notifier اطمینان دارید؟"
 
 #: templates/notify-form.php:64
 msgid "09xxxxxxxxx"
 msgstr "09xxxxxxxxx"
 
 #. Plugin URI of the plugin/theme
-msgid "https://example.com/stockpulse"
-msgstr "https://example.com/stockpulse"
+msgid "https://example.com/auto-restock-notifier"
+msgstr "https://example.com/auto-restock-notifier"
 
 #. Description of the plugin/theme
 msgid ""
@@ -1548,8 +1548,8 @@ msgstr ""
 #~ msgid "Receptor is blacklisted."
 #~ msgstr "گیرنده در لیست سیاه قرار دارد."
 
-#~ msgid "StockPulse Team"
-#~ msgstr "تیم StockPulse"
+#~ msgid "Auto Restock Notifier Team"
+#~ msgstr "تیم Auto Restock Notifier"
 
 #~ msgid "https://example.com"
 #~ msgstr "https://example.com"
@@ -1654,10 +1654,10 @@ msgstr "اتصال به Twilio با موفقیت برقرار شد! حساب: %1
 msgid "Twilio authentication failed."
 msgstr "احراز هویت Twilio ناموفق بود."
 
-#: stockpulse.php:183
+#: auto-restock-notifier.php:183
 msgid "This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first."
 msgstr "این افزونه به دلیل غیرفعال بودن ووکامرس نمی‌تواند کار کند. لطفاً ابتدا ووکامرس را نصب و فعال کنید."
 
-#: stockpulse.php:264
-msgid "WooCommerce is required but not active. StockPulse is currently non-functional."
-msgstr "ووکامرس مورد نیاز است اما فعال نیست. StockPulse در حال حاضر غیرفعال است."
+#: auto-restock-notifier.php:264
+msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
+msgstr "ووکامرس مورد نیاز است اما فعال نیست. Auto Restock Notifier در حال حاضر غیرفعال است."

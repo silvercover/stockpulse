@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -48,9 +48,9 @@ class Core {
         add_action( 'woocommerce_save_product_variation', array( $this, 'on_variation_save' ), 99, 2 );
 
         // Action Scheduler hooks
-        add_action( 'stockpulse_send_batch_notifications', array( $this, 'process_batch_notifications' ), 10, 2 );
-        add_action( 'stockpulse_continue_notifications', array( $this, 'process_batch_notifications' ), 10, 3 );
-        add_action( 'stockpulse_cleanup_expired', array( $this, 'process_cleanup_expired' ) );
+        add_action( 'auto_restock_notifier_send_batch_notifications', array( $this, 'process_batch_notifications' ), 10, 2 );
+        add_action( 'auto_restock_notifier_continue_notifications', array( $this, 'process_batch_notifications' ), 10, 3 );
+        add_action( 'auto_restock_notifier_cleanup_expired', array( $this, 'process_cleanup_expired' ) );
 
         // Schedule cleanup AFTER Action Scheduler is fully initialized
         add_action( 'init', array( $this, 'schedule_cleanup' ), 99 );
@@ -66,7 +66,7 @@ class Core {
         add_action( 'wp_dashboard_setup', array( $this, 'register_dashboard_widget' ) );
 
         // Plugin action links
-        add_filter( 'plugin_action_links_' . plugin_basename( STOCKPULSE_FILE ), array( $this, 'add_action_links' ) );
+        add_filter( 'plugin_action_links_' . plugin_basename( AUTO_RESTOCK_NOTIFIER_FILE ), array( $this, 'add_action_links' ) );
         add_action( 'admin_footer-plugins.php', array( $this, 'render_uninstall_warning_script' ) );
     }
 
@@ -208,16 +208,16 @@ class Core {
         }
 
         // Check if notifications are disabled for this product
-        if ( get_post_meta( $parent_id, '_stockpulse_disabled', true ) === 'yes' ) {
+        if ( get_post_meta( $parent_id, '_auto_restock_notifier_disabled', true ) === 'yes' ) {
             return;
         }
 
         // Prevent duplicate notifications within the same request
-        $cache_key = 'stockpulse_notified_' . $parent_id . '_' . $variation_id;
-        if ( wp_cache_get( $cache_key, 'stockpulse' ) ) {
+        $cache_key = 'auto_restock_notifier_notified_' . $parent_id . '_' . $variation_id;
+        if ( wp_cache_get( $cache_key, 'auto-restock-notifier' ) ) {
             return;
         }
-        wp_cache_set( $cache_key, true, 'stockpulse', 60 );
+        wp_cache_set( $cache_key, true, 'auto-restock-notifier', 60 );
 
         // Check if there are active subscribers
         $manager       = new SubscriptionManager();
@@ -234,11 +234,11 @@ class Core {
      * Check if auto-notification should run.
      */
     private function should_notify(): bool {
-        if ( get_option( 'stockpulse_enabled', 'yes' ) !== 'yes' ) {
+        if ( get_option( 'auto_restock_notifier_enabled', 'yes' ) !== 'yes' ) {
             return false;
         }
 
-        if ( get_option( 'stockpulse_auto_notify', 'yes' ) !== 'yes' ) {
+        if ( get_option( 'auto_restock_notifier_auto_notify', 'yes' ) !== 'yes' ) {
             return false;
         }
 
@@ -261,14 +261,14 @@ class Core {
         // Prevent duplicate scheduled actions
         $args = array( 'product_id' => $product_id, 'variation_id' => $variation_id );
 
-        if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( 'stockpulse_send_batch_notifications', $args, 'stockpulse' ) ) {
+        if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( 'auto_restock_notifier_send_batch_notifications', $args, 'auto-restock-notifier' ) ) {
             return;
         }
 
         as_enqueue_async_action(
-            'stockpulse_send_batch_notifications',
+            'auto_restock_notifier_send_batch_notifications',
             $args,
-            'stockpulse'
+            'auto-restock-notifier'
         );
     }
 
@@ -276,7 +276,7 @@ class Core {
      * Process batch notifications (called by Action Scheduler or directly).
      */
     public function process_batch_notifications( int $product_id, int $variation_id = 0, int $after = 0 ): void {
-        if ( ! $this->should_notify() || get_post_meta($product_id, '_stockpulse_disabled', true) === 'yes' ) { return; }
+        if ( ! $this->should_notify() || get_post_meta($product_id, '_auto_restock_notifier_disabled', true) === 'yes' ) { return; }
         // Double-check product is still in stock
         $check_id = $variation_id > 0 ? $variation_id : $product_id;
         $product  = wc_get_product( $check_id );
@@ -306,13 +306,13 @@ class Core {
             return;
         }
 
-        if ( ! as_has_scheduled_action( 'stockpulse_cleanup_expired' ) ) {
+        if ( ! as_has_scheduled_action( 'auto_restock_notifier_cleanup_expired' ) ) {
             as_schedule_recurring_action(
                 time() + MINUTE_IN_SECONDS,
                 DAY_IN_SECONDS,
-                'stockpulse_cleanup_expired',
+                'auto_restock_notifier_cleanup_expired',
                 array(),
-                'stockpulse'
+                'auto-restock-notifier'
             );
         }
     }
@@ -322,22 +322,22 @@ class Core {
        ===================================================================== */
 
     public function handle_csv_export(): void {
-        if ( ! isset( $_GET['stockpulse_export_csv'] ) || $_GET['stockpulse_export_csv'] !== '1' ) {
+        if ( ! isset( $_GET['auto_restock_notifier_export_csv'] ) || $_GET['auto_restock_notifier_export_csv'] !== '1' ) {
             return;
         }
 
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( esc_html__( 'Unauthorized.', 'stockpulse' ) );
+            wp_die( esc_html__( 'Unauthorized.', 'auto-restock-notifier' ) );
         }
 
         if ( ! isset( $_GET['_wpnonce'] ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'stockpulse' ) );
+            wp_die( esc_html__( 'Security check failed.', 'auto-restock-notifier' ) );
         }
 
         $nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
 
-        if ( ! wp_verify_nonce( $nonce, 'stockpulse_export_csv' ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'stockpulse' ) );
+        if ( ! wp_verify_nonce( $nonce, 'auto_restock_notifier_export_csv' ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'auto-restock-notifier' ) );
         }
 
         $filters = array(
@@ -365,7 +365,7 @@ class Core {
         }
 
         // Prevent double tracking
-        if ( $order->get_meta( '_stockpulse_conversion_tracked' ) === 'yes' ) {
+        if ( $order->get_meta( '_auto_restock_notifier_conversion_tracked' ) === 'yes' ) {
             return;
         }
 
@@ -415,10 +415,10 @@ class Core {
         }
 
         if ( $converted_count > 0 ) {
-            $order->update_meta_data( '_stockpulse_conversion_tracked', 'yes' );
+            $order->update_meta_data( '_auto_restock_notifier_conversion_tracked', 'yes' );
             $order->save();
 
-            do_action( 'stockpulse_conversion_tracked', $order_id, $converted_count );
+            do_action( 'auto_restock_notifier_conversion_tracked', $order_id, $converted_count );
         }
     }
 
@@ -432,8 +432,8 @@ class Core {
         }
 
         wp_add_dashboard_widget(
-            'stockpulse_dashboard_widget',
-            __( 'StockPulse Overview', 'stockpulse' ),
+            'auto_restock_notifier_dashboard_widget',
+            __( 'Auto Restock Notifier Overview', 'auto-restock-notifier' ),
             array( $this, 'render_dashboard_widget' )
         );
     }
@@ -462,32 +462,32 @@ class Core {
         <div class="sp-dashboard-stats">
             <ul>
                 <li>
-                    <strong><?php esc_html_e( 'Active Subscriptions:', 'stockpulse' ); ?></strong>
+                    <strong><?php esc_html_e( 'Active Subscriptions:', 'auto-restock-notifier' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['active_count'] ) ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Notified:', 'stockpulse' ); ?></strong>
+                    <strong><?php esc_html_e( 'Notified:', 'auto-restock-notifier' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['notified_count'] ) ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Converted:', 'stockpulse' ); ?></strong>
+                    <strong><?php esc_html_e( 'Converted:', 'auto-restock-notifier' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['converted_count'] ) ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Conversion Rate:', 'stockpulse' ); ?></strong>
+                    <strong><?php esc_html_e( 'Conversion Rate:', 'auto-restock-notifier' ); ?></strong>
                     <?php echo esc_html( $conversion_rate . '%' ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Total Records:', 'stockpulse' ); ?></strong>
+                    <strong><?php esc_html_e( 'Total Records:', 'auto-restock-notifier' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['total'] ) ); ?>
                 </li>
             </ul>
             <p>
-                <a href="<?php echo esc_url( admin_url( 'admin.php?page=stockpulse' ) ); ?>" class="button">
-                    <?php esc_html_e( 'View Waitlist', 'stockpulse' ); ?>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=auto-restock-notifier' ) ); ?>" class="button">
+                    <?php esc_html_e( 'View Waitlist', 'auto-restock-notifier' ); ?>
                 </a>
-                <a href="<?php echo esc_url( admin_url( 'admin.php?page=stockpulse-stats' ) ); ?>" class="button" style="margin-inline-start:5px;">
-                    <?php esc_html_e( 'View Statistics', 'stockpulse' ); ?>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=auto-restock-notifier-stats' ) ); ?>" class="button" style="margin-inline-start:5px;">
+                    <?php esc_html_e( 'View Statistics', 'auto-restock-notifier' ); ?>
                 </a>
             </p>
         </div>
@@ -501,8 +501,8 @@ class Core {
     public function add_action_links( array $links ): array {
         $settings_link = sprintf(
             '<a href="%s">%s</a>',
-            esc_url( admin_url( 'admin.php?page=stockpulse-settings' ) ),
-            esc_html__( 'Settings', 'stockpulse' )
+            esc_url( admin_url( 'admin.php?page=auto-restock-notifier-settings' ) ),
+            esc_html__( 'Settings', 'auto-restock-notifier' )
         );
 
         array_unshift( $links, $settings_link );
@@ -511,10 +511,10 @@ class Core {
     }
 
     public function render_uninstall_warning_script(): void {
-        $plugin_file = plugin_basename( STOCKPULSE_FILE );
+        $plugin_file = plugin_basename( AUTO_RESTOCK_NOTIFIER_FILE );
         $warning     = __(
-            "WARNING: Deleting StockPulse will permanently remove ALL data including:\n\n• All waitlist subscriptions\n• All notification logs\n• All plugin settings\n• Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete StockPulse?",
-            'stockpulse'
+            "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n\n• All waitlist subscriptions\n• All notification logs\n• All plugin settings\n• Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete Auto Restock Notifier?",
+            'auto-restock-notifier'
         );
 
         ?>

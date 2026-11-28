@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -20,9 +20,9 @@ class Activator
         self::schedule_events();
 
         // Defer rewrite flush to init (when $wp_rewrite is initialized) since activate() can run on plugins_loaded.
-        delete_option('stockpulse_rewrite_rules_flushed');
+        delete_option('auto_restock_notifier_rewrite_rules_flushed');
 
-        update_option('stockpulse_db_version', STOCKPULSE_VERSION);
+        update_option('auto_restock_notifier_db_version', AUTO_RESTOCK_NOTIFIER_VERSION);
     }
 
     private static function create_tables(): void
@@ -234,50 +234,50 @@ class Activator
     private static function set_default_options(): void
     {
         $defaults = array(
-            'stockpulse_enabled'                 => 'yes',
-            'stockpulse_auto_notify'             => 'yes',
-            'stockpulse_after_notify_action'     => 'notified',
-            'stockpulse_expire_days'             => 90,
-            'stockpulse_rate_limit'              => 5,
-            'stockpulse_batch_size'              => 50,
-            'stockpulse_user_visibility'         => 'both',
-            'stockpulse_customer_name_fallback'  => 'مشتری گرامی',
-            'stockpulse_sms_gateway'             => 'kavenegar',
+            'auto_restock_notifier_enabled'                 => 'yes',
+            'auto_restock_notifier_auto_notify'             => 'yes',
+            'auto_restock_notifier_after_notify_action'     => 'notified',
+            'auto_restock_notifier_expire_days'             => 90,
+            'auto_restock_notifier_rate_limit'              => 5,
+            'auto_restock_notifier_batch_size'              => 50,
+            'auto_restock_notifier_user_visibility'         => 'both',
+            'auto_restock_notifier_customer_name_fallback'  => 'مشتری گرامی',
+            'auto_restock_notifier_sms_gateway'             => 'kavenegar',
 
             // Kavenegar
-            'stockpulse_kavenegar_api_key'       => '',
-            'stockpulse_kavenegar_sender'        => '',
-            'stockpulse_kavenegar_send_mode'     => 'pattern',
-            'stockpulse_kavenegar_pattern_name'  => '',
-            'stockpulse_kavenegar_template'      => '',
+            'auto_restock_notifier_kavenegar_api_key'       => '',
+            'auto_restock_notifier_kavenegar_sender'        => '',
+            'auto_restock_notifier_kavenegar_send_mode'     => 'pattern',
+            'auto_restock_notifier_kavenegar_pattern_name'  => '',
+            'auto_restock_notifier_kavenegar_template'      => '',
 
             // SMS.ir
-            'stockpulse_smsir_api_key'           => '',
-            'stockpulse_smsir_sender'            => '',
-            'stockpulse_smsir_send_mode'         => 'pattern',
-            'stockpulse_smsir_template_id'       => '',
-            'stockpulse_smsir_template'          => '',
+            'auto_restock_notifier_smsir_api_key'           => '',
+            'auto_restock_notifier_smsir_sender'            => '',
+            'auto_restock_notifier_smsir_send_mode'         => 'pattern',
+            'auto_restock_notifier_smsir_template_id'       => '',
+            'auto_restock_notifier_smsir_template'          => '',
 
             // MeliPayamak
-            'stockpulse_melipayamak_username'  => '',
-            'stockpulse_melipayamak_password'  => '',
-            'stockpulse_melipayamak_sender'    => '',
-            'stockpulse_melipayamak_send_mode' => 'pattern',
-            'stockpulse_melipayamak_body_id'   => '',
-            'stockpulse_melipayamak_template'  => '',
+            'auto_restock_notifier_melipayamak_username'  => '',
+            'auto_restock_notifier_melipayamak_password'  => '',
+            'auto_restock_notifier_melipayamak_sender'    => '',
+            'auto_restock_notifier_melipayamak_send_mode' => 'pattern',
+            'auto_restock_notifier_melipayamak_body_id'   => '',
+            'auto_restock_notifier_melipayamak_template'  => '',
 
             // Display
-            'stockpulse_display_position'        => 'replace_cart',
-            'stockpulse_heading_text'            => '',
-            'stockpulse_description_text'        => '',
-            'stockpulse_button_text'             => '',
-            'stockpulse_success_message'         => '',
-            'stockpulse_already_subscribed_text' => '',
-            'stockpulse_btn_bg_color'            => '#0073aa',
-            'stockpulse_btn_text_color'          => '#ffffff',
-            'stockpulse_label_color'             => '#333333',
-            'stockpulse_box_bg_color'            => '#fafafa',
-            'stockpulse_btn_border_radius'       => '6',
+            'auto_restock_notifier_display_position'        => 'replace_cart',
+            'auto_restock_notifier_heading_text'            => '',
+            'auto_restock_notifier_description_text'        => '',
+            'auto_restock_notifier_button_text'             => '',
+            'auto_restock_notifier_success_message'         => '',
+            'auto_restock_notifier_already_subscribed_text' => '',
+            'auto_restock_notifier_btn_bg_color'            => '#0073aa',
+            'auto_restock_notifier_btn_text_color'          => '#ffffff',
+            'auto_restock_notifier_label_color'             => '#333333',
+            'auto_restock_notifier_box_bg_color'            => '#fafafa',
+            'auto_restock_notifier_btn_border_radius'       => '6',
         );
 
         foreach ($defaults as $key => $value) {
@@ -295,36 +295,36 @@ class Activator
      */
     private static function maybe_migrate_sms_options(): void
     {
-        $old_api_key = get_option('stockpulse_sms_api_key', '');
+        $old_api_key = get_option('auto_restock_notifier_sms_api_key', '');
 
         // If old options exist, migrate them
         if (! empty($old_api_key)) {
-            $old_gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+            $old_gateway = get_option('auto_restock_notifier_sms_gateway', 'kavenegar');
 
             if ($old_gateway === 'kavenegar') {
-                if (empty(get_option('stockpulse_kavenegar_api_key', ''))) {
-                    update_option('stockpulse_kavenegar_api_key', $old_api_key);
-                    update_option('stockpulse_kavenegar_sender', get_option('stockpulse_sms_sender', ''));
-                    update_option('stockpulse_kavenegar_send_mode', get_option('stockpulse_sms_send_mode', 'pattern'));
-                    update_option('stockpulse_kavenegar_pattern_name', get_option('stockpulse_sms_pattern_name', ''));
-                    update_option('stockpulse_kavenegar_template', get_option('stockpulse_sms_template', ''));
+                if (empty(get_option('auto_restock_notifier_kavenegar_api_key', ''))) {
+                    update_option('auto_restock_notifier_kavenegar_api_key', $old_api_key);
+                    update_option('auto_restock_notifier_kavenegar_sender', get_option('auto_restock_notifier_sms_sender', ''));
+                    update_option('auto_restock_notifier_kavenegar_send_mode', get_option('auto_restock_notifier_sms_send_mode', 'pattern'));
+                    update_option('auto_restock_notifier_kavenegar_pattern_name', get_option('auto_restock_notifier_sms_pattern_name', ''));
+                    update_option('auto_restock_notifier_kavenegar_template', get_option('auto_restock_notifier_sms_template', ''));
                 }
             } elseif ($old_gateway === 'smsir') {
-                if (empty(get_option('stockpulse_smsir_api_key', ''))) {
-                    update_option('stockpulse_smsir_api_key', $old_api_key);
-                    update_option('stockpulse_smsir_sender', get_option('stockpulse_sms_sender', ''));
-                    update_option('stockpulse_smsir_send_mode', get_option('stockpulse_sms_send_mode', 'pattern'));
-                    update_option('stockpulse_smsir_template_id', get_option('stockpulse_sms_pattern_name', ''));
-                    update_option('stockpulse_smsir_template', get_option('stockpulse_sms_template', ''));
+                if (empty(get_option('auto_restock_notifier_smsir_api_key', ''))) {
+                    update_option('auto_restock_notifier_smsir_api_key', $old_api_key);
+                    update_option('auto_restock_notifier_smsir_sender', get_option('auto_restock_notifier_sms_sender', ''));
+                    update_option('auto_restock_notifier_smsir_send_mode', get_option('auto_restock_notifier_sms_send_mode', 'pattern'));
+                    update_option('auto_restock_notifier_smsir_template_id', get_option('auto_restock_notifier_sms_pattern_name', ''));
+                    update_option('auto_restock_notifier_smsir_template', get_option('auto_restock_notifier_sms_template', ''));
                 }
             }
 
             // Clean up old options
-            delete_option('stockpulse_sms_api_key');
-            delete_option('stockpulse_sms_sender');
-            delete_option('stockpulse_sms_send_mode');
-            delete_option('stockpulse_sms_pattern_name');
-            delete_option('stockpulse_sms_template');
+            delete_option('auto_restock_notifier_sms_api_key');
+            delete_option('auto_restock_notifier_sms_sender');
+            delete_option('auto_restock_notifier_sms_send_mode');
+            delete_option('auto_restock_notifier_sms_pattern_name');
+            delete_option('auto_restock_notifier_sms_template');
         }
     }
 
@@ -332,13 +332,13 @@ class Activator
     private static function schedule_events(): void
     {
         if (function_exists('as_has_scheduled_action')) {
-            if (! as_has_scheduled_action('stockpulse_cleanup_expired')) {
+            if (! as_has_scheduled_action('auto_restock_notifier_cleanup_expired')) {
                 as_schedule_recurring_action(
                     time(),
                     DAY_IN_SECONDS,
-                    'stockpulse_cleanup_expired',
+                    'auto_restock_notifier_cleanup_expired',
                     array(),
-                    'stockpulse'
+                    'auto-restock-notifier'
                 );
             }
         }

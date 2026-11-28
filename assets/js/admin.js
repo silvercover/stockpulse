@@ -61,14 +61,14 @@
 
         function hasGatewayCredentials(gateway) {
             if (gateway === 'kavenegar') {
-                return isSecretInputReady('input[name="stockpulse_kavenegar_api_key"]');
+                return isSecretInputReady('input[name="auto_restock_notifier_kavenegar_api_key"]');
             }
             if (gateway === 'smsir') {
-                return isSecretInputReady('input[name="stockpulse_smsir_api_key"]');
+                return isSecretInputReady('input[name="auto_restock_notifier_smsir_api_key"]');
             }
             if (gateway === 'melipayamak') {
-                return isSecretInputReady('input[name="stockpulse_melipayamak_username"]') &&
-                    isSecretInputReady('input[name="stockpulse_melipayamak_password"]');
+                return isSecretInputReady('input[name="auto_restock_notifier_melipayamak_username"]') &&
+                    isSecretInputReady('input[name="auto_restock_notifier_melipayamak_password"]');
             }
             return true;
         }
@@ -110,10 +110,10 @@
         if ($gateway.length) {
             $gateway.on('change', toggleGatewaySettings);
             $(
-                'input[name="stockpulse_kavenegar_api_key"], ' +
-                'input[name="stockpulse_smsir_api_key"], ' +
-                'input[name="stockpulse_melipayamak_username"], ' +
-                'input[name="stockpulse_melipayamak_password"]'
+                'input[name="auto_restock_notifier_kavenegar_api_key"], ' +
+                'input[name="auto_restock_notifier_smsir_api_key"], ' +
+                'input[name="auto_restock_notifier_melipayamak_username"], ' +
+                'input[name="auto_restock_notifier_melipayamak_password"]'
             ).on('input change', updateTestButtonsState);
             toggleGatewaySettings();
         }
@@ -123,10 +123,10 @@
            ============================================================= */
 
         // Kavenegar send mode
-        var $kavSendMode = $('input[name="stockpulse_kavenegar_send_mode"]');
+        var $kavSendMode = $('input[name="auto_restock_notifier_kavenegar_send_mode"]');
 
         function toggleKavSendMode() {
-            var mode = $('input[name="stockpulse_kavenegar_send_mode"]:checked').val();
+            var mode = $('input[name="auto_restock_notifier_kavenegar_send_mode"]:checked').val();
 
             if (mode === 'pattern') {
                 $('.sp-kav-pattern-row').show();
@@ -143,10 +143,10 @@
         }
 
         // SMS.ir send mode
-        var $smsirSendMode = $('input[name="stockpulse_smsir_send_mode"]');
+        var $smsirSendMode = $('input[name="auto_restock_notifier_smsir_send_mode"]');
 
         function toggleSmsirSendMode() {
-            var mode = $('input[name="stockpulse_smsir_send_mode"]:checked').val();
+            var mode = $('input[name="auto_restock_notifier_smsir_send_mode"]:checked').val();
 
             if (mode === 'pattern') {
                 $('.sp-smsir-pattern-row').show();
@@ -163,10 +163,10 @@
         }
 
         // MeliPayamak send mode
-        var $meliSendMode = $('input[name="stockpulse_melipayamak_send_mode"]');
+        var $meliSendMode = $('input[name="auto_restock_notifier_melipayamak_send_mode"]');
 
         function toggleMeliSendMode() {
-            var mode = $('input[name="stockpulse_melipayamak_send_mode"]:checked').val();
+            var mode = $('input[name="auto_restock_notifier_melipayamak_send_mode"]:checked').val();
 
             if (mode === 'pattern') {
                 $('.sp-meli-pattern-row').show();
@@ -196,24 +196,24 @@
 
             var selectedGateway = $gateway.length ? $gateway.val() : '';
             var requestData = {
-                action: 'stockpulse_test_connection',
+                action: 'auto_restock_notifier_test_connection',
                 nonce: sp_admin.nonce,
                 gateway: selectedGateway
             };
 
             if (selectedGateway === 'kavenegar') {
-                var $kavInput = $('input[name="stockpulse_kavenegar_api_key"]');
+                var $kavInput = $('input[name="auto_restock_notifier_kavenegar_api_key"]');
                 if (!$kavInput.prop('disabled') && $.trim($kavInput.val() || '') !== '') {
                     requestData.api_key = $.trim($kavInput.val());
                 }
             } else if (selectedGateway === 'smsir') {
-                var $smsirInput = $('input[name="stockpulse_smsir_api_key"]');
+                var $smsirInput = $('input[name="auto_restock_notifier_smsir_api_key"]');
                 if (!$smsirInput.prop('disabled') && $.trim($smsirInput.val() || '') !== '') {
                     requestData.api_key = $.trim($smsirInput.val());
                 }
             } else if (selectedGateway === 'melipayamak') {
-                var $meliUserInput = $('input[name="stockpulse_melipayamak_username"]');
-                var $meliPassInput = $('input[name="stockpulse_melipayamak_password"]');
+                var $meliUserInput = $('input[name="auto_restock_notifier_melipayamak_username"]');
+                var $meliPassInput = $('input[name="auto_restock_notifier_melipayamak_password"]');
                 if (!$meliUserInput.prop('disabled') && $.trim($meliUserInput.val() || '') !== '') {
                     requestData.username = $.trim($meliUserInput.val());
                 }
@@ -290,7 +290,7 @@
                 url: sp_admin.ajax_url,
                 type: 'POST',
                 data: {
-                    action: 'stockpulse_send_test_sms',
+                    action: 'auto_restock_notifier_send_test_sms',
                     nonce: sp_admin.nonce,
                     phone: phone,
                     gateway: $gateway.length ? $gateway.val() : ''
@@ -331,44 +331,44 @@
 
         if ($previewBox.length) {
 
-            $('input[name="stockpulse_heading_text"]').on('input', function () {
+            $('input[name="auto_restock_notifier_heading_text"]').on('input', function () {
                 $previewHeading.text($(this).val());
             });
 
-            $('textarea[name="stockpulse_description_text"]').on('input', function () {
+            $('textarea[name="auto_restock_notifier_description_text"]').on('input', function () {
                 $previewDesc.text($(this).val());
             });
 
-            $('input[name="stockpulse_button_text"]').on('input', function () {
+            $('input[name="auto_restock_notifier_button_text"]').on('input', function () {
                 $previewBtn.text($(this).val());
             });
 
-            $('input[name="stockpulse_btn_bg_color"]').on('input', function () {
+            $('input[name="auto_restock_notifier_btn_bg_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewBtn.css('background-color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="stockpulse_btn_text_color"]').on('input', function () {
+            $('input[name="auto_restock_notifier_btn_text_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewBtn.css('color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="stockpulse_label_color"]').on('input', function () {
+            $('input[name="auto_restock_notifier_label_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewHeading.css('color', color);
                 $previewDesc.css('color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="stockpulse_box_bg_color"]').on('input', function () {
+            $('input[name="auto_restock_notifier_box_bg_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewBox.css('background-color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="stockpulse_btn_border_radius"]').on('input', function () {
+            $('input[name="auto_restock_notifier_btn_border_radius"]').on('input', function () {
                 $previewBtn.css('border-radius', $(this).val() + 'px');
             });
         }
@@ -499,7 +499,7 @@
            11. Search Box — Enter Key Support
            ============================================================= */
 
-        $('#stockpulse_search-search-input').on('keypress', function (e) {
+        $('#auto_restock_notifier_search-search-input').on('keypress', function (e) {
             if (e.which === 13) {
                 e.preventDefault();
                 $(this).closest('form').find('#search-submit').trigger('click');

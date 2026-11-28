@@ -1,6 +1,6 @@
 <?php
 
-namespace StockPulse;
+namespace AutoRestockNotifier;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Database {
 
-    const SUBSCRIPTIONS_TABLE    = 'stockpulse_subscriptions';
-    const NOTIFICATIONS_LOG_TABLE = 'stockpulse_notifications_log';
+    const SUBSCRIPTIONS_TABLE    = 'auto_restock_notifier_subscriptions';
+    const NOTIFICATIONS_LOG_TABLE = 'auto_restock_notifier_notifications_log';
 
     public static function get_subscriptions_table(): string {
         global $wpdb;

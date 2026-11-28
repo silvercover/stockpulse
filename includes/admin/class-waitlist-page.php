@@ -1,9 +1,9 @@
 <?php
 
-namespace StockPulse\Admin;
+namespace AutoRestockNotifier\Admin;
 
-use StockPulse\NotificationManager;
-use StockPulse\SubscriptionManager;
+use AutoRestockNotifier\NotificationManager;
+use AutoRestockNotifier\SubscriptionManager;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -24,7 +24,7 @@ class WaitlistPage {
         $list_table->prepare_items();
 
         $export_args = array(
-            'stockpulse_export_csv' => '1',
+            'auto_restock_notifier_export_csv' => '1',
         );
 
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only export link parameters.
@@ -44,17 +44,17 @@ class WaitlistPage {
 
         $export_url = wp_nonce_url(
             add_query_arg( $export_args, admin_url( 'admin.php' ) ),
-            'stockpulse_export_csv'
+            'auto_restock_notifier_export_csv'
         );
         ?>
         <div class="wrap">
-            <h1 class="wp-heading-inline"><?php esc_html_e( 'StockPulse Waitlist', 'stockpulse' ); ?></h1>
+            <h1 class="wp-heading-inline"><?php esc_html_e( 'Auto Restock Notifier Waitlist', 'auto-restock-notifier' ); ?></h1>
             <a href="<?php echo esc_url( $export_url ); ?>" class="page-title-action">
-                <?php esc_html_e( 'Export CSV', 'stockpulse' ); ?>
+                <?php esc_html_e( 'Export CSV', 'auto-restock-notifier' ); ?>
             </a>
             <hr class="wp-header-end">
 
-            <?php settings_errors( 'stockpulse_waitlist' ); ?>
+            <?php settings_errors( 'auto_restock_notifier_waitlist' ); ?>
 
             <?php $this->render_search_and_filters( $list_table ); ?>
 
@@ -70,8 +70,8 @@ class WaitlistPage {
     private function render_search_and_filters( WaitlistListTable $list_table ): void {
         ?>
         <form method="get" id="sp-filter-form">
-            <input type="hidden" name="page" value="stockpulse">
-            <?php $list_table->search_box( __( 'Search', 'stockpulse' ), 'stockpulse_search' ); ?>
+            <input type="hidden" name="page" value="auto-restock-notifier">
+            <?php $list_table->search_box( __( 'Search', 'auto-restock-notifier' ), 'auto_restock_notifier_search' ); ?>
         </form>
         <?php
     }
@@ -113,7 +113,7 @@ class WaitlistPage {
             return;
         }
 
-        $nonce_action = 'stockpulse_row_action_' . $action . '_' . $subscription_id;
+        $nonce_action = 'auto_restock_notifier_row_action_' . $action . '_' . $subscription_id;
 
         if ( ! isset( $_POST['_sp_nonce'] ) ) {
             return;
@@ -123,9 +123,9 @@ class WaitlistPage {
 
         if ( ! wp_verify_nonce( $nonce, $nonce_action ) ) {
             add_settings_error(
-                'stockpulse_waitlist',
+                'auto_restock_notifier_waitlist',
                 'nonce_failed',
-                __( 'Security check failed. Please try again.', 'stockpulse' ),
+                __( 'Security check failed. Please try again.', 'auto-restock-notifier' ),
                 'error'
             );
             return;
@@ -141,16 +141,16 @@ class WaitlistPage {
 
             if ( $result ) {
                 add_settings_error(
-                    'stockpulse_waitlist',
+                    'auto_restock_notifier_waitlist',
                     'deleted',
-                    __( 'Subscription deleted.', 'stockpulse' ),
+                    __( 'Subscription deleted.', 'auto-restock-notifier' ),
                     'success'
                 );
             } else {
                 add_settings_error(
-                    'stockpulse_waitlist',
+                    'auto_restock_notifier_waitlist',
                     'delete_failed',
-                    __( 'Failed to delete subscription.', 'stockpulse' ),
+                    __( 'Failed to delete subscription.', 'auto-restock-notifier' ),
                     'error'
                 );
             }
@@ -162,16 +162,16 @@ class WaitlistPage {
 
             if ( $result ) {
                 add_settings_error(
-                    'stockpulse_waitlist',
+                    'auto_restock_notifier_waitlist',
                     'notified',
-                    __( 'Notification sent successfully.', 'stockpulse' ),
+                    __( 'Notification sent successfully.', 'auto-restock-notifier' ),
                     'success'
                 );
             } else {
                 add_settings_error(
-                    'stockpulse_waitlist',
+                    'auto_restock_notifier_waitlist',
                     'notify_failed',
-                    __( 'Failed to send notification.', 'stockpulse' ),
+                    __( 'Failed to send notification.', 'auto-restock-notifier' ),
                     'error'
                 );
             }
@@ -179,7 +179,7 @@ class WaitlistPage {
 
         // Redirect to prevent re-submission on refresh (PRG pattern)
         $redirect_args = array(
-            'page'   => 'stockpulse',
+            'page'   => 'auto-restock-notifier',
             'status' => isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : '',
             's'      => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
         );
@@ -189,7 +189,7 @@ class WaitlistPage {
         $redirect_url = add_query_arg( $redirect_args, admin_url( 'admin.php' ) );
 
         // Store messages in transient for after redirect
-        set_transient( 'stockpulse_admin_notices_' . get_current_user_id(), get_settings_errors( 'stockpulse_waitlist' ), 30 );
+        set_transient( 'auto_restock_notifier_admin_notices_' . get_current_user_id(), get_settings_errors( 'auto_restock_notifier_waitlist' ), 30 );
 
         wp_safe_redirect( $redirect_url );
         exit;
@@ -249,9 +249,9 @@ class WaitlistPage {
 
         if ( empty( $ids ) ) {
             add_settings_error(
-                'stockpulse_waitlist',
+                'auto_restock_notifier_waitlist',
                 'no_selection',
-                __( 'No subscriptions selected.', 'stockpulse' ),
+                __( 'No subscriptions selected.', 'auto-restock-notifier' ),
                 'warning'
             );
             return;
@@ -268,11 +268,11 @@ class WaitlistPage {
             }
 
             add_settings_error(
-                'stockpulse_waitlist',
+                'auto_restock_notifier_waitlist',
                 'bulk_deleted',
                 sprintf(
                     /* translators: %d: number of deleted subscriptions */
-                    __( '%d subscription(s) deleted.', 'stockpulse' ),
+                    __( '%d subscription(s) deleted.', 'auto-restock-notifier' ),
                     $count
                 ),
                 'success'
@@ -286,11 +286,11 @@ class WaitlistPage {
             $type = ( $result['failed'] ?? 0 ) > 0 ? 'warning' : 'success';
 
             add_settings_error(
-                'stockpulse_waitlist',
+                'auto_restock_notifier_waitlist',
                 'bulk_notified',
                 sprintf(
                     /* translators: 1: number of successful notifications, 2: number of failed notifications */
-                    __( 'Notifications sent: %1$d success, %2$d failed.', 'stockpulse' ),
+                    __( 'Notifications sent: %1$d success, %2$d failed.', 'auto-restock-notifier' ),
                     $result['success'] ?? 0,
                     $result['failed'] ?? 0
                 ),
@@ -300,12 +300,12 @@ class WaitlistPage {
 
         // PRG redirect for bulk actions too
         $redirect_url = add_query_arg( array(
-            'page'   => 'stockpulse',
+            'page'   => 'auto-restock-notifier',
             'status' => isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : '',
             's'      => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
         ), admin_url( 'admin.php' ) );
 
-        set_transient( 'stockpulse_admin_notices_' . get_current_user_id(), get_settings_errors( 'stockpulse_waitlist' ), 30 );
+        set_transient( 'auto_restock_notifier_admin_notices_' . get_current_user_id(), get_settings_errors( 'auto_restock_notifier_waitlist' ), 30 );
 
         wp_safe_redirect( $redirect_url );
         exit;
@@ -316,13 +316,13 @@ class WaitlistPage {
      */
     private function restore_notices_from_transient(): void {
         $user_id   = get_current_user_id();
-        $transient = 'stockpulse_admin_notices_' . $user_id;
+        $transient = 'auto_restock_notifier_admin_notices_' . $user_id;
         $notices   = get_transient( $transient );
 
         if ( ! empty( $notices ) && is_array( $notices ) ) {
             foreach ( $notices as $notice ) {
                 add_settings_error(
-                    $notice['setting'] ?? 'stockpulse_waitlist',
+                    $notice['setting'] ?? 'auto_restock_notifier_waitlist',
                     $notice['code'] ?? 'notice',
                     $notice['message'] ?? '',
                     $notice['type'] ?? 'info'

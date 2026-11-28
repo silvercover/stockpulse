@@ -1,13 +1,13 @@
 <?php
-namespace StockPulse;
+namespace AutoRestockNotifier;
 if (!defined('ABSPATH')) { exit; }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 class Secrets {
     private const PREFIX = 'spenc:v1:';
-    private const KEYS = array('stockpulse_kavenegar_api_key','stockpulse_smsir_api_key','stockpulse_melipayamak_username','stockpulse_melipayamak_password');
+    private const KEYS = array('auto_restock_notifier_kavenegar_api_key','auto_restock_notifier_smsir_api_key','auto_restock_notifier_melipayamak_username','auto_restock_notifier_melipayamak_password');
     public static function sensitive(string $name): bool { return in_array($name,self::KEYS,true); }
     private static function key(): string {
-        return hash('sha256', defined('STOCKPULSE_SECRET_KEY') ? STOCKPULSE_SECRET_KEY : wp_salt('auth') . wp_salt('secure_auth'), true);
+        return hash('sha256', defined('AUTO_RESTOCK_NOTIFIER_SECRET_KEY') ? AUTO_RESTOCK_NOTIFIER_SECRET_KEY : wp_salt('auth') . wp_salt('secure_auth'), true);
     }
     public static function get(string $name): string {
         $raw = (string) get_option($name,'');

@@ -29,7 +29,7 @@
          * Works as JS fallback for CSS :has() selector.
          */
         hideOutOfStockCartElements: function () {
-            // Check if any StockPulse form is visible (meaning product is out of stock)
+            // Check if any Auto Restock Notifier form is visible (meaning product is out of stock)
             var wrappers = document.querySelectorAll('.sp-notify-form-wrapper');
 
             wrappers.forEach(function (wrapper) {
@@ -153,7 +153,7 @@
 
         checkSubscriptionAjax: function (wrapper, productId, variationId) {
             var formData = new FormData();
-            formData.append('action', 'stockpulse_check_subscription');
+            formData.append('action', 'auto_restock_notifier_check_subscription');
             formData.append('nonce', sp_front.nonce);
             formData.append('product_id', productId);
             formData.append('variation_id', variationId);
@@ -194,7 +194,7 @@
             SP_Front.hideMessage(messageEl);
 
             var formData = new FormData();
-            formData.append('action', 'stockpulse_subscribe');
+            formData.append('action', 'auto_restock_notifier_subscribe');
             formData.append('nonce', sp_front.nonce);
             formData.append('phone', phone);
             formData.append('product_id', productId);
@@ -247,7 +247,7 @@
             if (loadingSpan) loadingSpan.style.display = '';
 
             var formData = new FormData();
-            formData.append('action', 'stockpulse_unsubscribe');
+            formData.append('action', 'auto_restock_notifier_unsubscribe');
             formData.append('nonce', sp_front.nonce);
             formData.append('product_id', productId);
             formData.append('variation_id', variationId);
@@ -315,7 +315,7 @@
         },
 
         checkCookieSubscription: function (productId, variationId) {
-            var cookieValue = SP_Front.getCookieValue('stockpulse_subscriptions');
+            var cookieValue = SP_Front.getCookieValue('auto_restock_notifier_subscriptions');
             if (!cookieValue) return false;
             try {
                 var subscriptions = JSON.parse(cookieValue);
@@ -328,7 +328,7 @@
         },
 
         removeCookieSubscription: function (productId, variationId) {
-            var cookieValue = SP_Front.getCookieValue('stockpulse_subscriptions');
+            var cookieValue = SP_Front.getCookieValue('auto_restock_notifier_subscriptions');
             if (!cookieValue) return;
             try {
                 var subscriptions = JSON.parse(cookieValue);
@@ -338,7 +338,7 @@
                 if (index !== -1) subscriptions.splice(index, 1);
                 var expires = new Date();
                 expires.setTime(expires.getTime() + (90 * 24 * 60 * 60 * 1000));
-                document.cookie = 'stockpulse_subscriptions=' +
+                document.cookie = 'auto_restock_notifier_subscriptions=' +
                     encodeURIComponent(JSON.stringify(subscriptions)) +
                     ';expires=' + expires.toUTCString() +
                     ';path=/;SameSite=Lax';
