@@ -19,11 +19,13 @@ class UnsubscribeHandler {
     }
 
     public function handle_unsubscribe_request(): void {
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Public token-based unsubscribe endpoint.
         if ( ! isset( $_GET['stockpulse_unsubscribe'] ) ) {
             return;
         }
 
         $token = sanitize_text_field( wp_unslash( $_GET['stockpulse_unsubscribe'] ) );
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         if ( empty( $token ) ) {
             wp_die(

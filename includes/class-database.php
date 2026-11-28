@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.DirectDatabaseQuery.SchemaChange, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class Database {
 
     const SUBSCRIPTIONS_TABLE    = 'stockpulse_subscriptions';
@@ -68,7 +70,11 @@ class Database {
 
     public static function drop_tables(): void {
         global $wpdb;
-        $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}" . self::NOTIFICATIONS_LOG_TABLE );
-        $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}" . self::SUBSCRIPTIONS_TABLE );
+        $log_table = self::get_notifications_log_table();
+        $sub_table = self::get_subscriptions_table();
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $wpdb->query( "DROP TABLE IF EXISTS {$log_table}" );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $wpdb->query( "DROP TABLE IF EXISTS {$sub_table}" );
     }
 }

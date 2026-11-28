@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: StockPulse
- * Plugin URI:  https://example.com/stockpulse
+ * Plugin URI:  https://silvercover.ir/stockpulse
  * Description: WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock products become available.
  * Version:     1.0.4
  * Author:      Hamed Takmil (aka silvercover)
@@ -284,20 +284,17 @@ function stockpulse_wc_deactivation_warning(): void {
     }
 
     $wc_plugin = 'woocommerce/woocommerce.php';
-    $warning   = esc_js( __(
-        "Warning: StockPulse depends on WooCommerce.\n\n"
-        . "If you deactivate WooCommerce, StockPulse will become non-functional.\n\n"
-        . "Your StockPulse data (subscriptions, settings) will NOT be deleted and will be available when you reactivate WooCommerce.\n\n"
-        . "Continue?",
+    $warning   = __(
+        "Warning: StockPulse depends on WooCommerce.\n\nIf you deactivate WooCommerce, StockPulse will become non-functional.\n\nYour StockPulse data (subscriptions, settings) will NOT be deleted and will be available when you reactivate WooCommerce.\n\nContinue?",
         'stockpulse'
-    ) );
+    );
 
     ?>
     <script>
     (function() {
         'use strict';
         var wcPlugin = '<?php echo esc_js( $wc_plugin ); ?>';
-        var warningMsg = '<?php echo $warning; ?>';
+        var warningMsg = '<?php echo esc_js( $warning ); ?>';
 
         document.addEventListener('click', function(e) {
             var link = e.target.closest('a');
@@ -325,23 +322,17 @@ add_action( 'admin_footer-plugins.php', 'stockpulse_uninstall_warning' );
 
 function stockpulse_uninstall_warning(): void {
     $plugin_file = STOCKPULSE_BASENAME;
-    $warning     = esc_js( __(
-        "WARNING: Deleting StockPulse will permanently remove ALL data including:\n\n"
-        . "- All waitlist subscriptions\n"
-        . "- All notification logs\n"
-        . "- All plugin settings\n"
-        . "- Database tables\n\n"
-        . "This action CANNOT be undone.\n\n"
-        . "Are you sure you want to delete StockPulse?",
+    $warning     = __(
+        "WARNING: Deleting StockPulse will permanently remove ALL data including:\n\n- All waitlist subscriptions\n- All notification logs\n- All plugin settings\n- Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete StockPulse?",
         'stockpulse'
-    ) );
+    );
 
     ?>
     <script>
     (function() {
         'use strict';
         var pluginFile = '<?php echo esc_js( $plugin_file ); ?>';
-        var warningMsg = '<?php echo $warning; ?>';
+        var warningMsg = '<?php echo esc_js( $warning ); ?>';
 
         document.addEventListener('click', function(e) {
             var link = e.target.closest('a');

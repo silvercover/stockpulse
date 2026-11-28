@@ -27,6 +27,7 @@ class WaitlistPage {
             'stockpulse_export_csv' => '1',
         );
 
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only export link parameters.
         if ( ! empty( $_GET['product_id'] ) ) {
             $export_args['product_id'] = absint( $_GET['product_id'] );
         }
@@ -39,6 +40,7 @@ class WaitlistPage {
         if ( ! empty( $_GET['s'] ) ) {
             $export_args['s'] = sanitize_text_field( wp_unslash( $_GET['s'] ) );
         }
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         $export_url = wp_nonce_url(
             add_query_arg( $export_args, admin_url( 'admin.php' ) ),
@@ -92,7 +94,7 @@ class WaitlistPage {
      */
     private function handle_row_actions(): void {
         // Only handle POST requests
-        if ( $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
+        if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
             return;
         }
 
@@ -198,7 +200,7 @@ class WaitlistPage {
      */
     private function handle_bulk_actions(): void {
         // Only handle POST requests
-        if ( $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
+        if ( ! isset( $_SERVER['REQUEST_METHOD'] ) || $_SERVER['REQUEST_METHOD'] !== 'POST' ) {
             // Check for transient notices from redirect
             $this->restore_notices_from_transient();
             return;
@@ -269,6 +271,7 @@ class WaitlistPage {
                 'stockpulse_waitlist',
                 'bulk_deleted',
                 sprintf(
+                    /* translators: %d: number of deleted subscriptions */
                     __( '%d subscription(s) deleted.', 'stockpulse' ),
                     $count
                 ),
@@ -286,6 +289,7 @@ class WaitlistPage {
                 'stockpulse_waitlist',
                 'bulk_notified',
                 sprintf(
+                    /* translators: 1: number of successful notifications, 2: number of failed notifications */
                     __( 'Notifications sent: %1$d success, %2$d failed.', 'stockpulse' ),
                     $result['success'] ?? 0,
                     $result['failed'] ?? 0

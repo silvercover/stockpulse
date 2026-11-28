@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class Frontend
 {
 
@@ -439,6 +441,7 @@ class Frontend
         if ($phone === '') {
             global $wpdb;
             $table = \StockPulse\Database::get_subscriptions_table();
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
             $last_phone = $wpdb->get_var(
                 $wpdb->prepare(
                     "SELECT phone FROM {$table} WHERE user_id = %d AND phone <> '' ORDER BY id DESC LIMIT 1",

@@ -32,14 +32,15 @@ class AboutPage
                 <p>
                     <strong><?php echo esc_html__('Author:', 'stockpulse'); ?></strong>
                     <?php
+                    $author_name = $plugin_data['AuthorName'] ?? wp_strip_all_tags($plugin_data['Author'] ?? 'StockPulse Team');
                     if (! empty($plugin_data['AuthorURI'])) {
                         printf(
-                            '<a href="%s" target="_blank">%s</a>',
-                            $plugin_data['AuthorURI'],
-                            $plugin_data['Author'] ?? 'StockPulse Team'
+                            '<a href="%s" target="_blank" rel="noopener noreferrer">%s</a>',
+                            esc_url($plugin_data['AuthorURI']),
+                            esc_html($author_name)
                         );
                     } else {
-                        echo esc_html($plugin_data['Author'] ?? 'StockPulse Team');
+                        echo esc_html($author_name);
                     }
                     ?>
                 </p>

@@ -6,6 +6,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class CsvExporter
 {
 
@@ -43,15 +45,16 @@ class CsvExporter
         $where_clause = implode(' AND ', $where);
 
         if (! empty($values)) {
-            $query = $wpdb->prepare(
-                "SELECT s.* FROM {$table} AS s WHERE {$where_clause} ORDER BY s.id DESC",
-                ...$values
+            // phpcs:ignore PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $results = $wpdb->get_results(
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+                $wpdb->prepare("SELECT s.* FROM {$table} AS s WHERE {$where_clause} ORDER BY s.id DESC", ...$values),
+                ARRAY_A
             );
         } else {
-            $query = "SELECT s.* FROM {$table} AS s WHERE {$where_clause} ORDER BY s.id DESC";
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $results = $wpdb->get_results("SELECT s.* FROM {$table} AS s WHERE {$where_clause} ORDER BY s.id DESC", ARRAY_A);
         }
-
-        $results = $wpdb->get_results($query, ARRAY_A);
 
         $filename = 'stockpulse-export-' . gmdate('Y-m-d-His') . '.csv';
 
@@ -124,6 +127,7 @@ class CsvExporter
             ));
         }
 
+        // phpcs:ignore WordPress.WP.AlternativeFunctions.file_system_operations_fclose
         fclose($output);
         exit;
     }

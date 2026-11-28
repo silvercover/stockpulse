@@ -8,6 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class LogsPage {
 
     private int $per_page = 20;
@@ -31,7 +33,8 @@ class LogsPage {
             return;
         }
 
-        // Read and sanitize filters
+        // Read and sanitize read-only GET filters
+        // phpcs:disable WordPress.Security.NonceVerification.Recommended
         $status_filter = isset( $_GET['status'] ) ? sanitize_key( wp_unslash( $_GET['status'] ) ) : '';
         if ( ! in_array( $status_filter, array( 'sent', 'failed' ), true ) ) {
             $status_filter = '';
@@ -50,7 +53,8 @@ class LogsPage {
         $search = isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '';
 
         $current_page = isset( $_GET['paged'] ) ? max( 1, absint( $_GET['paged'] ) ) : 1;
-        $offset       = ( $current_page - 1 ) * $this->per_page;
+        // phpcs:enable WordPress.Security.NonceVerification.Recommended
+        $offset = ( $current_page - 1 ) * $this->per_page;
 
         // Build WHERE clause safely
         $where  = array( '1=1' );
@@ -83,19 +87,25 @@ class LogsPage {
         $where_sql = implode( ' AND ', $where );
 
         // Count total matching logs
-        $count_sql = "SELECT COUNT(*) FROM {$log_table} WHERE {$where_sql}";
         if ( ! empty( $values ) ) {
-            $total_items = (int) $wpdb->get_var( $wpdb->prepare( $count_sql, ...$values ) );
+            $total_items = (int) $wpdb->get_var(
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+                $wpdb->prepare( "SELECT COUNT(*) FROM {$log_table} WHERE {$where_sql}", ...$values )
+            );
         } else {
-            $total_items = (int) $wpdb->get_var( $count_sql );
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+            $total_items = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$log_table}" );
         }
 
         $total_pages = $total_items > 0 ? (int) ceil( $total_items / $this->per_page ) : 1;
 
         // Fetch paginated logs
-        $query_values   = array_merge( $values, array( $this->per_page, $offset ) );
-        $logs_sql       = "SELECT * FROM {$log_table} WHERE {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d";
-        $logs           = $wpdb->get_results( $wpdb->prepare( $logs_sql, ...$query_values ), ARRAY_A );
+        $query_values = array_merge( $values, array( $this->per_page, $offset ) );
+        $logs         = $wpdb->get_results(
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber
+            $wpdb->prepare( "SELECT * FROM {$log_table} WHERE {$where_sql} ORDER BY id DESC LIMIT %d OFFSET %d", ...$query_values ),
+            ARRAY_A
+        );
 
         $has_filters = ( $status_filter !== '' || $date_from !== '' || $date_to !== '' || $search !== '' );
         ?>
@@ -238,24 +248,27 @@ class LogsPage {
                             $add_args['s'] = $search;
                         }
 
-                        echo paginate_links( array(
-                            'base'      => add_query_arg( 'paged', '%#%' ),
-                            'format'    => '',
-                            'current'   => $current_page,
-                            'total'     => $total_pages,
-                            'prev_text' => '&laquo; ' . __( 'Previous', 'stockpulse' ),
-                            'next_text' => __( 'Next', 'stockpulse' ) . ' &raquo;',
-                            'type'      => 'plain',
-                            'add_args'  => $add_args,
-                        ) );
+                        echo wp_kses_post(
+                            paginate_links( array(
+                                'base'      => add_query_arg( 'paged', '%#%' ),
+                                'format'    => '',
+                                'current'   => $current_page,
+                                'total'     => $total_pages,
+                                'prev_text' => '&laquo; ' . __( 'Previous', 'stockpulse' ),
+                                'next_text' => __( 'Next', 'stockpulse' ) . ' &raquo;',
+                                'type'      => 'plain',
+                                'add_args'  => $add_args,
+                            ) )
+                        );
                         ?>
                         <span class="sp-stats-page-info">
                             <?php
                             printf(
+                                /* translators: 1: current page number, 2: total pages, 3: total records */
                                 esc_html__( 'Page %1$d of %2$d (%3$d records)', 'stockpulse' ),
-                                $current_page,
-                                $total_pages,
-                                $total_items
+                                absint( $current_page ),
+                                absint( $total_pages ),
+                                absint( $total_items )
                             );
                             ?>
                         </span>

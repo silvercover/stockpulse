@@ -1,8 +1,8 @@
-=== StockPulse - WooCommerce Back-In-Stock Notifier ===
+=== StockPulse ===
 Contributors: stockpulseteam
-Tags: woocommerce, back in stock, notify, sms, kavenegar, out of stock
+Tags: woocommerce, back in stock, sms, kavenegar, waitlist
 Requires at least: 5.8
-Tested up to: 6.4
+Tested up to: 7.1
 Requires PHP: 7.4
 Stable tag: 1.0.4
 License: GPL-2.0+

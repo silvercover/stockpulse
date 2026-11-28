@@ -15,10 +15,12 @@ class SettingsPage
             return;
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified inside save().
         if (isset($_POST['stockpulse_save_settings'])) {
             $this->save();
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only tab navigation.
         $active_tab = isset($_GET['tab']) ? sanitize_text_field(wp_unslash($_GET['tab'])) : 'general';
 ?>
         <div class="wrap">
@@ -841,8 +843,10 @@ class SettingsPage
     }
 
     /* =====================================================================
-       Save General
+       Save Handlers (nonce verified in save())
        ===================================================================== */
+
+    // phpcs:disable WordPress.Security.NonceVerification.Missing
 
     private function save_general(): void
     {

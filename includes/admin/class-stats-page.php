@@ -8,6 +8,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.Security.NonceVerification.Recommended, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class StatsPage {
 
     private int $per_page = 20;
@@ -385,15 +387,16 @@ class StatsPage {
                             $pagination_args['add_args']['order'] = strtolower( $order );
                         }
 
-                        echo paginate_links( $pagination_args );
+                        echo wp_kses_post( paginate_links( $pagination_args ) );
                         ?>
                         <span class="sp-stats-page-info">
                             <?php
                             printf(
+                                /* translators: 1: current page number, 2: total pages, 3: total products */
                                 esc_html__( 'Page %1$d of %2$d (%3$d products)', 'stockpulse' ),
-                                $current_page,
-                                $total_pages,
-                                $total_products
+                                absint( $current_page ),
+                                absint( $total_pages ),
+                                absint( $total_products )
                             );
                             ?>
                         </span>

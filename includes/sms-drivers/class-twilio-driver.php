@@ -59,10 +59,6 @@ class TwilioDriver
             'timeout' => 30,
         ));
 
-        if (defined('WP_DEBUG') && WP_DEBUG) {
-            error_log('StockPulse Twilio Request: ' . wp_json_encode($body, JSON_UNESCAPED_UNICODE));
-        }
-
         if (is_wp_error($response)) {
             return array(
                 'success' => false,

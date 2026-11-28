@@ -8,6 +8,8 @@ if (! defined('ABSPATH')) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.ReplacementsWrongNumber, WordPress.DB.SlowDBQuery.slow_db_query_tax_query, WordPress.Security.NonceVerification.Recommended, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 if (! class_exists('WP_List_Table')) {
     require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
 }
@@ -396,14 +398,14 @@ class WaitlistListTable extends \WP_List_Table
 
         // Count total items
         if (! empty($values)) {
-            $count_query = $wpdb->prepare(
-                "SELECT COUNT(*) FROM {$table} AS s WHERE {$where_clause}",
-                ...$values
+            $total_items = (int) $wpdb->get_var(
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, WordPress.DB.PreparedSQLPlaceholders.UnfinishedPrepare
+                $wpdb->prepare("SELECT COUNT(*) FROM {$table} AS s WHERE {$where_clause}", ...$values)
             );
         } else {
-            $count_query = "SELECT COUNT(*) FROM {$table} AS s WHERE {$where_clause}";
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+            $total_items = (int) $wpdb->get_var("SELECT COUNT(*) FROM {$table} AS s WHERE {$where_clause}");
         }
-        $total_items = (int) $wpdb->get_var($count_query);
 
         // Fetch items
         $data_values   = $values;

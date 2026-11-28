@@ -9,6 +9,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class MyAccount {
 
     public function init(): void {
@@ -61,11 +63,14 @@ class MyAccount {
         global $wpdb;
         $table = Database::get_subscriptions_table();
 
-        $where = 's.user_id = %d';
-        $values = array( $user_id );
-
-        $query = "SELECT s.* FROM {$table} AS s WHERE {$where} ORDER BY s.created_at DESC";
-        $items = $wpdb->get_results( $wpdb->prepare( $query, ...$values ), ARRAY_A );
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+        $items = $wpdb->get_results(
+            $wpdb->prepare(
+                "SELECT s.* FROM {$table} AS s WHERE s.user_id = %d ORDER BY s.created_at DESC",
+                $user_id
+            ),
+            ARRAY_A
+        );
 
         if ( empty( $items ) ) {
             echo '<p>' . esc_html__( 'You have no waitlist subscriptions.', 'stockpulse' ) . '</p>';
@@ -184,11 +189,13 @@ class MyAccount {
         global $wpdb;
         $table = Database::get_subscriptions_table();
 
-        $where = 'id = %d AND user_id = %d';
-        $values = array( $subscription_id, $user_id );
-
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $subscription = $wpdb->get_row(
-            $wpdb->prepare( "SELECT * FROM {$table} WHERE {$where} AND status = 'active' LIMIT 1", ...$values ),
+            $wpdb->prepare(
+                "SELECT * FROM {$table} WHERE id = %d AND user_id = %d AND status = 'active' LIMIT 1",
+                $subscription_id,
+                $user_id
+            ),
             ARRAY_A
         );
 

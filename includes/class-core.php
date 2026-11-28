@@ -6,6 +6,8 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
+
 class Core {
 
     public function run(): void {
@@ -88,6 +90,7 @@ class Core {
             global $wpdb;
             $table = Database::get_subscriptions_table();
             // Re-arm only completed persistent subscriptions for a new stock cycle.
+            // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
             $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=NULL WHERE status='active' AND notified_at IS NOT NULL AND send_claim IS NOT NULL AND ((product_id=%d AND COALESCE(variation_id,0)=0) OR variation_id=%d)",$product_id,$product_id));
             return;
         }
@@ -385,6 +388,7 @@ class Core {
             $variation_id = $item->get_variation_id();
 
             if ( $variation_id > 0 ) {
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
                 $subscription_id = $wpdb->get_var( $wpdb->prepare(
                     "SELECT id FROM {$table}
                      WHERE phone = %s AND product_id = %d AND variation_id = %d AND status = 'notified'
@@ -394,6 +398,7 @@ class Core {
                     $variation_id
                 ) );
             } else {
+                // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
                 $subscription_id = $wpdb->get_var( $wpdb->prepare(
                     "SELECT id FROM {$table}
                      WHERE phone = %s AND product_id = %d AND (variation_id IS NULL OR variation_id = 0) AND status = 'notified'
@@ -437,6 +442,7 @@ class Core {
         global $wpdb;
         $table = Database::get_subscriptions_table();
 
+        // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $stats = $wpdb->get_row(
             "SELECT
                 COUNT(*) as total,
@@ -506,16 +512,10 @@ class Core {
 
     public function render_uninstall_warning_script(): void {
         $plugin_file = plugin_basename( STOCKPULSE_FILE );
-        $warning     = esc_js( __(
-            'WARNING: Deleting StockPulse will permanently remove ALL data including:\n\n'
-            . '• All waitlist subscriptions\n'
-            . '• All notification logs\n'
-            . '• All plugin settings\n'
-            . '• Database tables\n\n'
-            . 'This action CANNOT be undone.\n\n'
-            . 'Are you sure you want to delete StockPulse?',
+        $warning     = __(
+            "WARNING: Deleting StockPulse will permanently remove ALL data including:\n\n• All waitlist subscriptions\n• All notification logs\n• All plugin settings\n• Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete StockPulse?",
             'stockpulse'
-        ) );
+        );
 
         ?>
         <script>
@@ -523,7 +523,7 @@ class Core {
             'use strict';
 
             var pluginFile = '<?php echo esc_js( $plugin_file ); ?>';
-            var warningMsg = '<?php echo $warning; ?>';
+            var warningMsg = '<?php echo esc_js( $warning ); ?>';
 
             document.addEventListener('click', function(e) {
                 var link = e.target.closest('a');

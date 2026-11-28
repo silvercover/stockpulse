@@ -155,6 +155,7 @@ class Admin {
        ===================================================================== */
 
     public function enqueue_assets( string $hook ): void {
+        // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only admin page slug check.
         $current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 
         $our_pages = array(
@@ -314,6 +315,7 @@ class Admin {
             return;
         }
 
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before woocommerce_process_product_meta.
         $disabled = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
         update_post_meta( $post_id, '_stockpulse_disabled', $disabled );
     }
@@ -353,6 +355,7 @@ class Admin {
                     <?php
                     echo esc_html(
                         sprintf(
+                            /* translators: %s: number of active waitlist subscribers */
                             __( '%s نفر', 'stockpulse' ),
                             number_format_i18n( $count )
                         )
@@ -372,10 +375,12 @@ class Admin {
         global $wpdb;
         $table = \StockPulse\Database::get_subscriptions_table();
 
+        // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $count = $wpdb->get_var( $wpdb->prepare(
             "SELECT COUNT(*) FROM {$table} WHERE product_id = %d AND status = 'active'",
             $product_id
         ) );
+        // phpcs:enable
 
         return (int) ( $count ?? 0 );
     }

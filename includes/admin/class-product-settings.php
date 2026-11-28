@@ -25,6 +25,7 @@ class ProductSettings {
     }
 
     public function save_product_field( int $post_id ): void {
+        // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before woocommerce_process_product_meta.
         $value = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
         update_post_meta( $post_id, '_stockpulse_disabled', $value );
     }

@@ -329,7 +329,14 @@ class SmsChannel implements NotificationChannelInterface
         $result = $driver->get_credit();
 
         return $result['success']
-            ? array('success' => true, 'message' => sprintf(__('SMS.ir connection successful! Credit: %s', 'stockpulse'), number_format_i18n($result['credit'])))
+            ? array(
+                'success' => true,
+                'message' => sprintf(
+                    /* translators: %s: remaining SMS credit */
+                    __('SMS.ir connection successful! Credit: %s', 'stockpulse'),
+                    number_format_i18n($result['credit'])
+                ),
+            )
             : array('success' => false, 'message' => $result['message']);
     }
 
@@ -350,7 +357,14 @@ class SmsChannel implements NotificationChannelInterface
         $result = $driver->get_credit();
 
         return $result['success']
-            ? array('success' => true, 'message' => sprintf(__('MeliPayamak connection successful! Credit: %s', 'stockpulse'), number_format_i18n($result['credit'])))
+            ? array(
+                'success' => true,
+                'message' => sprintf(
+                    /* translators: %s: remaining SMS credit */
+                    __('MeliPayamak connection successful! Credit: %s', 'stockpulse'),
+                    number_format_i18n($result['credit'])
+                ),
+            )
             : array('success' => false, 'message' => $result['message']);
     }
 

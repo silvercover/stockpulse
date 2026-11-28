@@ -1,6 +1,7 @@
 <?php
 namespace StockPulse;
 if (!defined('ABSPATH')) { exit; }
+// phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 class Secrets {
     private const PREFIX = 'spenc:v1:';
     private const KEYS = array('stockpulse_kavenegar_api_key','stockpulse_smsir_api_key','stockpulse_melipayamak_username','stockpulse_melipayamak_password');
