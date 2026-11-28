@@ -40,26 +40,42 @@ class NotificationManager {
     /**
      * Notify a single subscription by ID.
      *
-     * @param int $subscription_id
+     * @param int  $subscription_id
+     * @param bool $force           Bypass stock/previous-claim guards for manual admin sends.
      * @return bool
      */
-    public function notify_single( int $subscription_id ): bool {
+    public function notify_single( int $subscription_id, bool $force = false ): bool {
         global $wpdb;
         $table = Database::get_subscriptions_table();
         $claim = bin2hex(random_bytes(32));
-        // Atomic compare-and-set. A claim survives crashes and ambiguous gateway responses.
-        if (1 !== $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=%s, notified_at=NULL WHERE id=%d AND status='active' AND send_claim IS NULL",$claim,$subscription_id))) { return false; }
-        $subscription = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id=%d AND send_claim=%s AND status='active'",$subscription_id,$claim),ARRAY_A);
-        if (!$subscription) { return false; }
-        $product = wc_get_product((int)($subscription['variation_id'] ?: $subscription['product_id']));
-        if (!$product || !$product->is_in_stock()) {
-            // No external request was made; safe to release.
-            $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=NULL WHERE id=%d AND send_claim=%s",$subscription_id,$claim));
+
+        // Atomic compare-and-set. For manual ($force) sends, allow retrying previously failed claims.
+        $claim_sql = $force
+            ? "UPDATE {$table} SET send_claim=%s, notified_at=NULL WHERE id=%d AND status='active'"
+            : "UPDATE {$table} SET send_claim=%s, notified_at=NULL WHERE id=%d AND status='active' AND send_claim IS NULL";
+
+        if (1 !== $wpdb->query($wpdb->prepare($claim_sql, $claim, $subscription_id))) {
             return false;
         }
+
+        $subscription = $wpdb->get_row($wpdb->prepare("SELECT * FROM {$table} WHERE id=%d AND send_claim=%s AND status='active'", $subscription_id, $claim), ARRAY_A);
+        if (!$subscription) {
+            return false;
+        }
+
+        $product = wc_get_product((int)($subscription['variation_id'] ?: $subscription['product_id']));
+        if (!$product || (!$force && !$product->is_in_stock())) {
+            // No external request was made; safe to release.
+            $wpdb->query($wpdb->prepare("UPDATE {$table} SET send_claim=NULL WHERE id=%d AND send_claim=%s", $subscription_id, $claim));
+            if ($force && !$product) {
+                $this->log_notification($subscription, false, __('Product not found.', 'stockpulse'));
+            }
+            return false;
+        }
+
         $sent = $this->send_notification($subscription);
         if ($sent) {
-            $this->after_notification_sent($subscription,new SubscriptionManager());
+            $this->after_notification_sent($subscription, new SubscriptionManager());
         }
         // A failed/unknown gateway response is not retried automatically: delivery may have occurred.
         return $sent;
@@ -69,13 +85,14 @@ class NotificationManager {
      * Notify multiple subscriptions by IDs (bulk action).
      *
      * @param array $subscription_ids
+     * @param bool  $force            Bypass stock/previous-claim guards for manual admin sends.
      * @return array [ 'success' => int, 'failed' => int ]
      */
-    public function notify_bulk( array $subscription_ids ): array {
+    public function notify_bulk( array $subscription_ids, bool $force = false ): array {
         $result = array( 'success' => 0, 'failed' => 0 );
 
         foreach ( $subscription_ids as $id ) {
-            $sent = $this->notify_single( absint( $id ) );
+            $sent = $this->notify_single( absint( $id ), $force );
 
             if ( $sent ) {
                 $result['success']++;

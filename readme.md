@@ -7,7 +7,7 @@
 
 **Never miss a sale because of an out-of-stock product.**
 
-![Version](https://img.shields.io/badge/Version-1.0.3-blue)
+![Version](https://img.shields.io/badge/Version-1.0.4-blue)
 ![WordPress](https://img.shields.io/badge/WordPress-5.8%2B-21759B)
 ![WooCommerce](https://img.shields.io/badge/WooCommerce-5.0%2B-96588A)
 ![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4)
@@ -216,6 +216,15 @@ stockpulse/
 ```
 
 ## 📝 Changelog
+
+### v1.0.4 — Notification Logs, SMS Settings UX & Manual Notify Fixes
+
+- Added a **Notification Logs** admin page (`stockpulse-logs`) with status filter, date range filter, search, pagination, and Jalali (`wp_date`) date formatting.
+- Fixed SMS gateway **Test Connection** and **Send Test SMS** to target the selected gateway in the dropdown and disable test buttons when credentials are missing.
+- Masked saved SMS API keys and passwords with an **Edit** button to safely unlock and replace them.
+- Added active waitlist count inside the product edit `submitdiv` box linking directly to that product's active waitlist (`product_id` filter).
+- Fixed manual single and bulk **Notify** actions on the Waitlist page so notifications and failure logs are recorded properly.
+- Updated `stockpulse.pot` and Persian translation (`stockpulse-fa_IR.po` / `.mo`).
 
 ### v1.0.3 — Performance, UX & Endpoint Fixes
 
@@ -512,6 +521,15 @@ define('STOCKPULSE_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 - نسخه‌های پشتیبان قدیمی دیتابیس ممکن است همچنان حاوی اطلاعات رمزنگاری‌نشده باشند.
 
 ## 📝 تاریخچه تغییرات
+
+### نسخه 1.0.4 — صفحه گزارش ارسال، بهبود تنظیمات پیامک و رفع خطای اطلاع‌رسانی دستی
+
+- افزودن صفحه **گزارش ارسال (`stockpulse-logs`)** با فیلتر وضعیت، بازه تاریخی، جستجو، صفحه‌بندی و پشتیبانی از تاریخ شمسی (`wp_date`).
+- اصلاح تست اتصال و ارسال پیامک تست برای اجرا روی درگاه انتخاب‌شده در لیست و غیرفعال شدن دکمه‌های تست در نبود اطلاعات.
+- نمایش امن کلیدهای API و رمز عبور ذخیره‌شده به‌صورت ستاره‌دار و غیرفعال همراه با دکمه **ویرایش**.
+- نمایش تعداد **منتظران اعلام موجودی** در باکس انتشار صفحه ویرایش محصول با لینک مستقیم به لیست انتظار همان محصول (`product_id`).
+- رفع خطای ارسال اعلان دستی تکی و گروهی در صفحه لیست انتظار و ثبت کامل لاگ ارسال.
+- به‌روزرسانی فایل‌های ترجمه `stockpulse.pot` و `stockpulse-fa_IR.po` / `.mo`.
 
 ### نسخه 1.0.3 — بهینه‌سازی عملکرد، تجربه کاربری و رفع خطای برگه لیست انتظار
 

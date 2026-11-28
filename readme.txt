@@ -4,7 +4,7 @@ Tags: woocommerce, back in stock, notify, sms, kavenegar, out of stock
 Requires at least: 5.8
 Tested up to: 6.4
 Requires PHP: 7.4
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPL-2.0+
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -46,6 +46,14 @@ Currently Kavenegar is supported. More gateways can be added via the driver inte
 Yes, customers can subscribe for specific variations.
 
 == Changelog ==
+
+= 1.0.4 =
+* Added Notification Logs admin page (`stockpulse-logs`) with status filter, date range filter, search, pagination, and Jalali date support.
+* Fixed SMS gateway Test Connection and Send Test SMS to test the currently selected gateway and disable test buttons when credentials are missing.
+* Masked saved SMS API keys/passwords with an Edit toggle button to unlock and replace them.
+* Added active waitlist subscriber count link inside the product edit `submitdiv` box and `product_id` filtering on the Waitlist page.
+* Fixed manual Notify actions on the Waitlist page so out-of-stock or previously failed items can be notified and logged properly.
+* Updated translation template (`stockpulse.pot`) and Persian translation (`stockpulse-fa_IR.po` / `.mo`).
 
 = 1.0.3 =
 * Optimized frontend asset loading so CSS/JS are only enqueued on out-of-stock products or active shortcodes while keeping page caching compatibility.

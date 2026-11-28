@@ -268,6 +268,10 @@ class WaitlistListTable extends \WP_List_Table
                 </select>
             <?php endif; ?>
 
+            <?php if ( ! empty( $_REQUEST['product_id'] ) ) : ?>
+                <input type="hidden" name="product_id" value="<?php echo esc_attr( absint( $_REQUEST['product_id'] ) ); ?>">
+            <?php endif; ?>
+
             <?php submit_button(__('Filter', 'stockpulse'), '', 'filter_action', false); ?>
         </div>
     <?php
@@ -309,6 +313,12 @@ class WaitlistListTable extends \WP_List_Table
 
         $where  = array('1=1');
         $values = array();
+
+        // Filter: product_id
+        if (! empty($_REQUEST['product_id'])) {
+            $where[]  = 's.product_id = %d';
+            $values[] = absint($_REQUEST['product_id']);
+        }
 
         // Filter: status
         if (! empty($_REQUEST['status'])) {

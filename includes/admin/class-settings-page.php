@@ -207,6 +207,14 @@ class SettingsPage
         $smsir_send_mode   = get_option('stockpulse_smsir_send_mode', 'pattern');
         $smsir_template_id = get_option('stockpulse_smsir_template_id', '');
         $smsir_template    = get_option('stockpulse_smsir_template', '');
+        $kav_has_key    = ! empty(\StockPulse\Secrets::get('stockpulse_kavenegar_api_key'));
+        $smsir_has_key  = ! empty(\StockPulse\Secrets::get('stockpulse_smsir_api_key'));
+        $meli_has_user  = ! empty(\StockPulse\Secrets::get('stockpulse_melipayamak_username'));
+        $meli_has_pass  = ! empty(\StockPulse\Secrets::get('stockpulse_melipayamak_password'));
+
+        $kav_has_creds   = $kav_has_key;
+        $smsir_has_creds = $smsir_has_key;
+        $meli_has_creds  = $meli_has_user && $meli_has_pass;
     ?>
         <table class="form-table">
 
@@ -226,15 +234,13 @@ class SettingsPage
         <!-- ============================================
          Kavenegar Settings
          ============================================ -->
-        <div class="sp-gateway-settings sp-settings-kavenegar" <?php echo $gateway !== 'kavenegar' ? 'style="display:none;"' : ''; ?>>
+        <div class="sp-gateway-settings sp-settings-kavenegar" data-has-credentials="<?php echo $kav_has_creds ? '1' : '0'; ?>" <?php echo $gateway !== 'kavenegar' ? 'style="display:none;"' : ''; ?>>
             <h3 class="title"><?php esc_html_e('Kavenegar Settings', 'stockpulse'); ?></h3>
             <table class="form-table">
                 <tr>
                     <th scope="row"><?php esc_html_e('API Key', 'stockpulse'); ?></th>
                     <td>
-                        <input type="password" autocomplete="new-password" name="stockpulse_kavenegar_api_key"
-                            value="<?php echo esc_attr($kav_api_key); ?>"
-                            class="regular-text" dir="ltr" autocomplete="off">
+                        <?php $this->render_secret_input('stockpulse_kavenegar_api_key', 'password', $kav_has_key); ?>
                         <p class="description">
                             <?php esc_html_e('Get your API key from Kavenegar panel → Settings → API Key', 'stockpulse'); ?>
                         </p>
@@ -302,15 +308,13 @@ class SettingsPage
         <!-- ============================================
          SMS.ir Settings
          ============================================ -->
-        <div class="sp-gateway-settings sp-settings-smsir" <?php echo $gateway !== 'smsir' ? 'style="display:none;"' : ''; ?>>
+        <div class="sp-gateway-settings sp-settings-smsir" data-has-credentials="<?php echo $smsir_has_creds ? '1' : '0'; ?>" <?php echo $gateway !== 'smsir' ? 'style="display:none;"' : ''; ?>>
             <h3 class="title"><?php esc_html_e('SMS.ir Settings', 'stockpulse'); ?></h3>
             <table class="form-table">
                 <tr>
                     <th scope="row"><?php esc_html_e('API Key', 'stockpulse'); ?></th>
                     <td>
-                        <input type="password" autocomplete="new-password" name="stockpulse_smsir_api_key"
-                            value="<?php echo esc_attr($smsir_api_key); ?>"
-                            class="regular-text" dir="ltr" autocomplete="off">
+                        <?php $this->render_secret_input('stockpulse_smsir_api_key', 'password', $smsir_has_key); ?>
                         <p class="description">
                             <?php esc_html_e('Get your API key from SMS.ir panel → Developers → API Keys', 'stockpulse'); ?>
                         </p>
@@ -393,15 +397,13 @@ class SettingsPage
         $meli_body_id  = get_option('stockpulse_melipayamak_body_id', '');
         $meli_template = get_option('stockpulse_melipayamak_template', '');
         ?>
-        <div class="sp-gateway-settings sp-settings-melipayamak" <?php echo $gateway !== 'melipayamak' ? 'style="display:none;"' : ''; ?>>
+        <div class="sp-gateway-settings sp-settings-melipayamak" data-has-credentials="<?php echo $meli_has_creds ? '1' : '0'; ?>" <?php echo $gateway !== 'melipayamak' ? 'style="display:none;"' : ''; ?>>
             <h3 class="title"><?php esc_html_e('MeliPayamak Settings', 'stockpulse'); ?></h3>
             <table class="form-table">
                 <tr>
                     <th scope="row"><?php esc_html_e('Username', 'stockpulse'); ?></th>
                     <td>
-                        <input type="text" name="stockpulse_melipayamak_username"
-                            value="<?php echo esc_attr($meli_username); ?>"
-                            class="regular-text" dir="ltr" autocomplete="off">
+                        <?php $this->render_secret_input('stockpulse_melipayamak_username', 'text', $meli_has_user); ?>
                         <p class="description">
                             <?php esc_html_e('Your MeliPayamak panel username (usually your phone number).', 'stockpulse'); ?>
                         </p>
@@ -410,9 +412,7 @@ class SettingsPage
                 <tr>
                     <th scope="row"><?php esc_html_e('Password', 'stockpulse'); ?></th>
                     <td>
-                        <input type="password" name="stockpulse_melipayamak_password"
-                            value="<?php echo esc_attr($meli_password); ?>"
-                            class="regular-text" dir="ltr" autocomplete="new-password">
+                        <?php $this->render_secret_input('stockpulse_melipayamak_password', 'password', $meli_has_pass); ?>
                         <p class="description">
                             <?php esc_html_e('Your MeliPayamak panel password.', 'stockpulse'); ?>
                         </p>
@@ -517,6 +517,34 @@ class SettingsPage
     <?php
     }
 
+
+    /**
+     * Render a secret/credential input that shows masked stars when saved,
+     * with an Edit button to unlock and clear it for a new value.
+     */
+    private function render_secret_input(string $name, string $type = 'password', bool $has_value = false): void
+    {
+        $autocomplete = $type === 'password' ? 'new-password' : 'off';
+        ?>
+        <div class="sp-secret-field-wrap" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;">
+            <input
+                type="<?php echo esc_attr($type); ?>"
+                name="<?php echo esc_attr($name); ?>"
+                value="<?php echo $has_value ? '••••••••••••' : ''; ?>"
+                class="regular-text sp-secret-input"
+                dir="ltr"
+                autocomplete="<?php echo esc_attr($autocomplete); ?>"
+                data-has-saved="<?php echo $has_value ? '1' : '0'; ?>"
+                <?php disabled($has_value); ?>
+            >
+            <?php if ($has_value) : ?>
+                <button type="button" class="button sp-edit-secret-btn">
+                    <?php esc_html_e('Edit', 'stockpulse'); ?>
+                </button>
+            <?php endif; ?>
+        </div>
+        <?php
+    }
 
     /* =====================================================================
        Display Tab

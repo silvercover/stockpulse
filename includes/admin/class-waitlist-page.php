@@ -27,6 +27,9 @@ class WaitlistPage {
             'stockpulse_export_csv' => '1',
         );
 
+        if ( ! empty( $_GET['product_id'] ) ) {
+            $export_args['product_id'] = absint( $_GET['product_id'] );
+        }
         if ( ! empty( $_GET['product_cat'] ) ) {
             $export_args['product_cat'] = absint( $_GET['product_cat'] );
         }
@@ -153,7 +156,7 @@ class WaitlistPage {
 
         if ( $action === 'notify' ) {
             $notification_manager = new NotificationManager();
-            $result               = $notification_manager->notify_single( $subscription_id );
+            $result               = $notification_manager->notify_single( $subscription_id, true );
 
             if ( $result ) {
                 add_settings_error(
@@ -173,11 +176,15 @@ class WaitlistPage {
         }
 
         // Redirect to prevent re-submission on refresh (PRG pattern)
-        $redirect_url = add_query_arg( array(
+        $redirect_args = array(
             'page'   => 'stockpulse',
             'status' => isset( $_GET['status'] ) ? sanitize_text_field( wp_unslash( $_GET['status'] ) ) : '',
             's'      => isset( $_GET['s'] ) ? sanitize_text_field( wp_unslash( $_GET['s'] ) ) : '',
-        ), admin_url( 'admin.php' ) );
+        );
+        if ( ! empty( $_GET['product_id'] ) ) {
+            $redirect_args['product_id'] = absint( $_GET['product_id'] );
+        }
+        $redirect_url = add_query_arg( $redirect_args, admin_url( 'admin.php' ) );
 
         // Store messages in transient for after redirect
         set_transient( 'stockpulse_admin_notices_' . get_current_user_id(), get_settings_errors( 'stockpulse_waitlist' ), 30 );
@@ -271,7 +278,7 @@ class WaitlistPage {
 
         if ( $bulk_action === 'bulk_notify' ) {
             $notification_manager = new NotificationManager();
-            $result               = $notification_manager->notify_bulk( $ids );
+            $result               = $notification_manager->notify_bulk( $ids, true );
 
             $type = ( $result['failed'] ?? 0 ) > 0 ? 'warning' : 'success';
 

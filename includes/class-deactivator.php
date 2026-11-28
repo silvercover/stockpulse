@@ -16,6 +16,10 @@ class Deactivator {
         }
 
         delete_option( 'stockpulse_rewrite_rules_flushed' );
-        flush_rewrite_rules();
+
+        global $wp_rewrite;
+        if ( $wp_rewrite instanceof \WP_Rewrite ) {
+            flush_rewrite_rules();
+        }
     }
 }

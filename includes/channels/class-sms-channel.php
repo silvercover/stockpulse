@@ -11,9 +11,11 @@ if (! defined('ABSPATH')) {
 class SmsChannel implements NotificationChannelInterface
 {
 
-    public function send(string $phone, array $variables = array()): array
+    public function send(string $phone, array $variables = array(), string $gateway = ''): array
     {
-        $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+        if ($gateway === '') {
+            $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+        }
 
         if (empty($phone)) {
             return array(
@@ -273,18 +275,20 @@ class SmsChannel implements NotificationChannelInterface
        Test Methods
        ===================================================================== */
 
-    public function test_connection(): array
+    public function test_connection(string $gateway = '', array $credentials = array()): array
     {
-        $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+        if ($gateway === '') {
+            $gateway = get_option('stockpulse_sms_gateway', 'kavenegar');
+        }
 
         try {
             switch ($gateway) {
                 case 'kavenegar':
-                    return $this->test_kavenegar();
+                    return $this->test_kavenegar($credentials);
                 case 'smsir':
-                    return $this->test_smsir();
+                    return $this->test_smsir($credentials);
                 case 'melipayamak':
-                    return $this->test_melipayamak();
+                    return $this->test_melipayamak($credentials);
                 default:
                     return array('success' => false, 'message' => __('Unknown gateway.', 'stockpulse'));
             }
@@ -293,9 +297,11 @@ class SmsChannel implements NotificationChannelInterface
         }
     }
 
-    private function test_kavenegar(): array
+    private function test_kavenegar(array $credentials = array()): array
     {
-        $api_key = \StockPulse\Secrets::get('stockpulse_kavenegar_api_key');
+        $api_key = array_key_exists('api_key', $credentials)
+            ? $credentials['api_key']
+            : \StockPulse\Secrets::get('stockpulse_kavenegar_api_key');
 
         if (empty($api_key)) {
             return array(
@@ -309,9 +315,12 @@ class SmsChannel implements NotificationChannelInterface
         return $driver->get_account_info();
     }
 
-    private function test_smsir(): array
+    private function test_smsir(array $credentials = array()): array
     {
-        $api_key = \StockPulse\Secrets::get('stockpulse_smsir_api_key');
+        $api_key = array_key_exists('api_key', $credentials)
+            ? $credentials['api_key']
+            : \StockPulse\Secrets::get('stockpulse_smsir_api_key');
+
         if (empty($api_key)) {
             return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'stockpulse'));
         }
@@ -324,10 +333,14 @@ class SmsChannel implements NotificationChannelInterface
             : array('success' => false, 'message' => $result['message']);
     }
 
-    private function test_melipayamak(): array
+    private function test_melipayamak(array $credentials = array()): array
     {
-        $username = \StockPulse\Secrets::get('stockpulse_melipayamak_username');
-        $password = \StockPulse\Secrets::get('stockpulse_melipayamak_password');
+        $username = array_key_exists('username', $credentials)
+            ? $credentials['username']
+            : \StockPulse\Secrets::get('stockpulse_melipayamak_username');
+        $password = array_key_exists('password', $credentials)
+            ? $credentials['password']
+            : \StockPulse\Secrets::get('stockpulse_melipayamak_password');
 
         if (empty($username) || empty($password)) {
             return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'stockpulse'));
@@ -341,7 +354,7 @@ class SmsChannel implements NotificationChannelInterface
             : array('success' => false, 'message' => $result['message']);
     }
 
-    public function send_test(string $phone): array
+    public function send_test(string $phone, string $gateway = ''): array
     {
         return $this->send($phone, array(
             'customer_name'  => __('Test Customer', 'stockpulse'),
@@ -350,6 +363,6 @@ class SmsChannel implements NotificationChannelInterface
             'product_url'    => home_url('/test-product/'),
             'variation_name' => __('Red - XL', 'stockpulse'),
             'phone'          => $phone,
-        ));
+        ), $gateway);
     }
 }

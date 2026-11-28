@@ -27,6 +27,7 @@ class Admin {
         // Product meta box
         add_action( 'woocommerce_product_options_inventory_product_data', array( $this, 'render_product_meta_box' ) );
         add_action( 'woocommerce_process_product_meta', array( $this, 'save_product_meta_box' ) );
+        add_action( 'post_submitbox_misc_actions', array( $this, 'render_submitbox_waitlist_count' ) );
     }
 
     /* =====================================================================
@@ -73,6 +74,15 @@ class Admin {
 
         add_submenu_page(
             'stockpulse',
+            __( 'Notification Logs', 'stockpulse' ),
+            __( 'Notification Logs', 'stockpulse' ),
+            'manage_woocommerce',
+            'stockpulse-logs',
+            array( $this, 'render_logs_page' )
+        );
+
+        add_submenu_page(
+            'stockpulse',
             __( 'About', 'stockpulse' ),
             __( 'About', 'stockpulse' ),
             'manage_woocommerce',
@@ -100,6 +110,11 @@ class Admin {
 
     public function render_stats_page(): void {
         $page = new StatsPage();
+        $page->render();
+    }
+
+    public function render_logs_page(): void {
+        $page = new LogsPage();
         $page->render();
     }
 
@@ -146,6 +161,7 @@ class Admin {
             'stockpulse',
             'stockpulse-settings',
             'stockpulse-stats',
+            'stockpulse-logs',
             'stockpulse-about',
         );
 
@@ -195,8 +211,21 @@ class Admin {
             wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'stockpulse' ) ) );
         }
 
+        $gateway     = isset( $_POST['gateway'] ) ? sanitize_key( wp_unslash( $_POST['gateway'] ) ) : '';
+        $credentials = array();
+
+        if ( isset( $_POST['api_key'] ) ) {
+            $credentials['api_key'] = sanitize_text_field( wp_unslash( $_POST['api_key'] ) );
+        }
+        if ( isset( $_POST['username'] ) ) {
+            $credentials['username'] = sanitize_text_field( wp_unslash( $_POST['username'] ) );
+        }
+        if ( isset( $_POST['password'] ) ) {
+            $credentials['password'] = sanitize_text_field( wp_unslash( $_POST['password'] ) );
+        }
+
         $channel = new SmsChannel();
-        $result  = $channel->test_connection();
+        $result  = $channel->test_connection( $gateway, $credentials );
 
         if ( $result['success'] ) {
             wp_send_json_success( $result );
@@ -216,14 +245,15 @@ class Admin {
             wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'stockpulse' ) ) );
         }
 
-        $phone = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+        $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
+        $gateway = isset( $_POST['gateway'] ) ? sanitize_key( wp_unslash( $_POST['gateway'] ) ) : '';
 
         if ( empty( $phone ) ) {
             wp_send_json_error( array( 'message' => __( 'Phone number is required.', 'stockpulse' ) ) );
         }
 
         $channel = new SmsChannel();
-        $result  = $channel->send_test( $phone );
+        $result  = $channel->send_test( $phone, $gateway );
 
         if ( $result['success'] ) {
             wp_send_json_success( $result );
@@ -286,6 +316,52 @@ class Admin {
 
         $disabled = isset( $_POST['_stockpulse_disabled'] ) ? 'yes' : 'no';
         update_post_meta( $post_id, '_stockpulse_disabled', $disabled );
+    }
+
+    /**
+     * Render active waitlist count inside the product publish (submitdiv) box.
+     */
+    public function render_submitbox_waitlist_count( $post ): void {
+        if ( ! $post instanceof \WP_Post || $post->post_type !== 'product' ) {
+            return;
+        }
+
+        if ( ! current_user_can( 'manage_woocommerce' ) ) {
+            return;
+        }
+
+        $count = $this->get_active_subscriber_count( $post->ID );
+
+        if ( $count <= 0 ) {
+            return;
+        }
+
+        $waitlist_url = add_query_arg(
+            array(
+                'page'       => 'stockpulse',
+                'product_id' => $post->ID,
+                'status'     => 'active',
+            ),
+            admin_url( 'admin.php' )
+        );
+        ?>
+        <div class="misc-pub-section sp-submitbox-waitlist">
+            <span class="dashicons dashicons-bell" style="color:#8c8f94;vertical-align:text-bottom;margin-left:4px;"></span>
+            <?php esc_html_e( 'منتظران اعلام موجودی:', 'stockpulse' ); ?>
+            <strong>
+                <a href="<?php echo esc_url( $waitlist_url ); ?>">
+                    <?php
+                    echo esc_html(
+                        sprintf(
+                            __( '%s نفر', 'stockpulse' ),
+                            number_format_i18n( $count )
+                        )
+                    );
+                    ?>
+                </a>
+            </strong>
+        </div>
+        <?php
     }
 
     /**

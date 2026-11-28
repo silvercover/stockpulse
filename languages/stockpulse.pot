@@ -1373,3 +1373,271 @@ msgstr ""
 #. Author URI of the plugin/theme
 msgid "https://example.com"
 msgstr ""
+
+#: includes/admin/class-about-page.php:30
+msgid "WooCommerce Back-In-Stock Notifier — Notify customers via SMS when out-of-stock products become available."
+msgstr ""
+
+#: includes/admin/class-admin.php:132
+msgid "Subscriptions per page"
+msgstr ""
+
+#: includes/admin/class-admin.php:198
+msgid "No items selected."
+msgstr ""
+
+#: includes/admin/class-admin.php:295
+msgid "Disable back-in-stock notifications for this product."
+msgstr ""
+
+#: includes/admin/class-admin.php:306
+msgid "Active Waitlist Subscribers:"
+msgstr ""
+
+#: includes/admin/class-admin.php:350
+msgid "منتظران اعلام موجودی:"
+msgstr ""
+
+#: includes/admin/class-admin.php:356
+msgid "%s نفر"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:121
+msgid "From:"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:126
+msgid "To:"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:133
+msgid "Search phone or message..."
+msgstr ""
+
+#: includes/admin/class-logs-page.php:141
+msgid "Reset"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:148
+msgid "No notification logs found."
+msgstr ""
+
+#: includes/admin/class-logs-page.php:156
+msgid "Channel"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:158
+msgid "Message"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:187
+msgid "Sent"
+msgstr ""
+
+#: includes/admin/class-logs-page.php:255
+msgid "Page %1$d of %2$d (%3$d records)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:119
+msgid "Persistent: keeps subscription active, user gets notified on every restock."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:171
+msgid "Maximum subscription requests per IP address per hour. Set to 0 to disable."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:182
+msgid "Number of notifications to send per batch when product becomes available."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:356
+msgid "Enter the numeric Template ID from SMS.ir panel → Developers → Fast Send Modules."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:401
+msgid "MeliPayamak Settings"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:404
+msgid "Username"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:408
+msgid "Your MeliPayamak panel username (usually your phone number)."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:413
+msgid "Password"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:417
+msgid "Your MeliPayamak panel password."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:428
+msgid "Your dedicated MeliPayamak line number. Required for plain text mode."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:438
+msgid "Pattern / Body ID (Recommended)"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:448
+msgid "Body ID"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:454
+msgid "Enter the numeric Body ID from MeliPayamak panel → SMS Settings → Pattern SMS."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:457
+msgid "Parameter order (semicolon-separated):"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:465
+msgid "Example pattern text in MeliPayamak panel:"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:542
+msgid "Edit"
+msgstr ""
+
+#: includes/admin/class-settings-page.php:571 includes/frontend/class-frontend.php:288 includes/frontend/class-shortcode.php:73
+msgid "This product is currently out of stock. Enter your phone number to be notified when it becomes available."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:580 includes/frontend/class-frontend.php:133 includes/frontend/class-frontend.php:294 includes/frontend/class-shortcode.php:79
+msgid "You have already registered for this product. We will notify you when it becomes available."
+msgstr ""
+
+#: includes/admin/class-settings-page.php:609
+msgid "Note: The exact position may vary depending on your theme. \"Replace Add to Cart\" hides the default button and quantity field via CSS."
+msgstr ""
+
+#: includes/admin/class-stats-page.php:264
+msgid "WARNING: This will permanently delete ALL notification logs. This action cannot be undone. Continue?"
+msgstr ""
+
+#: includes/admin/class-waitlist-list-table.php:156
+msgid "ago"
+msgstr ""
+
+#: includes/admin/class-waitlist-list-table.php:180
+msgid "Send notification"
+msgstr ""
+
+#: includes/admin/class-waitlist-list-table.php:196
+msgid "Delete subscription"
+msgstr ""
+
+#: includes/admin/class-waitlist-list-table.php:256
+msgid "All Categories"
+msgstr ""
+
+#: includes/admin/class-waitlist-list-table.php:296
+msgid "Phone number or product name..."
+msgstr ""
+
+#: includes/admin/class-waitlist-page.php:72
+msgid "Search"
+msgstr ""
+
+#: includes/admin/class-waitlist-page.php:151
+msgid "Failed to delete subscription."
+msgstr ""
+
+#: includes/channels/class-sms-channel.php:198 includes/channels/class-sms-channel.php:346
+msgid "MeliPayamak username or password is not configured."
+msgstr ""
+
+#: includes/channels/class-sms-channel.php:215
+msgid "MeliPayamak Body ID is not configured."
+msgstr ""
+
+#: includes/channels/class-sms-channel.php:239
+msgid "MeliPayamak sender number is not configured."
+msgstr ""
+
+#: includes/channels/class-sms-channel.php:244
+msgid "MeliPayamak SMS template is not configured."
+msgstr ""
+
+#: includes/channels/class-sms-channel.php:353
+msgid "MeliPayamak connection successful! Credit: %s"
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:118
+msgid "Kavenegar connection successful! Remaining credit: %s"
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:124
+msgid "Failed to connect to Kavenegar."
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:159
+msgid "Unknown error from Kavenegar."
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:165
+msgid "Account is disabled."
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:167
+msgid "Invalid template name."
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:168
+msgid "Required parameters are missing."
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:169
+msgid "Invalid phone number."
+msgstr ""
+
+#: includes/sms-drivers/class-kavenegar-driver.php:171
+msgid "Template not found or not approved."
+msgstr ""
+
+#: includes/sms-drivers/class-melipayamak-driver.php:59
+msgid "SMS sent successfully via MeliPayamak."
+msgstr ""
+
+#: includes/sms-drivers/class-melipayamak-driver.php:67
+msgid "Unknown error from MeliPayamak."
+msgstr ""
+
+#: includes/sms-drivers/class-melipayamak-driver.php:112
+msgid "SMS sent successfully via MeliPayamak pattern."
+msgstr ""
+
+#: includes/sms-drivers/class-melipayamak-driver.php:120
+msgid "Failed to send SMS via MeliPayamak pattern."
+msgstr ""
+
+#: includes/sms-drivers/class-melipayamak-driver.php:164
+msgid "Failed to get credit. Check username/password."
+msgstr ""
+
+#: includes/sms-drivers/class-twilio-driver.php:80
+msgid "SMS sent successfully via Twilio."
+msgstr ""
+
+#: includes/sms-drivers/class-twilio-driver.php:86
+msgid "Failed to send SMS via Twilio."
+msgstr ""
+
+#: includes/sms-drivers/class-twilio-driver.php:124
+msgid "Twilio connection successful! Account: %1$s, Status: %2$s"
+msgstr ""
+
+#: includes/sms-drivers/class-twilio-driver.php:133
+msgid "Twilio authentication failed."
+msgstr ""
+
+#: stockpulse.php:183
+msgid "This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first."
+msgstr ""
+
+#: stockpulse.php:264
+msgid "WooCommerce is required but not active. StockPulse is currently non-functional."
+msgstr ""

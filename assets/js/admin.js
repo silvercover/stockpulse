@@ -48,6 +48,49 @@
 
         var $gateway = $('#sp-sms-gateway');
 
+        function isSecretInputReady(selector) {
+            var $input = $(selector);
+            if (!$input.length) {
+                return false;
+            }
+            if ($input.prop('disabled') && $input.attr('data-has-saved') === '1') {
+                return true;
+            }
+            return $.trim($input.val() || '') !== '';
+        }
+
+        function hasGatewayCredentials(gateway) {
+            if (gateway === 'kavenegar') {
+                return isSecretInputReady('input[name="stockpulse_kavenegar_api_key"]');
+            }
+            if (gateway === 'smsir') {
+                return isSecretInputReady('input[name="stockpulse_smsir_api_key"]');
+            }
+            if (gateway === 'melipayamak') {
+                return isSecretInputReady('input[name="stockpulse_melipayamak_username"]') &&
+                    isSecretInputReady('input[name="stockpulse_melipayamak_password"]');
+            }
+            return true;
+        }
+
+        $(document).on('click', '.sp-edit-secret-btn', function () {
+            var $btn = $(this);
+            var $wrap = $btn.closest('.sp-secret-field-wrap');
+            var $input = $wrap.find('.sp-secret-input');
+
+            $input.prop('disabled', false).val('').focus();
+            $btn.hide();
+            updateTestButtonsState();
+        });
+
+        function updateTestButtonsState() {
+            if (!$gateway.length) {
+                return;
+            }
+            var ready = hasGatewayCredentials($gateway.val());
+            $('#sp-test-connection, #sp-send-test-sms').prop('disabled', !ready);
+        }
+
         function toggleGatewaySettings() {
             var selected = $gateway.val();
 
@@ -56,10 +99,22 @@
 
             // Show selected gateway settings
             $('.sp-settings-' + selected).show();
+
+            // Clear stale test results and update button state
+            $('#sp-test-connection-result, #sp-test-sms-result')
+                .removeClass('sp-result-success sp-result-error')
+                .text('');
+            updateTestButtonsState();
         }
 
         if ($gateway.length) {
             $gateway.on('change', toggleGatewaySettings);
+            $(
+                'input[name="stockpulse_kavenegar_api_key"], ' +
+                'input[name="stockpulse_smsir_api_key"], ' +
+                'input[name="stockpulse_melipayamak_username"], ' +
+                'input[name="stockpulse_melipayamak_password"]'
+            ).on('input change', updateTestButtonsState);
             toggleGatewaySettings();
         }
 
@@ -139,6 +194,34 @@
                 return;
             }
 
+            var selectedGateway = $gateway.length ? $gateway.val() : '';
+            var requestData = {
+                action: 'stockpulse_test_connection',
+                nonce: sp_admin.nonce,
+                gateway: selectedGateway
+            };
+
+            if (selectedGateway === 'kavenegar') {
+                var $kavInput = $('input[name="stockpulse_kavenegar_api_key"]');
+                if (!$kavInput.prop('disabled') && $.trim($kavInput.val() || '') !== '') {
+                    requestData.api_key = $.trim($kavInput.val());
+                }
+            } else if (selectedGateway === 'smsir') {
+                var $smsirInput = $('input[name="stockpulse_smsir_api_key"]');
+                if (!$smsirInput.prop('disabled') && $.trim($smsirInput.val() || '') !== '') {
+                    requestData.api_key = $.trim($smsirInput.val());
+                }
+            } else if (selectedGateway === 'melipayamak') {
+                var $meliUserInput = $('input[name="stockpulse_melipayamak_username"]');
+                var $meliPassInput = $('input[name="stockpulse_melipayamak_password"]');
+                if (!$meliUserInput.prop('disabled') && $.trim($meliUserInput.val() || '') !== '') {
+                    requestData.username = $.trim($meliUserInput.val());
+                }
+                if (!$meliPassInput.prop('disabled') && $.trim($meliPassInput.val() || '') !== '') {
+                    requestData.password = $.trim($meliPassInput.val());
+                }
+            }
+
             $btn.prop('disabled', true);
             $result
                 .removeClass('sp-result-success sp-result-error')
@@ -147,10 +230,7 @@
             $.ajax({
                 url: sp_admin.ajax_url,
                 type: 'POST',
-                data: {
-                    action: 'stockpulse_test_connection',
-                    nonce: sp_admin.nonce
-                },
+                data: requestData,
                 success: function (response) {
                     if (response.success) {
                         $result.addClass('sp-result-success').text(response.data.message);
@@ -164,7 +244,7 @@
                     );
                 },
                 complete: function () {
-                    $btn.prop('disabled', false);
+                    updateTestButtonsState();
                 }
             });
         });
@@ -212,7 +292,8 @@
                 data: {
                     action: 'stockpulse_send_test_sms',
                     nonce: sp_admin.nonce,
-                    phone: phone
+                    phone: phone,
+                    gateway: $gateway.length ? $gateway.val() : ''
                 },
                 success: function (response) {
                     if (response.success) {
@@ -227,7 +308,7 @@
                     );
                 },
                 complete: function () {
-                    $btn.prop('disabled', false);
+                    updateTestButtonsState();
                 }
             });
         });
