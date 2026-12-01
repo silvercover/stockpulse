@@ -1,7 +1,7 @@
 
 <div align="center">
 
-# Auto Restock Notifier
+# Silvercover SMS Stock Alerts for WooCommerce
 
 ### WooCommerce Back-in-Stock SMS Notifier
 
@@ -25,11 +25,11 @@
 
 ## 📖 Overview
 
-**Auto Restock Notifier** is a WooCommerce extension designed to automatically notify customers via SMS when out-of-stock products become available again.
+**Silvercover SMS Stock Alerts for WooCommerce** is a WooCommerce extension designed to automatically notify customers via SMS when out-of-stock products become available again.
 
-Instead of losing potential customers due to unavailable products, Auto Restock Notifier allows visitors to join a product waitlist and receive an SMS notification as soon as the requested product is restocked.
+Instead of losing potential customers due to unavailable products, Silvercover SMS Stock Alerts for WooCommerce allows visitors to join a product waitlist and receive an SMS notification as soon as the requested product is restocked.
 
-Built with a modular architecture, Auto Restock Notifier focuses on security, scalability, extensibility, and seamless WooCommerce integration.
+Built with a modular architecture, Silvercover SMS Stock Alerts for WooCommerce focuses on security, scalability, extensibility, and seamless WooCommerce integration.
 
 ## ✨ Features
 
@@ -67,15 +67,15 @@ Additional SMS providers can be integrated through the existing SMS driver inter
 
 1. A WooCommerce product becomes unavailable.
 2. A customer enters their mobile number in the notification form.
-3. Auto Restock Notifier registers the customer's subscription.
+3. Silvercover SMS Stock Alerts for WooCommerce registers the customer's subscription.
 4. The product is restocked by the store administrator.
-5. Auto Restock Notifier detects the stock status change.
+5. Silvercover SMS Stock Alerts for WooCommerce detects the stock status change.
 6. Notification tasks are processed through the background queue.
 7. Customers receive an SMS informing them that the product is available again.
 
 ## 🔐 Security
 
-Auto Restock Notifier v1.0.2 introduces several security and reliability improvements:
+Silvercover SMS Stock Alerts for WooCommerce v1.0.2 introduces several security and reliability improvements:
 
 - IDOR vulnerability mitigation
 - User ID-based subscription ownership verification
@@ -99,7 +99,7 @@ Exactly-once SMS delivery cannot be guaranteed without provider-level idempotenc
 
 ## 🚀 Performance
 
-Auto Restock Notifier uses bounded background processing to reduce server resource consumption.
+Silvercover SMS Stock Alerts for WooCommerce uses bounded background processing to reduce server resource consumption.
 
 - Action Scheduler integration
 - WP-Cron fallback
@@ -130,21 +130,21 @@ Database support for generated columns and unique indexes is required for the v1
 1. Download the plugin ZIP file.
 2. Log in to your WordPress dashboard.
 3. Navigate to **Plugins → Add New → Upload Plugin**.
-4. Upload the Auto Restock Notifier ZIP file.
+4. Upload the Silvercover SMS Stock Alerts for WooCommerce ZIP file.
 5. Install and activate the plugin.
-6. Navigate to **Auto Restock Notifier → Settings**.
+6. Navigate to **Silvercover SMS Stock Alerts for WooCommerce → Settings**.
 7. Configure your preferred SMS gateway.
 8. Test your SMS configuration.
 
 ### Method 2: Manual Installation
 
 1. Download and extract the repository.
-2. Rename the plugin directory to `auto-restock-notifier`.
+2. Rename the plugin directory to `silvercover-sms-stock`.
 3. Upload it to:
 
-       /wp-content/plugins/auto-restock-notifier/
+       /wp-content/plugins/silvercover-sms-stock/
 
-4. Activate Auto Restock Notifier from the WordPress Plugins page.
+4. Activate Silvercover SMS Stock Alerts for WooCommerce from the WordPress Plugins page.
 5. Configure the plugin settings.
 
 ## 🧩 Shortcodes
@@ -152,13 +152,13 @@ Database support for generated columns and unique indexes is required for the v1
 Display the notification form for a specific product:
 
 ```text
-[auto_restock_notifier_form product_id="123"]
+[silvercover_sms_stock_form product_id="123"]
 ```
 
 Display the notification form for a specific product variation:
 
 ```text
-[auto_restock_notifier_form product_id="123" variation_id="456"]
+[silvercover_sms_stock_form product_id="123" variation_id="456"]
 ```
 
 Replace the example IDs with valid WooCommerce product and variation IDs.
@@ -167,12 +167,12 @@ Replace the example IDs with valid WooCommerce product and variation IDs.
 
 SMS gateway credentials are encrypted using AES-256-GCM.
 
-By default, Auto Restock Notifier derives its encryption key from WordPress security salts.
+By default, Silvercover SMS Stock Alerts for WooCommerce derives its encryption key from WordPress security salts.
 
 An optional dedicated encryption secret can be defined in `wp-config.php`:
 
 ```php
-define('AUTO_RESTOCK_NOTIFIER_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
+define('SILVERCOVER_SMS_STOCK_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 ```
 
 Use a securely generated, high-entropy secret.
@@ -188,7 +188,7 @@ Use a securely generated, high-entropy secret.
 ## 🏗️ Project Structure
 
 ```text
-auto-restock-notifier/
+silvercover-sms-stock/
 ├── assets/
 │   ├── css/
 │   └── js/
@@ -208,7 +208,7 @@ auto-restock-notifier/
 ├── languages/
 ├── templates/
 ├── autoload.php
-├── auto-restock-notifier.php
+├── silvercover-sms-stock.php
 ├── uninstall.php
 ├── SECURITY-UPDATE.txt
 ├── readme.txt
@@ -219,20 +219,20 @@ auto-restock-notifier/
 
 ### v1.0.4 — Notification Logs, SMS Settings UX & Manual Notify Fixes
 
-- Added a **Notification Logs** admin page (`auto-restock-notifier-logs`) with status filter, date range filter, search, pagination, and Jalali (`wp_date`) date formatting.
+- Added a **Notification Logs** admin page (`silvercover-sms-stock-logs`) with status filter, date range filter, search, pagination, and Jalali (`wp_date`) date formatting.
 - Fixed SMS gateway **Test Connection** and **Send Test SMS** to target the selected gateway in the dropdown and disable test buttons when credentials are missing.
 - Masked saved SMS API keys and passwords with an **Edit** button to safely unlock and replace them.
 - Added active waitlist count inside the product edit `submitdiv` box linking directly to that product's active waitlist (`product_id` filter).
 - Fixed manual single and bulk **Notify** actions on the Waitlist page so notifications and failure logs are recorded properly.
-- Updated `auto-restock-notifier.pot` and Persian translation (`auto-restock-notifier-fa_IR.po` / `.mo`).
+- Updated `silvercover-sms-stock.pot` and Persian translation (`silvercover-sms-stock-fa_IR.po` / `.mo`).
 
 ### v1.0.3 — Performance, UX & Endpoint Fixes
 
 - Restricted frontend CSS/JS and inline styles to out-of-stock products (or variable products with out-of-stock variations) and active shortcodes, preserving full compatibility with page caching plugins.
 - Added client-side cookie subscription sync for simple products on cached pages.
-- Added ascending/descending sorting for **Total Requests** and **Active Waiting** columns on the Statistics page (`auto-restock-notifier-stats`).
+- Added ascending/descending sorting for **Total Requests** and **Active Waiting** columns on the Statistics page (`silvercover-sms-stock-stats`).
 - Automatically prefilled the phone input for logged-in users from `billing_phone`, `shipping_phone`, `mobile`, `phone`, `digits_phone_no`, phone-formatted `user_login`, or previous subscriptions.
-- Fixed the 404 Not Found error on `/my-account/auto-restock-notifier-waitlist/` by registering the WooCommerce query var and flushing rewrite rules on activation/update.
+- Fixed the 404 Not Found error on `/my-account/silvercover-sms-stock-waitlist/` by registering the WooCommerce query var and flushing rewrite rules on activation/update.
 
 ### v1.0.2 — Security & Performance Update
 
@@ -316,7 +316,7 @@ Avoid publicly disclosing vulnerabilities or sensitive customer data before a fi
 
 ## 📄 License
 
-Auto Restock Notifier is released under the GNU General Public License v2.0 or later.
+Silvercover SMS Stock Alerts for WooCommerce is released under the GNU General Public License v2.0 or later.
 
 See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more information.
 
@@ -326,7 +326,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 
 <div dir="rtl">
 
-# استاک پالس | Auto Restock Notifier
+# Silvercover SMS Stock Alerts for WooCommerce
 
 ### افزونه اطلاع‌رسانی پیامکی موجود شدن محصولات ووکامرس
 
@@ -334,7 +334,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 
 ## 📖 معرفی افزونه
 
-استاک پالس (Auto Restock Notifier) افزونه‌ای برای فروشگاه‌های اینترنتی مبتنی بر وردپرس و ووکامرس است که امکان اطلاع‌رسانی خودکار به مشتریان هنگام موجود شدن مجدد محصولات را فراهم می‌کند.
+Silvercover SMS Stock Alerts for WooCommerce افزونه‌ای برای فروشگاه‌های اینترنتی مبتنی بر وردپرس و ووکامرس است که امکان اطلاع‌رسانی خودکار به مشتریان هنگام موجود شدن مجدد محصولات را فراهم می‌کند.
 
 کاربران می‌توانند شماره موبایل خود را در صفحه محصولات ناموجود ثبت کنند تا به محض موجود شدن مجدد محصول، پیامک اطلاع‌رسانی دریافت کنند.
 
@@ -452,7 +452,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 4. گزینه بارگذاری افزونه را انتخاب کنید.
 5. فایل ZIP را بارگذاری و نصب کنید.
 6. افزونه را فعال کنید.
-7. وارد بخش تنظیمات Auto Restock Notifier شوید.
+7. وارد بخش تنظیمات Silvercover SMS Stock Alerts for WooCommerce شوید.
 8. پنل پیامکی موردنظر خود را تنظیم کنید.
 9. عملکرد ارسال پیامک را آزمایش کنید.
 
@@ -463,7 +463,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 </div>
 
 ```text
-/wp-content/plugins/auto-restock-notifier/
+/wp-content/plugins/silvercover-sms-stock/
 ```
 
 <div dir="rtl">
@@ -477,7 +477,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 </div>
 
 ```text
-[auto_restock_notifier_form product_id="123"]
+[silvercover_sms_stock_form product_id="123"]
 ```
 
 <div dir="rtl">
@@ -487,7 +487,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 </div>
 
 ```text
-[auto_restock_notifier_form product_id="123" variation_id="456"]
+[silvercover_sms_stock_form product_id="123" variation_id="456"]
 ```
 
 <div dir="rtl">
@@ -505,7 +505,7 @@ See the [GPL License](https://www.gnu.org/licenses/gpl-2.0.html) for more inform
 </div>
 
 ```php
-define('AUTO_RESTOCK_NOTIFIER_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
+define('SILVERCOVER_SMS_STOCK_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 ```
 
 <div dir="rtl">
@@ -524,12 +524,12 @@ define('AUTO_RESTOCK_NOTIFIER_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 
 ### نسخه 1.0.4 — صفحه گزارش ارسال، بهبود تنظیمات پیامک و رفع خطای اطلاع‌رسانی دستی
 
-- افزودن صفحه **گزارش ارسال (`auto-restock-notifier-logs`)** با فیلتر وضعیت، بازه تاریخی، جستجو، صفحه‌بندی و پشتیبانی از تاریخ شمسی (`wp_date`).
+- افزودن صفحه **گزارش ارسال (`silvercover-sms-stock-logs`)** با فیلتر وضعیت، بازه تاریخی، جستجو، صفحه‌بندی و پشتیبانی از تاریخ شمسی (`wp_date`).
 - اصلاح تست اتصال و ارسال پیامک تست برای اجرا روی درگاه انتخاب‌شده در لیست و غیرفعال شدن دکمه‌های تست در نبود اطلاعات.
 - نمایش امن کلیدهای API و رمز عبور ذخیره‌شده به‌صورت ستاره‌دار و غیرفعال همراه با دکمه **ویرایش**.
 - نمایش تعداد **منتظران اعلام موجودی** در باکس انتشار صفحه ویرایش محصول با لینک مستقیم به لیست انتظار همان محصول (`product_id`).
 - رفع خطای ارسال اعلان دستی تکی و گروهی در صفحه لیست انتظار و ثبت کامل لاگ ارسال.
-- به‌روزرسانی فایل‌های ترجمه `auto-restock-notifier.pot` و `auto-restock-notifier-fa_IR.po` / `.mo`.
+- به‌روزرسانی فایل‌های ترجمه `silvercover-sms-stock.pot` و `silvercover-sms-stock-fa_IR.po` / `.mo`.
 
 ### نسخه 1.0.3 — بهینه‌سازی عملکرد، تجربه کاربری و رفع خطای برگه لیست انتظار
 
@@ -537,7 +537,7 @@ define('AUTO_RESTOCK_NOTIFIER_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 - همگام‌سازی وضعیت اشتراک کاربران مهمان از روی کوکی در صفحات کش‌شده برای محصولات ساده.
 - افزودن قابلیت مرتب‌سازی صعودی و نزولی ستون‌های **تعداد کل درخواست‌ها** و **انتظار فعال** در جدول پرتقاضاترین محصولات صفحه آمار.
 - پر شدن خودکار شماره موبایل کاربران لاگین‌شده در فیلد فرم (از متاهای شماره موبایل، نام کاربری با فرمت موبایل یا آخرین اشتراک ثبت‌شده).
-- رفع خطای ۴۰۴ برگه `my-account/auto-restock-notifier-waitlist/` با ثبت متغیر کوئری ووکامرس و به‌روزرسانی خودکار قوانین بازنویسی (Rewrite Rules).
+- رفع خطای ۴۰۴ برگه `my-account/silvercover-sms-stock-waitlist/` با ثبت متغیر کوئری ووکامرس و به‌روزرسانی خودکار قوانین بازنویسی (Rewrite Rules).
 
 ### نسخه 1.0.2 — به‌روزرسانی امنیت و عملکرد
 
@@ -637,7 +637,7 @@ define('AUTO_RESTOCK_NOTIFIER_SECRET_KEY', 'YOUR_UNIQUE_RANDOM_SECRET');
 
 ---
 
-**Auto Restock Notifier — Turn Stock Availability Into Sales.**
+**Silvercover SMS Stock Alerts for WooCommerce — Turn Stock Availability Into Sales.**
 
 Made for WordPress & WooCommerce
 

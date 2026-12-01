@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier\Frontend;
+namespace SilvercoverSmsStock\Frontend;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -11,18 +11,18 @@ class Shortcode
 
     public function init(): void
     {
-        add_shortcode('auto_restock_notifier_form', [$this, 'render']);
+        add_shortcode('silvercover_sms_stock_form', [$this, 'render']);
     }
 
     /**
-     * [auto_restock_notifier_form product_id="123" variation_id="456"]
+     * [silvercover_sms_stock_form product_id="123" variation_id="456"]
      */
     public function render($atts): string
     {
         $atts = shortcode_atts(array(
             'product_id'   => 0,
             'variation_id' => 0,
-        ), $atts, 'auto_restock_notifier_form');
+        ), $atts, 'silvercover_sms_stock_form');
 
         $product_id   = absint($atts['product_id']);
         $variation_id = absint($atts['variation_id']);
@@ -37,11 +37,11 @@ class Shortcode
             return '';
         }
 
-        if (get_option('auto_restock_notifier_enabled', 'yes') !== 'yes') {
+        if (get_option('silvercover_sms_stock_enabled', 'yes') !== 'yes') {
             return '';
         }
 
-        if (get_post_meta($product_id, '_auto_restock_notifier_disabled', true) === 'yes') {
+        if (get_post_meta($product_id, '_silvercover_sms_stock_disabled', true) === 'yes') {
             return '';
         }
 
@@ -61,29 +61,29 @@ class Shortcode
             $phone = Frontend::get_user_default_phone(get_current_user_id());
         }
 
-        $heading_text = get_option('auto_restock_notifier_heading_text', '');
-        $desc_text    = get_option('auto_restock_notifier_description_text', '');
-        $button_text  = get_option('auto_restock_notifier_button_text', '');
-        $already_text = get_option('auto_restock_notifier_already_subscribed_text', '');
+        $heading_text = get_option('silvercover_sms_stock_heading_text', '');
+        $desc_text    = get_option('silvercover_sms_stock_description_text', '');
+        $button_text  = get_option('silvercover_sms_stock_button_text', '');
+        $already_text = get_option('silvercover_sms_stock_already_subscribed_text', '');
 
         if (empty($heading_text)) {
-            $heading_text = __('Notify Me When Available', 'auto-restock-notifier');
+            $heading_text = __('Notify Me When Available', 'silvercover-sms-stock');
         }
         if (empty($desc_text)) {
-            $desc_text = __('This product is currently out of stock. Enter your phone number to be notified when it becomes available.', 'auto-restock-notifier');
+            $desc_text = __('This product is currently out of stock. Enter your phone number to be notified when it becomes available.', 'silvercover-sms-stock');
         }
         if (empty($button_text)) {
-            $button_text = __('Notify Me When Available', 'auto-restock-notifier');
+            $button_text = __('Notify Me When Available', 'silvercover-sms-stock');
         }
         if (empty($already_text)) {
-            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'auto-restock-notifier');
+            $already_text = __('You have already registered for this product. We will notify you when it becomes available.', 'silvercover-sms-stock');
         }
 
         $is_variable      = $product->is_type('variable');
         $is_subscribed    = false;
-        $unsubscribe_text = __('Cancel Subscription', 'auto-restock-notifier');
+        $unsubscribe_text = __('Cancel Subscription', 'silvercover-sms-stock');
 
-        $manager      = new \AutoRestockNotifier\SubscriptionManager();
+        $manager      = new \SilvercoverSmsStock\SubscriptionManager();
         $subscription = $manager->has_active_subscription($product_id, $variation_id);
 
         if (! $is_variable && $subscription['subscribed']) {
@@ -94,7 +94,7 @@ class Shortcode
 
         ob_start();
 
-        \AutoRestockNotifier\TemplateLoader::load('notify-form.php', array(
+        \SilvercoverSmsStock\TemplateLoader::load('notify-form.php', array(
             'product_id'       => $product_id,
             'variation_id'     => $variation_id,
             'is_variable'      => $is_variable,

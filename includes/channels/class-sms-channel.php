@@ -1,8 +1,8 @@
 <?php
 
-namespace AutoRestockNotifier\Channels;
+namespace SilvercoverSmsStock\Channels;
 
-use AutoRestockNotifier\Interfaces\NotificationChannelInterface;
+use SilvercoverSmsStock\Interfaces\NotificationChannelInterface;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -14,13 +14,13 @@ class SmsChannel implements NotificationChannelInterface
     public function send(string $phone, array $variables = array(), string $gateway = ''): array
     {
         if ($gateway === '') {
-            $gateway = get_option('auto_restock_notifier_sms_gateway', 'kavenegar');
+            $gateway = get_option('silvercover_sms_stock_sms_gateway', 'kavenegar');
         }
 
         if (empty($phone)) {
             return array(
                 'success' => false,
-                'message' => __('Phone number is empty.', 'auto-restock-notifier'),
+                'message' => __('Phone number is empty.', 'silvercover-sms-stock'),
             );
         }
 
@@ -42,9 +42,9 @@ class SmsChannel implements NotificationChannelInterface
                     return $this->send_via_vonage($phone, $variables);
 
                 default:
-                    return apply_filters('auto_restock_notifier_send_sms_custom_gateway', array(
+                    return apply_filters('silvercover_sms_stock_send_sms_custom_gateway', array(
                         'success' => false,
-                        'message' => __('Unknown SMS gateway.', 'auto-restock-notifier'),
+                        'message' => __('Unknown SMS gateway.', 'silvercover-sms-stock'),
                     ), $gateway, $phone, $variables);
             }
         } catch (\Exception $e) {
@@ -61,18 +61,18 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_kavenegar(string $phone, array $variables): array
     {
-        $api_key   = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_kavenegar_api_key');
-        $sender    = get_option('auto_restock_notifier_kavenegar_sender', '');
-        $send_mode = get_option('auto_restock_notifier_kavenegar_send_mode', 'pattern');
+        $api_key   = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_kavenegar_api_key');
+        $sender    = get_option('silvercover_sms_stock_kavenegar_sender', '');
+        $send_mode = get_option('silvercover_sms_stock_kavenegar_send_mode', 'pattern');
 
         if (empty($api_key)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar API key is not configured.', 'auto-restock-notifier'),
+                'message' => __('Kavenegar API key is not configured.', 'silvercover-sms-stock'),
             );
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\KavenegarDriver($api_key);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\KavenegarDriver($api_key);
 
         if ($send_mode === 'pattern') {
             return $this->kavenegar_send_pattern($driver, $phone, $variables);
@@ -83,12 +83,12 @@ class SmsChannel implements NotificationChannelInterface
 
     private function kavenegar_send_pattern($driver, string $phone, array $variables): array
     {
-        $pattern_name = get_option('auto_restock_notifier_kavenegar_pattern_name', '');
+        $pattern_name = get_option('silvercover_sms_stock_kavenegar_pattern_name', '');
 
         if (empty($pattern_name)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar pattern name is not configured.', 'auto-restock-notifier'),
+                'message' => __('Kavenegar pattern name is not configured.', 'silvercover-sms-stock'),
             );
         }
 
@@ -114,15 +114,15 @@ class SmsChannel implements NotificationChannelInterface
         if (empty($sender)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar sender number is not configured.', 'auto-restock-notifier'),
+                'message' => __('Kavenegar sender number is not configured.', 'silvercover-sms-stock'),
             );
         }
 
-        $message = $this->build_message(get_option('auto_restock_notifier_kavenegar_template', ''), $variables);
+        $message = $this->build_message(get_option('silvercover_sms_stock_kavenegar_template', ''), $variables);
         if ($message === null) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar SMS template is not configured.', 'auto-restock-notifier'),
+                'message' => __('Kavenegar SMS template is not configured.', 'silvercover-sms-stock'),
             );
         }
 
@@ -135,15 +135,15 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_smsir(string $phone, array $variables): array
     {
-        $api_key   = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_smsir_api_key');
-        $sender    = get_option('auto_restock_notifier_smsir_sender', '');
-        $send_mode = get_option('auto_restock_notifier_smsir_send_mode', 'pattern');
+        $api_key   = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_smsir_api_key');
+        $sender    = get_option('silvercover_sms_stock_smsir_sender', '');
+        $send_mode = get_option('silvercover_sms_stock_smsir_send_mode', 'pattern');
 
         if (empty($api_key)) {
-            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\SmsirDriver($api_key);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\SmsirDriver($api_key);
 
         if ($send_mode === 'pattern') {
             return $this->smsir_send_pattern($driver, $phone, $variables);
@@ -154,13 +154,13 @@ class SmsChannel implements NotificationChannelInterface
 
     private function smsir_send_pattern($driver, string $phone, array $variables): array
     {
-        $template_id = get_option('auto_restock_notifier_smsir_template_id', '');
+        $template_id = get_option('silvercover_sms_stock_smsir_template_id', '');
 
         if (empty($template_id)) {
-            return array('success' => false, 'message' => __('SMS.ir template ID is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('SMS.ir template ID is not configured.', 'silvercover-sms-stock'));
         }
 
-        $params = apply_filters('auto_restock_notifier_smsir_parameter_mapping', array(
+        $params = apply_filters('silvercover_sms_stock_smsir_parameter_mapping', array(
             'PRODUCTNAME'   => $variables['product_name'] ?? '',
             'PRODUCTPRICE'  => $variables['product_price'] ?? '',
             'PRODUCTURL'    => $variables['product_url'] ?? '',
@@ -178,12 +178,12 @@ class SmsChannel implements NotificationChannelInterface
     private function smsir_send_plain($driver, string $phone, array $variables, string $sender): array
     {
         if (empty($sender)) {
-            return array('success' => false, 'message' => __('SMS.ir sender number is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('SMS.ir sender number is not configured.', 'silvercover-sms-stock'));
         }
 
-        $message = $this->build_message(get_option('auto_restock_notifier_smsir_template', ''), $variables);
+        $message = $this->build_message(get_option('silvercover_sms_stock_smsir_template', ''), $variables);
         if ($message === null) {
-            return array('success' => false, 'message' => __('SMS.ir SMS template is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('SMS.ir SMS template is not configured.', 'silvercover-sms-stock'));
         }
 
         return $driver->send($sender, $phone, $message);
@@ -195,16 +195,16 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_melipayamak(string $phone, array $variables): array
     {
-        $username  = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_username');
-        $password  = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_password');
-        $sender    = get_option('auto_restock_notifier_melipayamak_sender', '');
-        $send_mode = get_option('auto_restock_notifier_melipayamak_send_mode', 'pattern');
+        $username  = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_melipayamak_username');
+        $password  = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_melipayamak_password');
+        $sender    = get_option('silvercover_sms_stock_melipayamak_sender', '');
+        $send_mode = get_option('silvercover_sms_stock_melipayamak_send_mode', 'pattern');
 
         if (empty($username) || empty($password)) {
-            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\MelipayamakDriver($username, $password);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\MelipayamakDriver($username, $password);
 
         if ($send_mode === 'pattern') {
             return $this->melipayamak_send_pattern($driver, $phone, $variables);
@@ -215,15 +215,15 @@ class SmsChannel implements NotificationChannelInterface
 
     private function melipayamak_send_pattern($driver, string $phone, array $variables): array
     {
-        $body_id = get_option('auto_restock_notifier_melipayamak_body_id', '');
+        $body_id = get_option('silvercover_sms_stock_melipayamak_body_id', '');
 
         if (empty($body_id)) {
-            return array('success' => false, 'message' => __('MeliPayamak Body ID is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('MeliPayamak Body ID is not configured.', 'silvercover-sms-stock'));
         }
 
         // MeliPayamak uses ordered semicolon-separated parameters
         // Default order: customer_name; product_name; product_price; product_url; variation_name
-        $param_order = apply_filters('auto_restock_notifier_melipayamak_parameter_order', array(
+        $param_order = apply_filters('silvercover_sms_stock_melipayamak_parameter_order', array(
             'customer_name',
             'product_name',
             'product_price',
@@ -242,12 +242,12 @@ class SmsChannel implements NotificationChannelInterface
     private function melipayamak_send_plain($driver, string $phone, array $variables, string $sender): array
     {
         if (empty($sender)) {
-            return array('success' => false, 'message' => __('MeliPayamak sender number is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('MeliPayamak sender number is not configured.', 'silvercover-sms-stock'));
         }
 
-        $message = $this->build_message(get_option('auto_restock_notifier_melipayamak_template', ''), $variables);
+        $message = $this->build_message(get_option('silvercover_sms_stock_melipayamak_template', ''), $variables);
         if ($message === null) {
-            return array('success' => false, 'message' => __('MeliPayamak SMS template is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('MeliPayamak SMS template is not configured.', 'silvercover-sms-stock'));
         }
 
         return $driver->send($sender, $phone, $message);
@@ -259,24 +259,24 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_twilio(string $phone, array $variables): array
     {
-        $account_sid = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_account_sid');
-        $auth_token  = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_auth_token');
-        $sender      = get_option('auto_restock_notifier_twilio_sender', '');
+        $account_sid = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_twilio_account_sid');
+        $auth_token  = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_twilio_auth_token');
+        $sender      = get_option('silvercover_sms_stock_twilio_sender', '');
 
         if (empty($account_sid) || empty($auth_token)) {
-            return array('success' => false, 'message' => __('Twilio Account SID or Auth Token is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Twilio Account SID or Auth Token is not configured.', 'silvercover-sms-stock'));
         }
 
         if (empty($sender)) {
-            return array('success' => false, 'message' => __('Twilio sender number or Messaging Service SID is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Twilio sender number or Messaging Service SID is not configured.', 'silvercover-sms-stock'));
         }
 
-        $message = $this->build_message(get_option('auto_restock_notifier_twilio_template', ''), $variables);
+        $message = $this->build_message(get_option('silvercover_sms_stock_twilio_template', ''), $variables);
         if ($message === null) {
-            return array('success' => false, 'message' => __('Twilio SMS template is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Twilio SMS template is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\TwilioDriver($account_sid, $auth_token);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\TwilioDriver($account_sid, $auth_token);
 
         return $driver->send($sender, $phone, $message);
     }
@@ -287,24 +287,24 @@ class SmsChannel implements NotificationChannelInterface
 
     private function send_via_vonage(string $phone, array $variables): array
     {
-        $api_key    = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_key');
-        $api_secret = \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_secret');
-        $sender     = get_option('auto_restock_notifier_vonage_sender', '');
+        $api_key    = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_vonage_api_key');
+        $api_secret = \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_vonage_api_secret');
+        $sender     = get_option('silvercover_sms_stock_vonage_sender', '');
 
         if (empty($api_key) || empty($api_secret)) {
-            return array('success' => false, 'message' => __('Vonage API Key or API Secret is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Vonage API Key or API Secret is not configured.', 'silvercover-sms-stock'));
         }
 
         if (empty($sender)) {
-            return array('success' => false, 'message' => __('Vonage sender ID or number is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Vonage sender ID or number is not configured.', 'silvercover-sms-stock'));
         }
 
-        $message = $this->build_message(get_option('auto_restock_notifier_vonage_template', ''), $variables);
+        $message = $this->build_message(get_option('silvercover_sms_stock_vonage_template', ''), $variables);
         if ($message === null) {
-            return array('success' => false, 'message' => __('Vonage SMS template is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Vonage SMS template is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\VonageDriver($api_key, $api_secret);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\VonageDriver($api_key, $api_secret);
 
         return $driver->send($sender, $phone, $message);
     }
@@ -328,7 +328,7 @@ class SmsChannel implements NotificationChannelInterface
             '{phone}'          => $variables['phone'] ?? '',
         );
 
-        $replacements = apply_filters('auto_restock_notifier_sms_template_replacements', $replacements, $variables);
+        $replacements = apply_filters('silvercover_sms_stock_sms_template_replacements', $replacements, $variables);
 
         return str_replace(array_keys($replacements), array_values($replacements), $template);
     }
@@ -340,7 +340,7 @@ class SmsChannel implements NotificationChannelInterface
     public function test_connection(string $gateway = '', array $credentials = array()): array
     {
         if ($gateway === '') {
-            $gateway = get_option('auto_restock_notifier_sms_gateway', 'kavenegar');
+            $gateway = get_option('silvercover_sms_stock_sms_gateway', 'kavenegar');
         }
 
         try {
@@ -356,7 +356,7 @@ class SmsChannel implements NotificationChannelInterface
                 case 'vonage':
                     return $this->test_vonage($credentials);
                 default:
-                    return array('success' => false, 'message' => __('Unknown gateway.', 'auto-restock-notifier'));
+                    return array('success' => false, 'message' => __('Unknown gateway.', 'silvercover-sms-stock'));
             }
         } catch (\Exception $e) {
             return array('success' => false, 'message' => $e->getMessage());
@@ -367,16 +367,16 @@ class SmsChannel implements NotificationChannelInterface
     {
         $api_key = array_key_exists('api_key', $credentials)
             ? $credentials['api_key']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_kavenegar_api_key');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_kavenegar_api_key');
 
         if (empty($api_key)) {
             return array(
                 'success' => false,
-                'message' => __('Kavenegar API key is not configured.', 'auto-restock-notifier'),
+                'message' => __('Kavenegar API key is not configured.', 'silvercover-sms-stock'),
             );
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\KavenegarDriver($api_key);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\KavenegarDriver($api_key);
 
         return $driver->get_account_info();
     }
@@ -385,13 +385,13 @@ class SmsChannel implements NotificationChannelInterface
     {
         $api_key = array_key_exists('api_key', $credentials)
             ? $credentials['api_key']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_smsir_api_key');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_smsir_api_key');
 
         if (empty($api_key)) {
-            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('SMS.ir API key is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\SmsirDriver($api_key);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\SmsirDriver($api_key);
         $result = $driver->get_credit();
 
         return $result['success']
@@ -399,7 +399,7 @@ class SmsChannel implements NotificationChannelInterface
                 'success' => true,
                 'message' => sprintf(
                     /* translators: %s: remaining SMS credit */
-                    __('SMS.ir connection successful! Credit: %s', 'auto-restock-notifier'),
+                    __('SMS.ir connection successful! Credit: %s', 'silvercover-sms-stock'),
                     number_format_i18n($result['credit'])
                 ),
             )
@@ -410,16 +410,16 @@ class SmsChannel implements NotificationChannelInterface
     {
         $username = array_key_exists('username', $credentials)
             ? $credentials['username']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_username');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_melipayamak_username');
         $password = array_key_exists('password', $credentials)
             ? $credentials['password']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_melipayamak_password');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_melipayamak_password');
 
         if (empty($username) || empty($password)) {
-            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('MeliPayamak username or password is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\MelipayamakDriver($username, $password);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\MelipayamakDriver($username, $password);
         $result = $driver->get_credit();
 
         return $result['success']
@@ -427,7 +427,7 @@ class SmsChannel implements NotificationChannelInterface
                 'success' => true,
                 'message' => sprintf(
                     /* translators: %s: remaining SMS credit */
-                    __('MeliPayamak connection successful! Credit: %s', 'auto-restock-notifier'),
+                    __('MeliPayamak connection successful! Credit: %s', 'silvercover-sms-stock'),
                     number_format_i18n($result['credit'])
                 ),
             )
@@ -438,16 +438,16 @@ class SmsChannel implements NotificationChannelInterface
     {
         $account_sid = array_key_exists('account_sid', $credentials)
             ? $credentials['account_sid']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_account_sid');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_twilio_account_sid');
         $auth_token = array_key_exists('auth_token', $credentials)
             ? $credentials['auth_token']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_twilio_auth_token');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_twilio_auth_token');
 
         if (empty($account_sid) || empty($auth_token)) {
-            return array('success' => false, 'message' => __('Twilio Account SID or Auth Token is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Twilio Account SID or Auth Token is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\TwilioDriver($account_sid, $auth_token);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\TwilioDriver($account_sid, $auth_token);
 
         return $driver->get_account_info();
     }
@@ -456,16 +456,16 @@ class SmsChannel implements NotificationChannelInterface
     {
         $api_key = array_key_exists('api_key', $credentials)
             ? $credentials['api_key']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_key');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_vonage_api_key');
         $api_secret = array_key_exists('api_secret', $credentials)
             ? $credentials['api_secret']
-            : \AutoRestockNotifier\Secrets::get('auto_restock_notifier_vonage_api_secret');
+            : \SilvercoverSmsStock\Secrets::get('silvercover_sms_stock_vonage_api_secret');
 
         if (empty($api_key) || empty($api_secret)) {
-            return array('success' => false, 'message' => __('Vonage API Key or API Secret is not configured.', 'auto-restock-notifier'));
+            return array('success' => false, 'message' => __('Vonage API Key or API Secret is not configured.', 'silvercover-sms-stock'));
         }
 
-        $driver = new \AutoRestockNotifier\SmsDrivers\VonageDriver($api_key, $api_secret);
+        $driver = new \SilvercoverSmsStock\SmsDrivers\VonageDriver($api_key, $api_secret);
 
         return $driver->get_account_balance();
     }
@@ -473,11 +473,11 @@ class SmsChannel implements NotificationChannelInterface
     public function send_test(string $phone, string $gateway = ''): array
     {
         return $this->send($phone, array(
-            'customer_name'  => __('Test Customer', 'auto-restock-notifier'),
-            'product_name'   => __('Test Product', 'auto-restock-notifier'),
+            'customer_name'  => __('Test Customer', 'silvercover-sms-stock'),
+            'product_name'   => __('Test Product', 'silvercover-sms-stock'),
             'product_price'  => '100,000 تومان',
             'product_url'    => home_url('/test-product/'),
-            'variation_name' => __('Red - XL', 'auto-restock-notifier'),
+            'variation_name' => __('Red - XL', 'silvercover-sms-stock'),
             'phone'          => $phone,
         ), $gateway);
     }

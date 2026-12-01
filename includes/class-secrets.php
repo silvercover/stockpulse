@@ -1,22 +1,22 @@
 <?php
-namespace AutoRestockNotifier;
+namespace SilvercoverSmsStock;
 if (!defined('ABSPATH')) { exit; }
 // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery
 class Secrets {
     private const PREFIX = 'spenc:v1:';
     private const KEYS = array(
-        'auto_restock_notifier_kavenegar_api_key',
-        'auto_restock_notifier_smsir_api_key',
-        'auto_restock_notifier_melipayamak_username',
-        'auto_restock_notifier_melipayamak_password',
-        'auto_restock_notifier_twilio_account_sid',
-        'auto_restock_notifier_twilio_auth_token',
-        'auto_restock_notifier_vonage_api_key',
-        'auto_restock_notifier_vonage_api_secret',
+        'silvercover_sms_stock_kavenegar_api_key',
+        'silvercover_sms_stock_smsir_api_key',
+        'silvercover_sms_stock_melipayamak_username',
+        'silvercover_sms_stock_melipayamak_password',
+        'silvercover_sms_stock_twilio_account_sid',
+        'silvercover_sms_stock_twilio_auth_token',
+        'silvercover_sms_stock_vonage_api_key',
+        'silvercover_sms_stock_vonage_api_secret',
     );
     public static function sensitive(string $name): bool { return in_array($name,self::KEYS,true); }
     private static function key(): string {
-        return hash('sha256', defined('AUTO_RESTOCK_NOTIFIER_SECRET_KEY') ? AUTO_RESTOCK_NOTIFIER_SECRET_KEY : wp_salt('auth') . wp_salt('secure_auth'), true);
+        return hash('sha256', defined('SILVERCOVER_SMS_STOCK_SECRET_KEY') ? SILVERCOVER_SMS_STOCK_SECRET_KEY : wp_salt('auth') . wp_salt('secure_auth'), true);
     }
     public static function get(string $name): string {
         $raw = (string) get_option($name,'');

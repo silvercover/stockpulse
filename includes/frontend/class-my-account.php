@@ -1,9 +1,9 @@
 <?php
 
-namespace AutoRestockNotifier\Frontend;
+namespace SilvercoverSmsStock\Frontend;
 
-use AutoRestockNotifier\Database;
-use AutoRestockNotifier\SubscriptionManager;
+use SilvercoverSmsStock\Database;
+use SilvercoverSmsStock\SubscriptionManager;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -17,20 +17,20 @@ class MyAccount {
         add_filter( 'woocommerce_account_menu_items', array( $this, 'add_menu_item' ) );
         add_filter( 'woocommerce_get_query_vars', array( $this, 'add_query_vars' ) );
         add_action( 'init', array( $this, 'register_endpoint' ) );
-        add_action( 'woocommerce_account_auto-restock-notifier-waitlist_endpoint', array( $this, 'render_content' ) );
+        add_action( 'woocommerce_account_silvercover-sms-stock-waitlist_endpoint', array( $this, 'render_content' ) );
     }
 
     public function add_query_vars( array $vars ): array {
-        $vars['auto-restock-notifier-waitlist'] = 'auto-restock-notifier-waitlist';
+        $vars['silvercover-sms-stock-waitlist'] = 'silvercover-sms-stock-waitlist';
         return $vars;
     }
 
     public function register_endpoint(): void {
-        add_rewrite_endpoint( 'auto-restock-notifier-waitlist', EP_ROOT | EP_PAGES );
+        add_rewrite_endpoint( 'silvercover-sms-stock-waitlist', EP_ROOT | EP_PAGES );
 
-        if ( get_option( 'auto_restock_notifier_rewrite_rules_flushed' ) !== '1' ) {
+        if ( get_option( 'silvercover_sms_stock_rewrite_rules_flushed' ) !== '1' ) {
             flush_rewrite_rules( false );
-            update_option( 'auto_restock_notifier_rewrite_rules_flushed', '1' );
+            update_option( 'silvercover_sms_stock_rewrite_rules_flushed', '1' );
         }
     }
 
@@ -41,7 +41,7 @@ class MyAccount {
             unset( $items['customer-logout'] );
         }
 
-        $items['auto-restock-notifier-waitlist'] = __( 'My Waitlist', 'auto-restock-notifier' );
+        $items['silvercover-sms-stock-waitlist'] = __( 'My Waitlist', 'silvercover-sms-stock' );
 
         if ( $logout ) {
             $items['customer-logout'] = $logout;
@@ -54,7 +54,7 @@ class MyAccount {
         $user_id = get_current_user_id();
 
         if ( ! $user_id ) {
-            echo '<p>' . esc_html__( 'Please log in to view your waitlist.', 'auto-restock-notifier' ) . '</p>';
+            echo '<p>' . esc_html__( 'Please log in to view your waitlist.', 'silvercover-sms-stock' ) . '</p>';
             return;
         }
 
@@ -73,7 +73,7 @@ class MyAccount {
         );
 
         if ( empty( $items ) ) {
-            echo '<p>' . esc_html__( 'You have no waitlist subscriptions.', 'auto-restock-notifier' ) . '</p>';
+            echo '<p>' . esc_html__( 'You have no waitlist subscriptions.', 'silvercover-sms-stock' ) . '</p>';
             return;
         }
 
@@ -81,11 +81,11 @@ class MyAccount {
         <table class="woocommerce-orders-table woocommerce-MyAccount-orders shop_table shop_table_responsive">
             <thead>
                 <tr>
-                    <th><?php esc_html_e( 'Product', 'auto-restock-notifier' ); ?></th>
-                    <th><?php esc_html_e( 'Variation', 'auto-restock-notifier' ); ?></th>
-                    <th><?php esc_html_e( 'Status', 'auto-restock-notifier' ); ?></th>
-                    <th><?php esc_html_e( 'Date', 'auto-restock-notifier' ); ?></th>
-                    <th><?php esc_html_e( 'Actions', 'auto-restock-notifier' ); ?></th>
+                    <th><?php esc_html_e( 'Product', 'silvercover-sms-stock' ); ?></th>
+                    <th><?php esc_html_e( 'Variation', 'silvercover-sms-stock' ); ?></th>
+                    <th><?php esc_html_e( 'Status', 'silvercover-sms-stock' ); ?></th>
+                    <th><?php esc_html_e( 'Date', 'silvercover-sms-stock' ); ?></th>
+                    <th><?php esc_html_e( 'Actions', 'silvercover-sms-stock' ); ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -112,45 +112,45 @@ class MyAccount {
                     }
 
                     $status_labels = array(
-                        'active'    => __( 'Active', 'auto-restock-notifier' ),
-                        'notified'  => __( 'Notified', 'auto-restock-notifier' ),
-                        'converted' => __( 'Converted', 'auto-restock-notifier' ),
-                        'cancelled' => __( 'Cancelled', 'auto-restock-notifier' ),
-                        'expired'   => __( 'Expired', 'auto-restock-notifier' ),
+                        'active'    => __( 'Active', 'silvercover-sms-stock' ),
+                        'notified'  => __( 'Notified', 'silvercover-sms-stock' ),
+                        'converted' => __( 'Converted', 'silvercover-sms-stock' ),
+                        'cancelled' => __( 'Cancelled', 'silvercover-sms-stock' ),
+                        'expired'   => __( 'Expired', 'silvercover-sms-stock' ),
                     );
                     $status_label = $status_labels[ $item['status'] ] ?? $item['status'];
                     ?>
                     <tr>
-                        <td data-title="<?php esc_attr_e( 'Product', 'auto-restock-notifier' ); ?>">
+                        <td data-title="<?php esc_attr_e( 'Product', 'silvercover-sms-stock' ); ?>">
                             <a href="<?php echo esc_url( $product_url ); ?>">
                                 <?php echo esc_html( $product_name ); ?>
                             </a>
                         </td>
-                        <td data-title="<?php esc_attr_e( 'Variation', 'auto-restock-notifier' ); ?>">
+                        <td data-title="<?php esc_attr_e( 'Variation', 'silvercover-sms-stock' ); ?>">
                             <?php echo esc_html( $variation_label ); ?>
                         </td>
-                        <td data-title="<?php esc_attr_e( 'Status', 'auto-restock-notifier' ); ?>">
+                        <td data-title="<?php esc_attr_e( 'Status', 'silvercover-sms-stock' ); ?>">
                             <span class="sp-myaccount-status sp-myaccount-status-<?php echo esc_attr( $item['status'] ); ?>">
                                 <?php echo esc_html( $status_label ); ?>
                             </span>
                         </td>
-                        <td data-title="<?php esc_attr_e( 'Date', 'auto-restock-notifier' ); ?>">
+                        <td data-title="<?php esc_attr_e( 'Date', 'silvercover-sms-stock' ); ?>">
                             <?php echo esc_html( wp_date( 'Y/m/d', strtotime( $item['created_at'] ) ) ); ?>
                         </td>
-                        <td data-title="<?php esc_attr_e( 'Actions', 'auto-restock-notifier' ); ?>">
+                        <td data-title="<?php esc_attr_e( 'Actions', 'silvercover-sms-stock' ); ?>">
                             <?php if ( $item['status'] === 'active' ) : ?>
                                 <?php
                                 $cancel_url = wp_nonce_url(
                                     add_query_arg( array(
                                         'sp_cancel_id' => $item['id'],
-                                    ), wc_get_account_endpoint_url( 'auto-restock-notifier-waitlist' ) ),
+                                    ), wc_get_account_endpoint_url( 'silvercover-sms-stock-waitlist' ) ),
                                     'sp_cancel_subscription'
                                 );
                                 ?>
                                 <a href="<?php echo esc_url( $cancel_url ); ?>"
                                    class="woocommerce-button button sp-cancel-btn"
-                                   onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to cancel?', 'auto-restock-notifier' ) ); ?>')">
-                                    <?php esc_html_e( 'Cancel', 'auto-restock-notifier' ); ?>
+                                   onclick="return confirm('<?php echo esc_js( __( 'Are you sure you want to cancel?', 'silvercover-sms-stock' ) ); ?>')">
+                                    <?php esc_html_e( 'Cancel', 'silvercover-sms-stock' ); ?>
                                 </a>
                             <?php else : ?>
                                 —
@@ -174,7 +174,7 @@ class MyAccount {
 
         $nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
         if ( ! wp_verify_nonce( $nonce, 'sp_cancel_subscription' ) ) {
-            wc_add_notice( __( 'Security check failed.', 'auto-restock-notifier' ), 'error' );
+            wc_add_notice( __( 'Security check failed.', 'silvercover-sms-stock' ), 'error' );
             return;
         }
 
@@ -200,7 +200,7 @@ class MyAccount {
         );
 
         if ( ! $subscription ) {
-            wc_add_notice( __( 'Subscription not found or already cancelled.', 'auto-restock-notifier' ), 'error' );
+            wc_add_notice( __( 'Subscription not found or already cancelled.', 'silvercover-sms-stock' ), 'error' );
             return;
         }
 
@@ -212,9 +212,9 @@ class MyAccount {
             $variation_id = (int) ( $subscription['variation_id'] ?? 0 );
             $manager->remove_subscription_cookie( $product_id, $variation_id );
 
-            wc_add_notice( __( 'Your subscription has been cancelled successfully.', 'auto-restock-notifier' ), 'success' );
+            wc_add_notice( __( 'Your subscription has been cancelled successfully.', 'silvercover-sms-stock' ), 'success' );
         } else {
-            wc_add_notice( __( 'Failed to cancel subscription. Please try again.', 'auto-restock-notifier' ), 'error' );
+            wc_add_notice( __( 'Failed to cancel subscription. Please try again.', 'silvercover-sms-stock' ), 'error' );
         }
     }
 }

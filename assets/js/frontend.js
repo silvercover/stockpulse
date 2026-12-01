@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    var SP_Front = {
+    var silvercover_sms_stock_front = {
 
         init: function () {
             this.bindForms();
@@ -18,8 +18,8 @@
             var wrappers = document.querySelectorAll('.sp-notify-form-wrapper[data-is-variable="0"][data-is-subscribed="0"]');
             wrappers.forEach(function (wrapper) {
                 var productId = wrapper.getAttribute('data-product-id');
-                if (productId && SP_Front.checkCookieSubscription(productId, 0)) {
-                    SP_Front.showAlreadySubscribed(wrapper);
+                if (productId && silvercover_sms_stock_front.checkCookieSubscription(productId, 0)) {
+                    silvercover_sms_stock_front.showAlreadySubscribed(wrapper);
                 }
             });
         },
@@ -29,7 +29,7 @@
          * Works as JS fallback for CSS :has() selector.
          */
         hideOutOfStockCartElements: function () {
-            // Check if any Auto Restock Notifier form is visible (meaning product is out of stock)
+            // Check if any Silvercover SMS Stock Alerts for WooCommerce form is visible (meaning product is out of stock)
             var wrappers = document.querySelectorAll('.sp-notify-form-wrapper');
 
             wrappers.forEach(function (wrapper) {
@@ -52,7 +52,7 @@
             forms.forEach(function (form) {
                 form.addEventListener('submit', function (e) {
                     e.preventDefault();
-                    SP_Front.handleSubmit(form);
+                    silvercover_sms_stock_front.handleSubmit(form);
                 });
             });
         },
@@ -62,7 +62,7 @@
                 var btn = e.target.closest('.sp-unsubscribe-btn');
                 if (btn) {
                     e.preventDefault();
-                    SP_Front.handleUnsubscribe(btn);
+                    silvercover_sms_stock_front.handleUnsubscribe(btn);
                 }
             });
         },
@@ -73,10 +73,10 @@
 
             if (typeof jQuery !== 'undefined') {
                 jQuery('.variations_form').on('found_variation', function (event, variation) {
-                    SP_Front.onVariationFound(variation, variationWrappers);
+                    silvercover_sms_stock_front.onVariationFound(variation, variationWrappers);
                 });
                 jQuery('.variations_form').on('reset_data', function () {
-                    SP_Front.onVariationReset(variationWrappers);
+                    silvercover_sms_stock_front.onVariationReset(variationWrappers);
                 });
             }
         },
@@ -116,18 +116,18 @@
                 wrapper.setAttribute('data-variation-id', variation.variation_id || 0);
                 if (formContainer) formContainer.style.display = '';
                 if (alreadySubscribed) alreadySubscribed.style.display = 'none';
-                SP_Front.resetForm(wrapper.querySelector('.sp-notify-form'));
+                silvercover_sms_stock_front.resetForm(wrapper.querySelector('.sp-notify-form'));
 
                 var productId   = wrapper.getAttribute('data-product-id');
                 var variationId = variation.variation_id || 0;
-                var cookieCheck = SP_Front.checkCookieSubscription(productId, variationId);
+                var cookieCheck = silvercover_sms_stock_front.checkCookieSubscription(productId, variationId);
 
                 if (cookieCheck) {
-                    SP_Front.showAlreadySubscribed(wrapper);
+                    silvercover_sms_stock_front.showAlreadySubscribed(wrapper);
                     return;
                 }
 
-                SP_Front.checkSubscriptionAjax(wrapper, productId, variationId);
+                silvercover_sms_stock_front.checkSubscriptionAjax(wrapper, productId, variationId);
             });
         },
 
@@ -147,18 +147,18 @@
                 var variationInput = wrapper.querySelector('.sp-variation-id-input');
                 if (variationInput) variationInput.value = '0';
 
-                SP_Front.resetForm(wrapper.querySelector('.sp-notify-form'));
+                silvercover_sms_stock_front.resetForm(wrapper.querySelector('.sp-notify-form'));
             });
         },
 
         checkSubscriptionAjax: function (wrapper, productId, variationId) {
             var formData = new FormData();
-            formData.append('action', 'auto_restock_notifier_check_subscription');
-            formData.append('nonce', sp_front.nonce);
+            formData.append('action', 'silvercover_sms_stock_check_subscription');
+            formData.append('nonce', silvercover_sms_stock_front.nonce);
             formData.append('product_id', productId);
             formData.append('variation_id', variationId);
 
-            fetch(sp_front.ajax_url, {
+            fetch(silvercover_sms_stock_front.ajax_url, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: formData
@@ -166,7 +166,7 @@
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 if (data.success && data.data.subscribed) {
-                    SP_Front.showAlreadySubscribed(wrapper);
+                    silvercover_sms_stock_front.showAlreadySubscribed(wrapper);
                 }
             })
             .catch(function () {});
@@ -182,25 +182,25 @@
 
             var phone = phoneInput ? phoneInput.value.trim() : '';
 
-            if (!SP_Front.validatePhone(phone)) {
-                SP_Front.showMessage(messageEl, sp_front.i18n.error_phone, 'error');
-                SP_Front.setInputState(phoneInput, 'error');
+            if (!silvercover_sms_stock_front.validatePhone(phone)) {
+                silvercover_sms_stock_front.showMessage(messageEl, silvercover_sms_stock_front.i18n.error_phone, 'error');
+                silvercover_sms_stock_front.setInputState(phoneInput, 'error');
                 return;
             }
 
-            SP_Front.setLoading(submitBtn, true);
+            silvercover_sms_stock_front.setLoading(submitBtn, true);
             phoneInput.disabled = true;
-            SP_Front.setInputState(phoneInput, '');
-            SP_Front.hideMessage(messageEl);
+            silvercover_sms_stock_front.setInputState(phoneInput, '');
+            silvercover_sms_stock_front.hideMessage(messageEl);
 
             var formData = new FormData();
-            formData.append('action', 'auto_restock_notifier_subscribe');
-            formData.append('nonce', sp_front.nonce);
+            formData.append('action', 'silvercover_sms_stock_subscribe');
+            formData.append('nonce', silvercover_sms_stock_front.nonce);
             formData.append('phone', phone);
             formData.append('product_id', productId);
             formData.append('variation_id', variationId ? variationId.value : '0');
 
-            fetch(sp_front.ajax_url, {
+            fetch(silvercover_sms_stock_front.ajax_url, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: formData
@@ -208,26 +208,26 @@
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 if (data.success) {
-                    SP_Front.showMessage(messageEl, data.data.message, 'success');
-                    SP_Front.setInputState(phoneInput, 'success');
+                    silvercover_sms_stock_front.showMessage(messageEl, data.data.message, 'success');
+                    silvercover_sms_stock_front.setInputState(phoneInput, 'success');
                     submitBtn.disabled = true;
 
                     setTimeout(function () {
-                        SP_Front.showAlreadySubscribed(wrapper);
+                        silvercover_sms_stock_front.showAlreadySubscribed(wrapper);
                     }, 2000);
                 } else {
-                    SP_Front.showMessage(messageEl, data.data.message, 'error');
-                    SP_Front.setInputState(phoneInput, 'error');
+                    silvercover_sms_stock_front.showMessage(messageEl, data.data.message, 'error');
+                    silvercover_sms_stock_front.setInputState(phoneInput, 'error');
                     phoneInput.disabled = false;
                 }
             })
             .catch(function () {
-                SP_Front.showMessage(messageEl, sp_front.i18n.error_generic, 'error');
-                SP_Front.setInputState(phoneInput, 'error');
+                silvercover_sms_stock_front.showMessage(messageEl, silvercover_sms_stock_front.i18n.error_generic, 'error');
+                silvercover_sms_stock_front.setInputState(phoneInput, 'error');
                 phoneInput.disabled = false;
             })
             .finally(function () {
-                SP_Front.setLoading(submitBtn, false);
+                silvercover_sms_stock_front.setLoading(submitBtn, false);
             });
         },
 
@@ -247,13 +247,13 @@
             if (loadingSpan) loadingSpan.style.display = '';
 
             var formData = new FormData();
-            formData.append('action', 'auto_restock_notifier_unsubscribe');
-            formData.append('nonce', sp_front.nonce);
+            formData.append('action', 'silvercover_sms_stock_unsubscribe');
+            formData.append('nonce', silvercover_sms_stock_front.nonce);
             formData.append('product_id', productId);
             formData.append('variation_id', variationId);
             formData.append('phone', phone);
 
-            fetch(sp_front.ajax_url, {
+            fetch(silvercover_sms_stock_front.ajax_url, {
                 method: 'POST',
                 credentials: 'same-origin',
                 body: formData
@@ -261,21 +261,21 @@
             .then(function (r) { return r.json(); })
             .then(function (data) {
                 if (data.success) {
-                    SP_Front.showMessage(messageEl, data.data.message, 'success');
-                    SP_Front.removeCookieSubscription(productId, variationId);
+                    silvercover_sms_stock_front.showMessage(messageEl, data.data.message, 'success');
+                    silvercover_sms_stock_front.removeCookieSubscription(productId, variationId);
 
                     setTimeout(function () {
-                        SP_Front.showFormContainer(wrapper);
+                        silvercover_sms_stock_front.showFormContainer(wrapper);
                     }, 2000);
                 } else {
-                    SP_Front.showMessage(messageEl, data.data.message, 'error');
+                    silvercover_sms_stock_front.showMessage(messageEl, data.data.message, 'error');
                     btn.disabled = false;
                     if (textSpan) textSpan.style.display = '';
                     if (loadingSpan) loadingSpan.style.display = 'none';
                 }
             })
             .catch(function () {
-                SP_Front.showMessage(messageEl, sp_front.i18n.error_generic, 'error');
+                silvercover_sms_stock_front.showMessage(messageEl, silvercover_sms_stock_front.i18n.error_generic, 'error');
                 btn.disabled = false;
                 if (textSpan) textSpan.style.display = '';
                 if (loadingSpan) loadingSpan.style.display = 'none';
@@ -301,7 +301,7 @@
             wrapper.setAttribute('data-is-subscribed', '0');
             if (alreadySubscribed) alreadySubscribed.style.display = 'none';
             if (formContainer) formContainer.style.display = '';
-            SP_Front.hideMessage(unsubMessage);
+            silvercover_sms_stock_front.hideMessage(unsubMessage);
 
             if (unsubBtn) {
                 unsubBtn.disabled = false;
@@ -311,11 +311,11 @@
                 if (loadingSpan) loadingSpan.style.display = 'none';
             }
 
-            SP_Front.resetForm(wrapper.querySelector('.sp-notify-form'));
+            silvercover_sms_stock_front.resetForm(wrapper.querySelector('.sp-notify-form'));
         },
 
         checkCookieSubscription: function (productId, variationId) {
-            var cookieValue = SP_Front.getCookieValue('auto_restock_notifier_subscriptions');
+            var cookieValue = silvercover_sms_stock_front.getCookieValue('silvercover_sms_stock_subscriptions');
             if (!cookieValue) return false;
             try {
                 var subscriptions = JSON.parse(cookieValue);
@@ -328,7 +328,7 @@
         },
 
         removeCookieSubscription: function (productId, variationId) {
-            var cookieValue = SP_Front.getCookieValue('auto_restock_notifier_subscriptions');
+            var cookieValue = silvercover_sms_stock_front.getCookieValue('silvercover_sms_stock_subscriptions');
             if (!cookieValue) return;
             try {
                 var subscriptions = JSON.parse(cookieValue);
@@ -338,7 +338,7 @@
                 if (index !== -1) subscriptions.splice(index, 1);
                 var expires = new Date();
                 expires.setTime(expires.getTime() + (90 * 24 * 60 * 60 * 1000));
-                document.cookie = 'auto_restock_notifier_subscriptions=' +
+                document.cookie = 'silvercover_sms_stock_subscriptions=' +
                     encodeURIComponent(JSON.stringify(subscriptions)) +
                     ';expires=' + expires.toUTCString() +
                     ';path=/;SameSite=Lax';
@@ -393,16 +393,16 @@
             var phoneInput = form.querySelector('.sp-phone-input');
             var submitBtn  = form.querySelector('.sp-submit-btn');
             var messageEl  = form.querySelector('.sp-form-message');
-            if (phoneInput) { phoneInput.disabled = false; SP_Front.setInputState(phoneInput, ''); }
-            if (submitBtn) { submitBtn.disabled = false; SP_Front.setLoading(submitBtn, false); }
-            SP_Front.hideMessage(messageEl);
+            if (phoneInput) { phoneInput.disabled = false; silvercover_sms_stock_front.setInputState(phoneInput, ''); }
+            if (submitBtn) { submitBtn.disabled = false; silvercover_sms_stock_front.setLoading(submitBtn, false); }
+            silvercover_sms_stock_front.hideMessage(messageEl);
         }
     };
 
     if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', function () { SP_Front.init(); });
+        document.addEventListener('DOMContentLoaded', function () { silvercover_sms_stock_front.init(); });
     } else {
-        SP_Front.init();
+        silvercover_sms_stock_front.init();
     }
 
 })();

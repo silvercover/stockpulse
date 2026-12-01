@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier\Interfaces;
+namespace SilvercoverSmsStock\Interfaces;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;

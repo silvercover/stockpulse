@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier\SmsDrivers;
+namespace SilvercoverSmsStock\SmsDrivers;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -47,11 +47,11 @@ class SmsirDriver {
         if ( $code === 200 && isset( $data['status'] ) && (int) $data['status'] === 1 ) {
             return array(
                 'success' => true,
-                'message' => __( 'SMS sent successfully.', 'auto-restock-notifier' ),
+                'message' => __( 'SMS sent successfully.', 'silvercover-sms-stock' ),
             );
         }
 
-        $error_message = $data['message'] ?? __( 'Unknown error from SMS.ir', 'auto-restock-notifier' );
+        $error_message = $data['message'] ?? __( 'Unknown error from SMS.ir', 'silvercover-sms-stock' );
 
         return array(
             'success' => false,
@@ -103,11 +103,11 @@ class SmsirDriver {
         if ( $code === 200 && isset( $data['status'] ) && (int) $data['status'] === 1 ) {
             return array(
                 'success' => true,
-                'message' => __( 'SMS sent successfully via template.', 'auto-restock-notifier' ),
+                'message' => __( 'SMS sent successfully via template.', 'silvercover-sms-stock' ),
             );
         }
 
-        $error_message = $data['message'] ?? __( 'Unknown error from SMS.ir', 'auto-restock-notifier' );
+        $error_message = $data['message'] ?? __( 'Unknown error from SMS.ir', 'silvercover-sms-stock' );
 
         return array(
             'success' => false,
@@ -139,14 +139,14 @@ class SmsirDriver {
         if ( $code === 200 && isset( $data['status'] ) && (int) $data['status'] === 1 ) {
             return array(
                 'success' => true,
-                'message' => __( 'Connection successful.', 'auto-restock-notifier' ),
+                'message' => __( 'Connection successful.', 'silvercover-sms-stock' ),
                 'credit'  => (float) ( $data['data'] ?? 0 ),
             );
         }
 
         return array(
             'success' => false,
-            'message' => $data['message'] ?? __( 'Failed to get credit.', 'auto-restock-notifier' ),
+            'message' => $data['message'] ?? __( 'Failed to get credit.', 'silvercover-sms-stock' ),
             'credit'  => 0,
         );
     }

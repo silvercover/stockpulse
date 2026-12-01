@@ -1,6 +1,6 @@
 <?php
 /**
- * Auto Restock Notifier — Notify Me form template.
+ * Silvercover SMS Stock Alerts for WooCommerce — Notify Me form template.
  *
  * @var int    $product_id
  * @var int    $variation_id
@@ -61,7 +61,7 @@ if ( ! defined( 'ABSPATH' ) ) {
                         type="tel"
                         class="sp-phone-input"
                         name="sp_phone"
-                        placeholder="<?php echo esc_attr__( '09xxxxxxxxx', 'auto-restock-notifier' ); ?>"
+                        placeholder="<?php echo esc_attr__( '09xxxxxxxxx', 'silvercover-sms-stock' ); ?>"
                         value="<?php echo esc_attr( $phone ); ?>"
                         inputmode="numeric"
                         pattern="^(\+98|0)?9\d{9}$"

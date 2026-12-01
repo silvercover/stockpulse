@@ -1,8 +1,8 @@
 <?php
 
-namespace AutoRestockNotifier\Admin;
+namespace SilvercoverSmsStock\Admin;
 
-use AutoRestockNotifier\Database;
+use SilvercoverSmsStock\Database;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -26,8 +26,8 @@ class LogsPage {
         if ( ! $table_exists ) {
             ?>
             <div class="wrap">
-                <h1><?php esc_html_e( 'Notification Logs', 'auto-restock-notifier' ); ?></h1>
-                <p><?php esc_html_e( 'Log table does not exist.', 'auto-restock-notifier' ); ?></p>
+                <h1><?php esc_html_e( 'Notification Logs', 'silvercover-sms-stock' ); ?></h1>
+                <p><?php esc_html_e( 'Log table does not exist.', 'silvercover-sms-stock' ); ?></p>
             </div>
             <?php
             return;
@@ -110,63 +110,63 @@ class LogsPage {
         $has_filters = ( $status_filter !== '' || $date_from !== '' || $date_to !== '' || $search !== '' );
         ?>
         <div class="wrap">
-            <h1><?php esc_html_e( 'Notification Logs', 'auto-restock-notifier' ); ?></h1>
+            <h1><?php esc_html_e( 'Notification Logs', 'silvercover-sms-stock' ); ?></h1>
 
             <!-- Filters -->
             <div class="sp-stats-filters" style="margin:15px 0;">
                 <form method="get" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                    <input type="hidden" name="page" value="auto-restock-notifier-logs">
+                    <input type="hidden" name="page" value="silvercover-sms-stock-logs">
 
                     <select name="status">
-                        <option value=""><?php esc_html_e( 'All Statuses', 'auto-restock-notifier' ); ?></option>
+                        <option value=""><?php esc_html_e( 'All Statuses', 'silvercover-sms-stock' ); ?></option>
                         <option value="sent" <?php selected( $status_filter, 'sent' ); ?>>
-                            <?php esc_html_e( 'Sent Successfully', 'auto-restock-notifier' ); ?>
+                            <?php esc_html_e( 'Sent Successfully', 'silvercover-sms-stock' ); ?>
                         </option>
                         <option value="failed" <?php selected( $status_filter, 'failed' ); ?>>
-                            <?php esc_html_e( 'Failed', 'auto-restock-notifier' ); ?>
+                            <?php esc_html_e( 'Failed', 'silvercover-sms-stock' ); ?>
                         </option>
                     </select>
 
                     <label>
-                        <?php esc_html_e( 'From:', 'auto-restock-notifier' ); ?>
+                        <?php esc_html_e( 'From:', 'silvercover-sms-stock' ); ?>
                         <input type="date" name="date_from" value="<?php echo esc_attr( $date_from ); ?>">
                     </label>
 
                     <label>
-                        <?php esc_html_e( 'To:', 'auto-restock-notifier' ); ?>
+                        <?php esc_html_e( 'To:', 'silvercover-sms-stock' ); ?>
                         <input type="date" name="date_to" value="<?php echo esc_attr( $date_to ); ?>">
                     </label>
 
                     <input type="search"
                            name="s"
                            value="<?php echo esc_attr( $search ); ?>"
-                           placeholder="<?php echo esc_attr__( 'Search phone or message...', 'auto-restock-notifier' ); ?>"
+                           placeholder="<?php echo esc_attr__( 'Search phone or message...', 'silvercover-sms-stock' ); ?>"
                            class="regular-text"
                            style="max-width:220px;">
 
-                    <?php submit_button( __( 'Filter', 'auto-restock-notifier' ), 'secondary', 'filter_action', false ); ?>
+                    <?php submit_button( __( 'Filter', 'silvercover-sms-stock' ), 'secondary', 'filter_action', false ); ?>
 
                     <?php if ( $has_filters ) : ?>
-                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=auto-restock-notifier-logs' ) ); ?>" class="button">
-                            <?php esc_html_e( 'Reset', 'auto-restock-notifier' ); ?>
+                        <a href="<?php echo esc_url( admin_url( 'admin.php?page=silvercover-sms-stock-logs' ) ); ?>" class="button">
+                            <?php esc_html_e( 'Reset', 'silvercover-sms-stock' ); ?>
                         </a>
                     <?php endif; ?>
                 </form>
             </div>
 
             <?php if ( empty( $logs ) ) : ?>
-                <p><?php esc_html_e( 'No notification logs found.', 'auto-restock-notifier' ); ?></p>
+                <p><?php esc_html_e( 'No notification logs found.', 'silvercover-sms-stock' ); ?></p>
             <?php else : ?>
                 <table class="widefat striped">
                     <thead>
                         <tr>
                             <th>#</th>
-                            <th><?php esc_html_e( 'Product', 'auto-restock-notifier' ); ?></th>
-                            <th><?php esc_html_e( 'Phone', 'auto-restock-notifier' ); ?></th>
-                            <th><?php esc_html_e( 'Channel', 'auto-restock-notifier' ); ?></th>
-                            <th><?php esc_html_e( 'Status', 'auto-restock-notifier' ); ?></th>
-                            <th><?php esc_html_e( 'Message', 'auto-restock-notifier' ); ?></th>
-                            <th><?php esc_html_e( 'Date', 'auto-restock-notifier' ); ?></th>
+                            <th><?php esc_html_e( 'Product', 'silvercover-sms-stock' ); ?></th>
+                            <th><?php esc_html_e( 'Phone', 'silvercover-sms-stock' ); ?></th>
+                            <th><?php esc_html_e( 'Channel', 'silvercover-sms-stock' ); ?></th>
+                            <th><?php esc_html_e( 'Status', 'silvercover-sms-stock' ); ?></th>
+                            <th><?php esc_html_e( 'Message', 'silvercover-sms-stock' ); ?></th>
+                            <th><?php esc_html_e( 'Date', 'silvercover-sms-stock' ); ?></th>
                         </tr>
                     </thead>
                     <tbody>
@@ -194,8 +194,8 @@ class LogsPage {
                             $is_sent      = ( $row['status'] ?? '' ) === 'sent';
                             $status_class = $is_sent ? 'sp-status-active' : 'sp-status-expired';
                             $status_label = $is_sent
-                                ? __( 'Sent', 'auto-restock-notifier' )
-                                : __( 'Failed', 'auto-restock-notifier' );
+                                ? __( 'Sent', 'silvercover-sms-stock' )
+                                : __( 'Failed', 'silvercover-sms-stock' );
 
                             $sent_at_local = '—';
                             if ( ! empty( $row['sent_at'] ) ) {
@@ -254,8 +254,8 @@ class LogsPage {
                                 'format'    => '',
                                 'current'   => $current_page,
                                 'total'     => $total_pages,
-                                'prev_text' => '&laquo; ' . __( 'Previous', 'auto-restock-notifier' ),
-                                'next_text' => __( 'Next', 'auto-restock-notifier' ) . ' &raquo;',
+                                'prev_text' => '&laquo; ' . __( 'Previous', 'silvercover-sms-stock' ),
+                                'next_text' => __( 'Next', 'silvercover-sms-stock' ) . ' &raquo;',
                                 'type'      => 'plain',
                                 'add_args'  => $add_args,
                             ) )
@@ -265,7 +265,7 @@ class LogsPage {
                             <?php
                             printf(
                                 /* translators: 1: current page number, 2: total pages, 3: total records */
-                                esc_html__( 'Page %1$d of %2$d (%3$d records)', 'auto-restock-notifier' ),
+                                esc_html__( 'Page %1$d of %2$d (%3$d records)', 'silvercover-sms-stock' ),
                                 absint( $current_page ),
                                 absint( $total_pages ),
                                 absint( $total_items )

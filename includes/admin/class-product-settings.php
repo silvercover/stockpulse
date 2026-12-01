@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier\Admin;
+namespace SilvercoverSmsStock\Admin;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -17,16 +17,16 @@ class ProductSettings {
         global $post;
 
         woocommerce_wp_checkbox( [
-            'id'          => '_auto_restock_notifier_disabled',
-            'label'       => __( 'Disable Auto Restock Notifier', 'auto-restock-notifier' ),
-            'description' => __( 'Disable "Notify Me" button for this product.', 'auto-restock-notifier' ),
-            'value'       => get_post_meta( $post->ID, '_auto_restock_notifier_disabled', true ),
+            'id'          => '_silvercover_sms_stock_disabled',
+            'label'       => __( 'Disable Silvercover SMS Stock Alerts', 'silvercover-sms-stock' ),
+            'description' => __( 'Disable "Notify Me" button for this product.', 'silvercover-sms-stock' ),
+            'value'       => get_post_meta( $post->ID, '_silvercover_sms_stock_disabled', true ),
         ] );
     }
 
     public function save_product_field( int $post_id ): void {
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before woocommerce_process_product_meta.
-        $value = isset( $_POST['_auto_restock_notifier_disabled'] ) ? 'yes' : 'no';
-        update_post_meta( $post_id, '_auto_restock_notifier_disabled', $value );
+        $value = isset( $_POST['_silvercover_sms_stock_disabled'] ) ? 'yes' : 'no';
+        update_post_meta( $post_id, '_silvercover_sms_stock_disabled', $value );
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier;
+namespace SilvercoverSmsStock;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -9,11 +9,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 class I18n {
 
     public function load_textdomain(): void {
-        // phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound
-        load_plugin_textdomain(
-            'auto-restock-notifier',
-            false,
-            dirname( AUTO_RESTOCK_NOTIFIER_BASENAME ) . '/languages/'
-        );
+        // WordPress.org automatically loads plugin translations since WordPress 4.6.
     }
 }

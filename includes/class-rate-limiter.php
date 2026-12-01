@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier;
+namespace SilvercoverSmsStock;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -14,7 +14,7 @@ class RateLimiter {
      * Check if the given IP has exceeded the subscription rate limit.
      */
     public function is_rate_limited( string $ip_address ): bool {
-        $max_per_hour = absint( get_option( 'auto_restock_notifier_rate_limit', 5 ) );
+        $max_per_hour = absint( get_option( 'silvercover_sms_stock_rate_limit', 5 ) );
 
         if ( $max_per_hour <= 0 ) {
             return false;

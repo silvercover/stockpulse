@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier;
+namespace SilvercoverSmsStock;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -48,9 +48,9 @@ class Core {
         add_action( 'woocommerce_save_product_variation', array( $this, 'on_variation_save' ), 99, 2 );
 
         // Action Scheduler hooks
-        add_action( 'auto_restock_notifier_send_batch_notifications', array( $this, 'process_batch_notifications' ), 10, 2 );
-        add_action( 'auto_restock_notifier_continue_notifications', array( $this, 'process_batch_notifications' ), 10, 3 );
-        add_action( 'auto_restock_notifier_cleanup_expired', array( $this, 'process_cleanup_expired' ) );
+        add_action( 'silvercover_sms_stock_send_batch_notifications', array( $this, 'process_batch_notifications' ), 10, 2 );
+        add_action( 'silvercover_sms_stock_continue_notifications', array( $this, 'process_batch_notifications' ), 10, 3 );
+        add_action( 'silvercover_sms_stock_cleanup_expired', array( $this, 'process_cleanup_expired' ) );
 
         // Schedule cleanup AFTER Action Scheduler is fully initialized
         add_action( 'init', array( $this, 'schedule_cleanup' ), 99 );
@@ -66,8 +66,7 @@ class Core {
         add_action( 'wp_dashboard_setup', array( $this, 'register_dashboard_widget' ) );
 
         // Plugin action links
-        add_filter( 'plugin_action_links_' . plugin_basename( AUTO_RESTOCK_NOTIFIER_FILE ), array( $this, 'add_action_links' ) );
-        add_action( 'admin_footer-plugins.php', array( $this, 'render_uninstall_warning_script' ) );
+        add_filter( 'plugin_action_links_' . plugin_basename( SILVERCOVER_SMS_STOCK_FILE ), array( $this, 'add_action_links' ) );
     }
 
     /* =====================================================================
@@ -208,16 +207,16 @@ class Core {
         }
 
         // Check if notifications are disabled for this product
-        if ( get_post_meta( $parent_id, '_auto_restock_notifier_disabled', true ) === 'yes' ) {
+        if ( get_post_meta( $parent_id, '_silvercover_sms_stock_disabled', true ) === 'yes' ) {
             return;
         }
 
         // Prevent duplicate notifications within the same request
-        $cache_key = 'auto_restock_notifier_notified_' . $parent_id . '_' . $variation_id;
-        if ( wp_cache_get( $cache_key, 'auto-restock-notifier' ) ) {
+        $cache_key = 'silvercover_sms_stock_notified_' . $parent_id . '_' . $variation_id;
+        if ( wp_cache_get( $cache_key, 'silvercover-sms-stock' ) ) {
             return;
         }
-        wp_cache_set( $cache_key, true, 'auto-restock-notifier', 60 );
+        wp_cache_set( $cache_key, true, 'silvercover-sms-stock', 60 );
 
         // Check if there are active subscribers
         $manager       = new SubscriptionManager();
@@ -234,11 +233,11 @@ class Core {
      * Check if auto-notification should run.
      */
     private function should_notify(): bool {
-        if ( get_option( 'auto_restock_notifier_enabled', 'yes' ) !== 'yes' ) {
+        if ( get_option( 'silvercover_sms_stock_enabled', 'yes' ) !== 'yes' ) {
             return false;
         }
 
-        if ( get_option( 'auto_restock_notifier_auto_notify', 'yes' ) !== 'yes' ) {
+        if ( get_option( 'silvercover_sms_stock_auto_notify', 'yes' ) !== 'yes' ) {
             return false;
         }
 
@@ -261,14 +260,14 @@ class Core {
         // Prevent duplicate scheduled actions
         $args = array( 'product_id' => $product_id, 'variation_id' => $variation_id );
 
-        if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( 'auto_restock_notifier_send_batch_notifications', $args, 'auto-restock-notifier' ) ) {
+        if ( function_exists( 'as_has_scheduled_action' ) && as_has_scheduled_action( 'silvercover_sms_stock_send_batch_notifications', $args, 'silvercover-sms-stock' ) ) {
             return;
         }
 
         as_enqueue_async_action(
-            'auto_restock_notifier_send_batch_notifications',
+            'silvercover_sms_stock_send_batch_notifications',
             $args,
-            'auto-restock-notifier'
+            'silvercover-sms-stock'
         );
     }
 
@@ -276,7 +275,7 @@ class Core {
      * Process batch notifications (called by Action Scheduler or directly).
      */
     public function process_batch_notifications( int $product_id, int $variation_id = 0, int $after = 0 ): void {
-        if ( ! $this->should_notify() || get_post_meta($product_id, '_auto_restock_notifier_disabled', true) === 'yes' ) { return; }
+        if ( ! $this->should_notify() || get_post_meta($product_id, '_silvercover_sms_stock_disabled', true) === 'yes' ) { return; }
         // Double-check product is still in stock
         $check_id = $variation_id > 0 ? $variation_id : $product_id;
         $product  = wc_get_product( $check_id );
@@ -306,13 +305,13 @@ class Core {
             return;
         }
 
-        if ( ! as_has_scheduled_action( 'auto_restock_notifier_cleanup_expired' ) ) {
+        if ( ! as_has_scheduled_action( 'silvercover_sms_stock_cleanup_expired' ) ) {
             as_schedule_recurring_action(
                 time() + MINUTE_IN_SECONDS,
                 DAY_IN_SECONDS,
-                'auto_restock_notifier_cleanup_expired',
+                'silvercover_sms_stock_cleanup_expired',
                 array(),
-                'auto-restock-notifier'
+                'silvercover-sms-stock'
             );
         }
     }
@@ -322,22 +321,22 @@ class Core {
        ===================================================================== */
 
     public function handle_csv_export(): void {
-        if ( ! isset( $_GET['auto_restock_notifier_export_csv'] ) || $_GET['auto_restock_notifier_export_csv'] !== '1' ) {
+        if ( ! isset( $_GET['silvercover_sms_stock_export_csv'] ) || $_GET['silvercover_sms_stock_export_csv'] !== '1' ) {
             return;
         }
 
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_die( esc_html__( 'Unauthorized.', 'auto-restock-notifier' ) );
+            wp_die( esc_html__( 'Unauthorized.', 'silvercover-sms-stock' ) );
         }
 
         if ( ! isset( $_GET['_wpnonce'] ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'auto-restock-notifier' ) );
+            wp_die( esc_html__( 'Security check failed.', 'silvercover-sms-stock' ) );
         }
 
         $nonce = sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) );
 
-        if ( ! wp_verify_nonce( $nonce, 'auto_restock_notifier_export_csv' ) ) {
-            wp_die( esc_html__( 'Security check failed.', 'auto-restock-notifier' ) );
+        if ( ! wp_verify_nonce( $nonce, 'silvercover_sms_stock_export_csv' ) ) {
+            wp_die( esc_html__( 'Security check failed.', 'silvercover-sms-stock' ) );
         }
 
         $filters = array(
@@ -365,7 +364,7 @@ class Core {
         }
 
         // Prevent double tracking
-        if ( $order->get_meta( '_auto_restock_notifier_conversion_tracked' ) === 'yes' ) {
+        if ( $order->get_meta( '_silvercover_sms_stock_conversion_tracked' ) === 'yes' ) {
             return;
         }
 
@@ -415,10 +414,10 @@ class Core {
         }
 
         if ( $converted_count > 0 ) {
-            $order->update_meta_data( '_auto_restock_notifier_conversion_tracked', 'yes' );
+            $order->update_meta_data( '_silvercover_sms_stock_conversion_tracked', 'yes' );
             $order->save();
 
-            do_action( 'auto_restock_notifier_conversion_tracked', $order_id, $converted_count );
+            do_action( 'silvercover_sms_stock_conversion_tracked', $order_id, $converted_count );
         }
     }
 
@@ -432,8 +431,8 @@ class Core {
         }
 
         wp_add_dashboard_widget(
-            'auto_restock_notifier_dashboard_widget',
-            __( 'Auto Restock Notifier Overview', 'auto-restock-notifier' ),
+            'silvercover_sms_stock_dashboard_widget',
+            __( 'Silvercover SMS Stock Alerts Overview', 'silvercover-sms-stock' ),
             array( $this, 'render_dashboard_widget' )
         );
     }
@@ -462,32 +461,32 @@ class Core {
         <div class="sp-dashboard-stats">
             <ul>
                 <li>
-                    <strong><?php esc_html_e( 'Active Subscriptions:', 'auto-restock-notifier' ); ?></strong>
+                    <strong><?php esc_html_e( 'Active Subscriptions:', 'silvercover-sms-stock' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['active_count'] ) ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Notified:', 'auto-restock-notifier' ); ?></strong>
+                    <strong><?php esc_html_e( 'Notified:', 'silvercover-sms-stock' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['notified_count'] ) ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Converted:', 'auto-restock-notifier' ); ?></strong>
+                    <strong><?php esc_html_e( 'Converted:', 'silvercover-sms-stock' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['converted_count'] ) ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Conversion Rate:', 'auto-restock-notifier' ); ?></strong>
+                    <strong><?php esc_html_e( 'Conversion Rate:', 'silvercover-sms-stock' ); ?></strong>
                     <?php echo esc_html( $conversion_rate . '%' ); ?>
                 </li>
                 <li>
-                    <strong><?php esc_html_e( 'Total Records:', 'auto-restock-notifier' ); ?></strong>
+                    <strong><?php esc_html_e( 'Total Records:', 'silvercover-sms-stock' ); ?></strong>
                     <?php echo esc_html( number_format_i18n( $stats['total'] ) ); ?>
                 </li>
             </ul>
             <p>
-                <a href="<?php echo esc_url( admin_url( 'admin.php?page=auto-restock-notifier' ) ); ?>" class="button">
-                    <?php esc_html_e( 'View Waitlist', 'auto-restock-notifier' ); ?>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=silvercover-sms-stock' ) ); ?>" class="button">
+                    <?php esc_html_e( 'View Waitlist', 'silvercover-sms-stock' ); ?>
                 </a>
-                <a href="<?php echo esc_url( admin_url( 'admin.php?page=auto-restock-notifier-stats' ) ); ?>" class="button" style="margin-inline-start:5px;">
-                    <?php esc_html_e( 'View Statistics', 'auto-restock-notifier' ); ?>
+                <a href="<?php echo esc_url( admin_url( 'admin.php?page=silvercover-sms-stock-stats' ) ); ?>" class="button" style="margin-inline-start:5px;">
+                    <?php esc_html_e( 'View Statistics', 'silvercover-sms-stock' ); ?>
                 </a>
             </p>
         </div>
@@ -501,71 +500,12 @@ class Core {
     public function add_action_links( array $links ): array {
         $settings_link = sprintf(
             '<a href="%s">%s</a>',
-            esc_url( admin_url( 'admin.php?page=auto-restock-notifier-settings' ) ),
-            esc_html__( 'Settings', 'auto-restock-notifier' )
+            esc_url( admin_url( 'admin.php?page=silvercover-sms-stock-settings' ) ),
+            esc_html__( 'Settings', 'silvercover-sms-stock' )
         );
 
         array_unshift( $links, $settings_link );
 
         return $links;
-    }
-
-    public function render_uninstall_warning_script(): void {
-        $plugin_file = plugin_basename( AUTO_RESTOCK_NOTIFIER_FILE );
-        $warning     = __(
-            "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n\n• All waitlist subscriptions\n• All notification logs\n• All plugin settings\n• Database tables\n\nThis action CANNOT be undone.\n\nAre you sure you want to delete Auto Restock Notifier?",
-            'auto-restock-notifier'
-        );
-
-        ?>
-        <script>
-        (function() {
-            'use strict';
-
-            var pluginFile = '<?php echo esc_js( $plugin_file ); ?>';
-            var warningMsg = '<?php echo esc_js( $warning ); ?>';
-
-            document.addEventListener('click', function(e) {
-                var link = e.target.closest('a');
-                if (!link) return;
-                var href = link.getAttribute('href');
-                if (!href) return;
-                if (href.indexOf('action=delete-selected') !== -1 && href.indexOf(encodeURIComponent(pluginFile)) !== -1) {
-                    if (!confirm(warningMsg)) {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        return false;
-                    }
-                }
-            }, true);
-
-            var bulkForm = document.getElementById('bulk-action-form');
-            if (bulkForm) {
-                bulkForm.addEventListener('submit', function(e) {
-                    var action1 = document.querySelector('select[name="action"]');
-                    var action2 = document.querySelector('select[name="action2"]');
-                    var selectedAction = '';
-                    if (action1 && action1.value === 'delete-selected') selectedAction = 'delete-selected';
-                    if (action2 && action2.value === 'delete-selected') selectedAction = 'delete-selected';
-                    if (selectedAction !== 'delete-selected') return;
-
-                    var checkboxes = document.querySelectorAll('input[name="checked[]"]:checked');
-                    var ourPluginSelected = false;
-                    checkboxes.forEach(function(cb) {
-                        if (cb.value === pluginFile) ourPluginSelected = true;
-                    });
-
-                    if (ourPluginSelected) {
-                        if (!confirm(warningMsg)) {
-                            e.preventDefault();
-                            e.stopPropagation();
-                            return false;
-                        }
-                    }
-                });
-            }
-        })();
-        </script>
-        <?php
     }
 }

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: AutoRestockNotifier\n"
+"Project-Id-Version: SilvercoverSmsStock\n"
 "POT-Creation-Date: 2026-04-01 23:06+0330\n"
 "PO-Revision-Date: 2026-11-28 23:51+0330\n"
 "Last-Translator: \n"
@@ -13,7 +13,7 @@ msgstr ""
 "X-Generator: Poedit 2.2\n"
 "X-Poedit-Basepath: ..\n"
 "X-Poedit-Flags-xgettext: --add-comments=translators:\n"
-"X-Poedit-WPHeader: auto-restock-notifier.php\n"
+"X-Poedit-WPHeader: silvercover-sms-stock.php\n"
 "X-Poedit-SourceCharset: UTF-8\n"
 "X-Poedit-KeywordsList: __;_e;_n:1,2;_x:1,2c;_ex:1,2c;_nx:4c,1,2;esc_attr__;esc_attr_e;esc_attr_x:1,2c;esc_html__;esc_html_e;esc_html_x:1,2c;_n_noop:1,2;_nx_noop:3c,1,2;__ngettext_noop:1,2\n"
 "X-Poedit-SearchPath-0: .\n"
@@ -1342,31 +1342,31 @@ msgstr "پیامک با موفقیت از طریق قالب ارسال شد."
 msgid "Failed to get credit."
 msgstr "دریافت اعتبار با شکست مواجه شد."
 
-#: auto-restock-notifier.php:97 auto-restock-notifier.php:173 auto-restock-notifier.php:250
+#: silvercover-sms-stock.php:97 silvercover-sms-stock.php:173 silvercover-sms-stock.php:250
 msgid "Activate WooCommerce"
 msgstr "فعال‌سازی ووکامرس"
 
-#: auto-restock-notifier.php:100 auto-restock-notifier.php:176 auto-restock-notifier.php:253
+#: silvercover-sms-stock.php:100 silvercover-sms-stock.php:176 silvercover-sms-stock.php:253
 msgid "Install WooCommerce"
 msgstr "نصب ووکامرس"
 
-#: auto-restock-notifier.php:111
+#: silvercover-sms-stock.php:111
 msgid "Auto Restock Notifier requires WooCommerce to be installed and active."
 msgstr "آگاه‌ساز موجودی نیازمند نصب و فعال بودن ووکامرس است."
 
-#: auto-restock-notifier.php:182 auto-restock-notifier.php:259
+#: silvercover-sms-stock.php:182 silvercover-sms-stock.php:259
 msgid "Auto Restock Notifier:"
 msgstr "آگاه‌ساز موجودی:"
 
-#: auto-restock-notifier.php:183
+#: silvercover-sms-stock.php:183
 msgid "This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first."
 msgstr "این افزونه نمی‌تواند کار کند زیرا ووکامرس فعال نیست. لطفاً ابتدا ووکامرس را نصب و فعال کنید."
 
-#: auto-restock-notifier.php:260
+#: silvercover-sms-stock.php:260
 msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
 msgstr "ووکامرس مورد نیاز است اما فعال نیست. آگاه‌ساز موجودی در حال حاضر کار نمی‌کند."
 
-#: auto-restock-notifier.php:284
+#: silvercover-sms-stock.php:284
 msgid "Warning: Auto Restock Notifier depends on WooCommerce.\n"
 "\n"
 "If you deactivate WooCommerce, Auto Restock Notifier will become non-functional.\n"
@@ -1382,7 +1382,7 @@ msgstr "هشدار: آگاه‌ساز موجودی به ووکامرس وابس�
 "\n"
 "ادامه می‌دهید؟"
 
-#: auto-restock-notifier.php:325
+#: silvercover-sms-stock.php:325
 msgid "WARNING: Deleting Auto Restock Notifier will permanently remove ALL data including:\n"
 "\n"
 "- All waitlist subscriptions\n"
@@ -1409,8 +1409,8 @@ msgid "09xxxxxxxxx"
 msgstr "09xxxxxxxxx"
 
 #. Plugin URI of the plugin/theme
-msgid "https://example.com/auto-restock-notifier"
-msgstr "https://example.com/auto-restock-notifier"
+msgid "https://example.com/silvercover-sms-stock"
+msgstr "https://example.com/silvercover-sms-stock"
 
 #. Description of the plugin/theme
 msgid "WooCommerce Back-In-Stock Notifier — notify customers via SMS when out-of-stock products become available."
@@ -1524,11 +1524,11 @@ msgstr "اتصال به Twilio با موفقیت برقرار شد! حساب: %1
 msgid "Twilio authentication failed."
 msgstr "احراز هویت Twilio ناموفق بود."
 
-#: auto-restock-notifier.php:183
+#: silvercover-sms-stock.php:183
 msgid "This plugin cannot function because WooCommerce is not active. Please install and activate WooCommerce first."
 msgstr "این افزونه به دلیل غیرفعال بودن ووکامرس نمی‌تواند کار کند. لطفاً ابتدا ووکامرس را نصب و فعال کنید."
 
-#: auto-restock-notifier.php:264
+#: silvercover-sms-stock.php:264
 msgid "WooCommerce is required but not active. Auto Restock Notifier is currently non-functional."
 msgstr "ووکامرس مورد نیاز است اما فعال نیست. آگاه‌ساز موجودی در حال حاضر غیرفعال است."
 

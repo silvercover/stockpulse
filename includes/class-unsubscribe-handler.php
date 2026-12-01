@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier;
+namespace SilvercoverSmsStock;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -20,17 +20,17 @@ class UnsubscribeHandler {
 
     public function handle_unsubscribe_request(): void {
         // phpcs:disable WordPress.Security.NonceVerification.Recommended -- Public token-based unsubscribe endpoint.
-        if ( ! isset( $_GET['auto_restock_notifier_unsubscribe'] ) ) {
+        if ( ! isset( $_GET['silvercover_sms_stock_unsubscribe'] ) ) {
             return;
         }
 
-        $token = sanitize_text_field( wp_unslash( $_GET['auto_restock_notifier_unsubscribe'] ) );
+        $token = sanitize_text_field( wp_unslash( $_GET['silvercover_sms_stock_unsubscribe'] ) );
         // phpcs:enable WordPress.Security.NonceVerification.Recommended
 
         if ( empty( $token ) ) {
             wp_die(
-                esc_html__( 'Invalid unsubscribe link.', 'auto-restock-notifier' ),
-                esc_html__( 'Unsubscribe', 'auto-restock-notifier' ),
+                esc_html__( 'Invalid unsubscribe link.', 'silvercover-sms-stock' ),
+                esc_html__( 'Unsubscribe', 'silvercover-sms-stock' ),
                 [ 'response' => 400 ]
             );
         }
@@ -39,21 +39,21 @@ class UnsubscribeHandler {
 
         if ( $result ) {
             wp_die(
-                esc_html__( 'You have been successfully unsubscribed.', 'auto-restock-notifier' ),
-                esc_html__( 'Unsubscribed', 'auto-restock-notifier' ),
+                esc_html__( 'You have been successfully unsubscribed.', 'silvercover-sms-stock' ),
+                esc_html__( 'Unsubscribed', 'silvercover-sms-stock' ),
                 [ 'response' => 200 ]
             );
         }
 
         wp_die(
-            esc_html__( 'Invalid or expired unsubscribe link.', 'auto-restock-notifier' ),
-            esc_html__( 'Unsubscribe', 'auto-restock-notifier' ),
+            esc_html__( 'Invalid or expired unsubscribe link.', 'silvercover-sms-stock' ),
+            esc_html__( 'Unsubscribe', 'silvercover-sms-stock' ),
             [ 'response' => 400 ]
         );
     }
 
     public function get_unsubscribe_url( int $subscription_id ): string {
         $token = $this->subscription_manager->generate_unsubscribe_token( $subscription_id );
-        return add_query_arg( 'auto_restock_notifier_unsubscribe', $token, home_url( '/' ) );
+        return add_query_arg( 'silvercover_sms_stock_unsubscribe', $token, home_url( '/' ) );
     }
 }

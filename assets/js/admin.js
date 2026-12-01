@@ -61,22 +61,22 @@
 
         function hasGatewayCredentials(gateway) {
             if (gateway === 'kavenegar') {
-                return isSecretInputReady('input[name="auto_restock_notifier_kavenegar_api_key"]');
+                return isSecretInputReady('input[name="silvercover_sms_stock_kavenegar_api_key"]');
             }
             if (gateway === 'smsir') {
-                return isSecretInputReady('input[name="auto_restock_notifier_smsir_api_key"]');
+                return isSecretInputReady('input[name="silvercover_sms_stock_smsir_api_key"]');
             }
             if (gateway === 'melipayamak') {
-                return isSecretInputReady('input[name="auto_restock_notifier_melipayamak_username"]') &&
-                    isSecretInputReady('input[name="auto_restock_notifier_melipayamak_password"]');
+                return isSecretInputReady('input[name="silvercover_sms_stock_melipayamak_username"]') &&
+                    isSecretInputReady('input[name="silvercover_sms_stock_melipayamak_password"]');
             }
             if (gateway === 'twilio') {
-                return isSecretInputReady('input[name="auto_restock_notifier_twilio_account_sid"]') &&
-                    isSecretInputReady('input[name="auto_restock_notifier_twilio_auth_token"]');
+                return isSecretInputReady('input[name="silvercover_sms_stock_twilio_account_sid"]') &&
+                    isSecretInputReady('input[name="silvercover_sms_stock_twilio_auth_token"]');
             }
             if (gateway === 'vonage') {
-                return isSecretInputReady('input[name="auto_restock_notifier_vonage_api_key"]') &&
-                    isSecretInputReady('input[name="auto_restock_notifier_vonage_api_secret"]');
+                return isSecretInputReady('input[name="silvercover_sms_stock_vonage_api_key"]') &&
+                    isSecretInputReady('input[name="silvercover_sms_stock_vonage_api_secret"]');
             }
             return true;
         }
@@ -118,14 +118,14 @@
         if ($gateway.length) {
             $gateway.on('change', toggleGatewaySettings);
             $(
-                'input[name="auto_restock_notifier_kavenegar_api_key"], ' +
-                'input[name="auto_restock_notifier_smsir_api_key"], ' +
-                'input[name="auto_restock_notifier_melipayamak_username"], ' +
-                'input[name="auto_restock_notifier_melipayamak_password"], ' +
-                'input[name="auto_restock_notifier_twilio_account_sid"], ' +
-                'input[name="auto_restock_notifier_twilio_auth_token"], ' +
-                'input[name="auto_restock_notifier_vonage_api_key"], ' +
-                'input[name="auto_restock_notifier_vonage_api_secret"]'
+                'input[name="silvercover_sms_stock_kavenegar_api_key"], ' +
+                'input[name="silvercover_sms_stock_smsir_api_key"], ' +
+                'input[name="silvercover_sms_stock_melipayamak_username"], ' +
+                'input[name="silvercover_sms_stock_melipayamak_password"], ' +
+                'input[name="silvercover_sms_stock_twilio_account_sid"], ' +
+                'input[name="silvercover_sms_stock_twilio_auth_token"], ' +
+                'input[name="silvercover_sms_stock_vonage_api_key"], ' +
+                'input[name="silvercover_sms_stock_vonage_api_secret"]'
             ).on('input change', updateTestButtonsState);
             toggleGatewaySettings();
         }
@@ -135,10 +135,10 @@
            ============================================================= */
 
         // Kavenegar send mode
-        var $kavSendMode = $('input[name="auto_restock_notifier_kavenegar_send_mode"]');
+        var $kavSendMode = $('input[name="silvercover_sms_stock_kavenegar_send_mode"]');
 
         function toggleKavSendMode() {
-            var mode = $('input[name="auto_restock_notifier_kavenegar_send_mode"]:checked').val();
+            var mode = $('input[name="silvercover_sms_stock_kavenegar_send_mode"]:checked').val();
 
             if (mode === 'pattern') {
                 $('.sp-kav-pattern-row').show();
@@ -155,10 +155,10 @@
         }
 
         // SMS.ir send mode
-        var $smsirSendMode = $('input[name="auto_restock_notifier_smsir_send_mode"]');
+        var $smsirSendMode = $('input[name="silvercover_sms_stock_smsir_send_mode"]');
 
         function toggleSmsirSendMode() {
-            var mode = $('input[name="auto_restock_notifier_smsir_send_mode"]:checked').val();
+            var mode = $('input[name="silvercover_sms_stock_smsir_send_mode"]:checked').val();
 
             if (mode === 'pattern') {
                 $('.sp-smsir-pattern-row').show();
@@ -175,10 +175,10 @@
         }
 
         // MeliPayamak send mode
-        var $meliSendMode = $('input[name="auto_restock_notifier_melipayamak_send_mode"]');
+        var $meliSendMode = $('input[name="silvercover_sms_stock_melipayamak_send_mode"]');
 
         function toggleMeliSendMode() {
-            var mode = $('input[name="auto_restock_notifier_melipayamak_send_mode"]:checked').val();
+            var mode = $('input[name="silvercover_sms_stock_melipayamak_send_mode"]:checked').val();
 
             if (mode === 'pattern') {
                 $('.sp-meli-pattern-row').show();
@@ -202,30 +202,30 @@
             var $btn = $(this);
             var $result = $('#sp-test-connection-result');
 
-            if (typeof sp_admin === 'undefined') {
+            if (typeof silvercover_sms_stock_admin === 'undefined') {
                 return;
             }
 
             var selectedGateway = $gateway.length ? $gateway.val() : '';
             var requestData = {
-                action: 'auto_restock_notifier_test_connection',
-                nonce: sp_admin.nonce,
+                action: 'silvercover_sms_stock_test_connection',
+                nonce: silvercover_sms_stock_admin.nonce,
                 gateway: selectedGateway
             };
 
             if (selectedGateway === 'kavenegar') {
-                var $kavInput = $('input[name="auto_restock_notifier_kavenegar_api_key"]');
+                var $kavInput = $('input[name="silvercover_sms_stock_kavenegar_api_key"]');
                 if (!$kavInput.prop('disabled') && $.trim($kavInput.val() || '') !== '') {
                     requestData.api_key = $.trim($kavInput.val());
                 }
             } else if (selectedGateway === 'smsir') {
-                var $smsirInput = $('input[name="auto_restock_notifier_smsir_api_key"]');
+                var $smsirInput = $('input[name="silvercover_sms_stock_smsir_api_key"]');
                 if (!$smsirInput.prop('disabled') && $.trim($smsirInput.val() || '') !== '') {
                     requestData.api_key = $.trim($smsirInput.val());
                 }
             } else if (selectedGateway === 'melipayamak') {
-                var $meliUserInput = $('input[name="auto_restock_notifier_melipayamak_username"]');
-                var $meliPassInput = $('input[name="auto_restock_notifier_melipayamak_password"]');
+                var $meliUserInput = $('input[name="silvercover_sms_stock_melipayamak_username"]');
+                var $meliPassInput = $('input[name="silvercover_sms_stock_melipayamak_password"]');
                 if (!$meliUserInput.prop('disabled') && $.trim($meliUserInput.val() || '') !== '') {
                     requestData.username = $.trim($meliUserInput.val());
                 }
@@ -233,8 +233,8 @@
                     requestData.password = $.trim($meliPassInput.val());
                 }
             } else if (selectedGateway === 'twilio') {
-                var $twilioSidInput = $('input[name="auto_restock_notifier_twilio_account_sid"]');
-                var $twilioTokenInput = $('input[name="auto_restock_notifier_twilio_auth_token"]');
+                var $twilioSidInput = $('input[name="silvercover_sms_stock_twilio_account_sid"]');
+                var $twilioTokenInput = $('input[name="silvercover_sms_stock_twilio_auth_token"]');
                 if (!$twilioSidInput.prop('disabled') && $.trim($twilioSidInput.val() || '') !== '') {
                     requestData.account_sid = $.trim($twilioSidInput.val());
                 }
@@ -242,8 +242,8 @@
                     requestData.auth_token = $.trim($twilioTokenInput.val());
                 }
             } else if (selectedGateway === 'vonage') {
-                var $vonageKeyInput = $('input[name="auto_restock_notifier_vonage_api_key"]');
-                var $vonageSecretInput = $('input[name="auto_restock_notifier_vonage_api_secret"]');
+                var $vonageKeyInput = $('input[name="silvercover_sms_stock_vonage_api_key"]');
+                var $vonageSecretInput = $('input[name="silvercover_sms_stock_vonage_api_secret"]');
                 if (!$vonageKeyInput.prop('disabled') && $.trim($vonageKeyInput.val() || '') !== '') {
                     requestData.api_key = $.trim($vonageKeyInput.val());
                 }
@@ -255,10 +255,10 @@
             $btn.prop('disabled', true);
             $result
                 .removeClass('sp-result-success sp-result-error')
-                .text(sp_admin.i18n.testing_connection);
+                .text(silvercover_sms_stock_admin.i18n.testing_connection);
 
             $.ajax({
-                url: sp_admin.ajax_url,
+                url: silvercover_sms_stock_admin.ajax_url,
                 type: 'POST',
                 data: requestData,
                 success: function (response) {
@@ -270,7 +270,7 @@
                 },
                 error: function (xhr, status, error) {
                     $result.addClass('sp-result-error').text(
-                        sp_admin.i18n.error + ': ' + (error || status)
+                        silvercover_sms_stock_admin.i18n.error + ': ' + (error || status)
                     );
                 },
                 complete: function () {
@@ -289,7 +289,7 @@
             var $phone = $('#sp-test-phone');
             var phone = $phone.val().trim();
 
-            if (typeof sp_admin === 'undefined') {
+            if (typeof silvercover_sms_stock_admin === 'undefined') {
                 return;
             }
 
@@ -297,7 +297,7 @@
                 $result
                     .removeClass('sp-result-success')
                     .addClass('sp-result-error')
-                    .text(sp_admin.i18n.error + ': Phone number is required.');
+                    .text(silvercover_sms_stock_admin.i18n.error + ': Phone number is required.');
                 $phone.focus();
                 return;
             }
@@ -306,7 +306,7 @@
                 $result
                     .removeClass('sp-result-success')
                     .addClass('sp-result-error')
-                    .text(sp_admin.i18n.error + ': Invalid phone number format.');
+                    .text(silvercover_sms_stock_admin.i18n.error + ': Invalid phone number format.');
                 $phone.focus();
                 return;
             }
@@ -314,14 +314,14 @@
             $btn.prop('disabled', true);
             $result
                 .removeClass('sp-result-success sp-result-error')
-                .text(sp_admin.i18n.sending_test_sms);
+                .text(silvercover_sms_stock_admin.i18n.sending_test_sms);
 
             $.ajax({
-                url: sp_admin.ajax_url,
+                url: silvercover_sms_stock_admin.ajax_url,
                 type: 'POST',
                 data: {
-                    action: 'auto_restock_notifier_send_test_sms',
-                    nonce: sp_admin.nonce,
+                    action: 'silvercover_sms_stock_send_test_sms',
+                    nonce: silvercover_sms_stock_admin.nonce,
                     phone: phone,
                     gateway: $gateway.length ? $gateway.val() : ''
                 },
@@ -334,7 +334,7 @@
                 },
                 error: function (xhr, status, error) {
                     $result.addClass('sp-result-error').text(
-                        sp_admin.i18n.error + ': ' + (error || status)
+                        silvercover_sms_stock_admin.i18n.error + ': ' + (error || status)
                     );
                 },
                 complete: function () {
@@ -361,44 +361,44 @@
 
         if ($previewBox.length) {
 
-            $('input[name="auto_restock_notifier_heading_text"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_heading_text"]').on('input', function () {
                 $previewHeading.text($(this).val());
             });
 
-            $('textarea[name="auto_restock_notifier_description_text"]').on('input', function () {
+            $('textarea[name="silvercover_sms_stock_description_text"]').on('input', function () {
                 $previewDesc.text($(this).val());
             });
 
-            $('input[name="auto_restock_notifier_button_text"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_button_text"]').on('input', function () {
                 $previewBtn.text($(this).val());
             });
 
-            $('input[name="auto_restock_notifier_btn_bg_color"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_btn_bg_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewBtn.css('background-color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="auto_restock_notifier_btn_text_color"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_btn_text_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewBtn.css('color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="auto_restock_notifier_label_color"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_label_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewHeading.css('color', color);
                 $previewDesc.css('color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="auto_restock_notifier_box_bg_color"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_box_bg_color"]').on('input', function () {
                 var color = $(this).val();
                 $previewBox.css('background-color', color);
                 $(this).next('code').text(color);
             });
 
-            $('input[name="auto_restock_notifier_btn_border_radius"]').on('input', function () {
+            $('input[name="silvercover_sms_stock_btn_border_radius"]').on('input', function () {
                 $previewBtn.css('border-radius', $(this).val() + 'px');
             });
         }
@@ -419,7 +419,7 @@
 
         $(window).on('beforeunload', function () {
             if (formChanged) {
-                return sp_admin.i18n.confirm_delete || 'You have unsaved changes.';
+                return silvercover_sms_stock_admin.i18n.confirm_delete || 'You have unsaved changes.';
             }
         });
 
@@ -451,10 +451,10 @@
                 var checked = $('input[name="subscription_ids[]"]:checked').length;
                 if (checked === 0) {
                     e.preventDefault();
-                    alert(sp_admin.i18n.no_results || 'No items selected.');
+                    alert(silvercover_sms_stock_admin.i18n.no_results || 'No items selected.');
                     return false;
                 }
-                if (!confirm(sp_admin.i18n.confirm_delete || 'Are you sure?')) {
+                if (!confirm(silvercover_sms_stock_admin.i18n.confirm_delete || 'Are you sure?')) {
                     e.preventDefault();
                     return false;
                 }
@@ -464,10 +464,10 @@
                 var checked2 = $('input[name="subscription_ids[]"]:checked').length;
                 if (checked2 === 0) {
                     e.preventDefault();
-                    alert(sp_admin.i18n.no_results || 'No items selected.');
+                    alert(silvercover_sms_stock_admin.i18n.no_results || 'No items selected.');
                     return false;
                 }
-                if (!confirm(sp_admin.i18n.confirm_notify || 'Are you sure?')) {
+                if (!confirm(silvercover_sms_stock_admin.i18n.confirm_notify || 'Are you sure?')) {
                     e.preventDefault();
                     return false;
                 }
@@ -529,7 +529,7 @@
            11. Search Box — Enter Key Support
            ============================================================= */
 
-        $('#auto_restock_notifier_search-search-input').on('keypress', function (e) {
+        $('#silvercover_sms_stock_search-search-input').on('keypress', function (e) {
             if (e.which === 13) {
                 e.preventDefault();
                 $(this).closest('form').find('#search-submit').trigger('click');

@@ -1,8 +1,8 @@
 <?php
 
-namespace AutoRestockNotifier\Admin;
+namespace SilvercoverSmsStock\Admin;
 
-use AutoRestockNotifier\Channels\SmsChannel;
+use SilvercoverSmsStock\Channels\SmsChannel;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -15,8 +15,8 @@ class Admin {
         add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_assets' ) );
 
         // AJAX handlers
-        add_action( 'wp_ajax_auto_restock_notifier_test_connection', array( $this, 'ajax_test_connection' ) );
-        add_action( 'wp_ajax_auto_restock_notifier_send_test_sms', array( $this, 'ajax_send_test_sms' ) );
+        add_action( 'wp_ajax_silvercover_sms_stock_test_connection', array( $this, 'ajax_test_connection' ) );
+        add_action( 'wp_ajax_silvercover_sms_stock_send_test_sms', array( $this, 'ajax_send_test_sms' ) );
 
         // Screen options
         add_filter( 'set-screen-option', array( $this, 'set_screen_option' ), 10, 3 );
@@ -36,57 +36,57 @@ class Admin {
 
     public function register_menus(): void {
         $waitlist_hook = add_menu_page(
-            __( 'Auto Restock Notifier', 'auto-restock-notifier' ),
-            __( 'Auto Restock Notifier', 'auto-restock-notifier' ),
+            __( 'Silvercover SMS Stock Alerts for WooCommerce', 'silvercover-sms-stock' ),
+            __( 'SMS Stock Alerts', 'silvercover-sms-stock' ),
             'manage_woocommerce',
-            'auto-restock-notifier',
+            'silvercover-sms-stock',
             array( $this, 'render_waitlist_page' ),
             'dashicons-bell',
             56
         );
 
         add_submenu_page(
-            'auto-restock-notifier',
-            __( 'Waitlist', 'auto-restock-notifier' ),
-            __( 'Waitlist', 'auto-restock-notifier' ),
+            'silvercover-sms-stock',
+            __( 'Waitlist', 'silvercover-sms-stock' ),
+            __( 'Waitlist', 'silvercover-sms-stock' ),
             'manage_woocommerce',
-            'auto-restock-notifier',
+            'silvercover-sms-stock',
             array( $this, 'render_waitlist_page' )
         );
 
         add_submenu_page(
-            'auto-restock-notifier',
-            __( 'Settings', 'auto-restock-notifier' ),
-            __( 'Settings', 'auto-restock-notifier' ),
+            'silvercover-sms-stock',
+            __( 'Settings', 'silvercover-sms-stock' ),
+            __( 'Settings', 'silvercover-sms-stock' ),
             'manage_woocommerce',
-            'auto-restock-notifier-settings',
+            'silvercover-sms-stock-settings',
             array( $this, 'render_settings_page' )
         );
 
         add_submenu_page(
-            'auto-restock-notifier',
-            __( 'Statistics', 'auto-restock-notifier' ),
-            __( 'Statistics', 'auto-restock-notifier' ),
+            'silvercover-sms-stock',
+            __( 'Statistics', 'silvercover-sms-stock' ),
+            __( 'Statistics', 'silvercover-sms-stock' ),
             'manage_woocommerce',
-            'auto-restock-notifier-stats',
+            'silvercover-sms-stock-stats',
             array( $this, 'render_stats_page' )
         );
 
         add_submenu_page(
-            'auto-restock-notifier',
-            __( 'Notification Logs', 'auto-restock-notifier' ),
-            __( 'Notification Logs', 'auto-restock-notifier' ),
+            'silvercover-sms-stock',
+            __( 'Notification Logs', 'silvercover-sms-stock' ),
+            __( 'Notification Logs', 'silvercover-sms-stock' ),
             'manage_woocommerce',
-            'auto-restock-notifier-logs',
+            'silvercover-sms-stock-logs',
             array( $this, 'render_logs_page' )
         );
 
         add_submenu_page(
-            'auto-restock-notifier',
-            __( 'About', 'auto-restock-notifier' ),
-            __( 'About', 'auto-restock-notifier' ),
+            'silvercover-sms-stock',
+            __( 'About', 'silvercover-sms-stock' ),
+            __( 'About', 'silvercover-sms-stock' ),
             'manage_woocommerce',
-            'auto-restock-notifier-about',
+            'silvercover-sms-stock-about',
             array( $this, 'render_about_page' )
         );
 
@@ -129,9 +129,9 @@ class Admin {
 
     public function add_screen_options(): void {
         add_screen_option( 'per_page', array(
-            'label'   => __( 'Subscriptions per page', 'auto-restock-notifier' ),
+            'label'   => __( 'Subscriptions per page', 'silvercover-sms-stock' ),
             'default' => 20,
-            'option'  => 'auto_restock_notifier_waitlist_per_page',
+            'option'  => 'silvercover_sms_stock_waitlist_per_page',
         ) );
     }
 
@@ -144,7 +144,7 @@ class Admin {
      * @return mixed
      */
     public function set_screen_option( $status, string $option, $value ) {
-        if ( $option === 'auto_restock_notifier_waitlist_per_page' ) {
+        if ( $option === 'silvercover_sms_stock_waitlist_per_page' ) {
             return absint( $value );
         }
         return $status;
@@ -159,11 +159,11 @@ class Admin {
         $current_page = isset( $_GET['page'] ) ? sanitize_text_field( wp_unslash( $_GET['page'] ) ) : '';
 
         $our_pages = array(
-            'auto-restock-notifier',
-            'auto-restock-notifier-settings',
-            'auto-restock-notifier-stats',
-            'auto-restock-notifier-logs',
-            'auto-restock-notifier-about',
+            'silvercover-sms-stock',
+            'silvercover-sms-stock-settings',
+            'silvercover-sms-stock-stats',
+            'silvercover-sms-stock-logs',
+            'silvercover-sms-stock-about',
         );
 
         if ( ! in_array( $current_page, $our_pages, true ) ) {
@@ -171,32 +171,32 @@ class Admin {
         }
 
         wp_enqueue_style(
-            'auto-restock-notifier-admin',
-            AUTO_RESTOCK_NOTIFIER_URL . 'assets/css/admin.css',
+            'silvercover-sms-stock-admin',
+            SILVERCOVER_SMS_STOCK_URL . 'assets/css/admin.css',
             array(),
-            AUTO_RESTOCK_NOTIFIER_VERSION
+            SILVERCOVER_SMS_STOCK_VERSION
         );
 
         wp_enqueue_script(
-            'auto-restock-notifier-admin',
-            AUTO_RESTOCK_NOTIFIER_URL . 'assets/js/admin.js',
+            'silvercover-sms-stock-admin',
+            SILVERCOVER_SMS_STOCK_URL . 'assets/js/admin.js',
             array( 'jquery' ),
-            AUTO_RESTOCK_NOTIFIER_VERSION,
+            SILVERCOVER_SMS_STOCK_VERSION,
             true
         );
 
-        wp_localize_script( 'auto-restock-notifier-admin', 'sp_admin', array(
+        wp_localize_script( 'silvercover-sms-stock-admin', 'silvercover_sms_stock_admin', array(
             'ajax_url' => admin_url( 'admin-ajax.php' ),
-            'nonce'    => wp_create_nonce( 'auto_restock_notifier_admin_nonce' ),
+            'nonce'    => wp_create_nonce( 'silvercover_sms_stock_admin_nonce' ),
             'i18n'     => array(
-                'confirm_delete'       => __( 'Are you sure you want to delete?', 'auto-restock-notifier' ),
-                'confirm_notify'       => __( 'Are you sure you want to send notifications?', 'auto-restock-notifier' ),
-                'testing_connection'   => __( 'Testing connection...', 'auto-restock-notifier' ),
-                'sending_test_sms'     => __( 'Sending test SMS...', 'auto-restock-notifier' ),
-                'sending_notification' => __( 'Sending notification...', 'auto-restock-notifier' ),
-                'success'              => __( 'Success', 'auto-restock-notifier' ),
-                'error'                => __( 'Error', 'auto-restock-notifier' ),
-                'no_results'           => __( 'No items selected.', 'auto-restock-notifier' ),
+                'confirm_delete'       => __( 'Are you sure you want to delete?', 'silvercover-sms-stock' ),
+                'confirm_notify'       => __( 'Are you sure you want to send notifications?', 'silvercover-sms-stock' ),
+                'testing_connection'   => __( 'Testing connection...', 'silvercover-sms-stock' ),
+                'sending_test_sms'     => __( 'Sending test SMS...', 'silvercover-sms-stock' ),
+                'sending_notification' => __( 'Sending notification...', 'silvercover-sms-stock' ),
+                'success'              => __( 'Success', 'silvercover-sms-stock' ),
+                'error'                => __( 'Error', 'silvercover-sms-stock' ),
+                'no_results'           => __( 'No items selected.', 'silvercover-sms-stock' ),
             ),
         ) );
     }
@@ -206,10 +206,10 @@ class Admin {
        ===================================================================== */
 
     public function ajax_test_connection(): void {
-        check_ajax_referer( 'auto_restock_notifier_admin_nonce', 'nonce' );
+        check_ajax_referer( 'silvercover_sms_stock_admin_nonce', 'nonce' );
 
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'auto-restock-notifier' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'silvercover-sms-stock' ) ) );
         }
 
         $gateway     = isset( $_POST['gateway'] ) ? sanitize_key( wp_unslash( $_POST['gateway'] ) ) : '';
@@ -249,17 +249,17 @@ class Admin {
        ===================================================================== */
 
     public function ajax_send_test_sms(): void {
-        check_ajax_referer( 'auto_restock_notifier_admin_nonce', 'nonce' );
+        check_ajax_referer( 'silvercover_sms_stock_admin_nonce', 'nonce' );
 
         if ( ! current_user_can( 'manage_woocommerce' ) ) {
-            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'auto-restock-notifier' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Unauthorized.', 'silvercover-sms-stock' ) ) );
         }
 
         $phone   = isset( $_POST['phone'] ) ? sanitize_text_field( wp_unslash( $_POST['phone'] ) ) : '';
         $gateway = isset( $_POST['gateway'] ) ? sanitize_key( wp_unslash( $_POST['gateway'] ) ) : '';
 
         if ( empty( $phone ) ) {
-            wp_send_json_error( array( 'message' => __( 'Phone number is required.', 'auto-restock-notifier' ) ) );
+            wp_send_json_error( array( 'message' => __( 'Phone number is required.', 'silvercover-sms-stock' ) ) );
         }
 
         $channel = new SmsChannel();
@@ -280,7 +280,7 @@ class Admin {
         if ( class_exists( '\Automattic\WooCommerce\Utilities\FeaturesUtil' ) ) {
             \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility(
                 'custom_order_tables',
-                AUTO_RESTOCK_NOTIFIER_FILE,
+                SILVERCOVER_SMS_STOCK_FILE,
                 true
             );
         }
@@ -297,12 +297,12 @@ class Admin {
             return;
         }
 
-        $disabled = get_post_meta( $post->ID, '_auto_restock_notifier_disabled', true );
+        $disabled = get_post_meta( $post->ID, '_silvercover_sms_stock_disabled', true );
 
         woocommerce_wp_checkbox( array(
-            'id'          => '_auto_restock_notifier_disabled',
-            'label'       => __( 'Disable Auto Restock Notifier', 'auto-restock-notifier' ),
-            'description' => __( 'Disable back-in-stock notifications for this product.', 'auto-restock-notifier' ),
+            'id'          => '_silvercover_sms_stock_disabled',
+            'label'       => __( 'Disable Silvercover SMS Stock Alerts', 'silvercover-sms-stock' ),
+            'description' => __( 'Disable back-in-stock notifications for this product.', 'silvercover-sms-stock' ),
             'value'       => $disabled === 'yes' ? 'yes' : 'no',
         ) );
 
@@ -313,7 +313,7 @@ class Admin {
         if ( $count > 0 ) {
             printf(
                 '<p class="form-field"><strong>%s</strong> %s</p>',
-                esc_html__( 'Active Waitlist Subscribers:', 'auto-restock-notifier' ),
+                esc_html__( 'Active Waitlist Subscribers:', 'silvercover-sms-stock' ),
                 esc_html( number_format_i18n( $count ) )
             );
         }
@@ -325,8 +325,8 @@ class Admin {
         }
 
         // phpcs:ignore WordPress.Security.NonceVerification.Missing -- Nonce verified by WooCommerce before woocommerce_process_product_meta.
-        $disabled = isset( $_POST['_auto_restock_notifier_disabled'] ) ? 'yes' : 'no';
-        update_post_meta( $post_id, '_auto_restock_notifier_disabled', $disabled );
+        $disabled = isset( $_POST['_silvercover_sms_stock_disabled'] ) ? 'yes' : 'no';
+        update_post_meta( $post_id, '_silvercover_sms_stock_disabled', $disabled );
     }
 
     /**
@@ -349,7 +349,7 @@ class Admin {
 
         $waitlist_url = add_query_arg(
             array(
-                'page'       => 'auto-restock-notifier',
+                'page'       => 'silvercover-sms-stock',
                 'product_id' => $post->ID,
                 'status'     => 'active',
             ),
@@ -358,14 +358,14 @@ class Admin {
         ?>
         <div class="misc-pub-section sp-submitbox-waitlist">
             <span class="dashicons dashicons-bell" style="color:#8c8f94;vertical-align:text-bottom;margin-left:4px;"></span>
-            <?php esc_html_e( 'منتظران اعلام موجودی:', 'auto-restock-notifier' ); ?>
+            <?php esc_html_e( 'منتظران اعلام موجودی:', 'silvercover-sms-stock' ); ?>
             <strong>
                 <a href="<?php echo esc_url( $waitlist_url ); ?>">
                     <?php
                     echo esc_html(
                         sprintf(
                             /* translators: %s: number of active waitlist subscribers */
-                            __( '%s نفر', 'auto-restock-notifier' ),
+                            __( '%s نفر', 'silvercover-sms-stock' ),
                             number_format_i18n( $count )
                         )
                     );
@@ -382,7 +382,7 @@ class Admin {
      */
     private function get_active_subscriber_count( int $product_id ): int {
         global $wpdb;
-        $table = \AutoRestockNotifier\Database::get_subscriptions_table();
+        $table = \SilvercoverSmsStock\Database::get_subscriptions_table();
 
         // phpcs:disable WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared, PluginCheck.Security.DirectDB.UnescapedDBParameter
         $count = $wpdb->get_var( $wpdb->prepare(

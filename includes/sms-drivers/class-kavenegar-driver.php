@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier\SmsDrivers;
+namespace SilvercoverSmsStock\SmsDrivers;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -34,7 +34,7 @@ class KavenegarDriver {
 
         $response = $this->request( $endpoint, $body );
 
-        return $this->parse_response( $response, __( 'SMS sent successfully via Kavenegar.', 'auto-restock-notifier' ) );
+        return $this->parse_response( $response, __( 'SMS sent successfully via Kavenegar.', 'silvercover-sms-stock' ) );
     }
 
     /**
@@ -84,7 +84,7 @@ class KavenegarDriver {
 
         $response = $this->request( $endpoint, $body );
 
-        return $this->parse_response( $response, __( 'SMS sent successfully via Kavenegar pattern.', 'auto-restock-notifier' ) );
+        return $this->parse_response( $response, __( 'SMS sent successfully via Kavenegar pattern.', 'silvercover-sms-stock' ) );
     }
 
     /**
@@ -115,13 +115,13 @@ class KavenegarDriver {
                 'success' => true,
                 'message' => sprintf(
                     /* translators: %s: remaining credit */
-                    __( 'Kavenegar connection successful! Remaining credit: %s', 'auto-restock-notifier' ),
+                    __( 'Kavenegar connection successful! Remaining credit: %s', 'silvercover-sms-stock' ),
                     number_format_i18n( (float) $remaining )
                 ),
             );
         }
 
-        $error_message = $data['return']['message'] ?? __( 'Failed to connect to Kavenegar.', 'auto-restock-notifier' );
+        $error_message = $data['return']['message'] ?? __( 'Failed to connect to Kavenegar.', 'silvercover-sms-stock' );
 
         return array(
             'success' => false,
@@ -156,19 +156,19 @@ class KavenegarDriver {
             );
         }
 
-        $error_message = $data['return']['message'] ?? __( 'Unknown error from Kavenegar.', 'auto-restock-notifier' );
+        $error_message = $data['return']['message'] ?? __( 'Unknown error from Kavenegar.', 'silvercover-sms-stock' );
 
         // Map common Kavenegar error codes
         $status_code = (int) $return_status;
         $error_map   = array(
-            401 => __( 'Invalid API key.', 'auto-restock-notifier' ),
-            402 => __( 'Account is disabled.', 'auto-restock-notifier' ),
-            403 => __( 'Insufficient credit.', 'auto-restock-notifier' ),
-            404 => __( 'Invalid template name.', 'auto-restock-notifier' ),
-            406 => __( 'Required parameters are missing.', 'auto-restock-notifier' ),
-            411 => __( 'Invalid phone number.', 'auto-restock-notifier' ),
-            418 => __( 'Too many requests. Please try again later.', 'auto-restock-notifier' ),
-            422 => __( 'Template not found or not approved.', 'auto-restock-notifier' ),
+            401 => __( 'Invalid API key.', 'silvercover-sms-stock' ),
+            402 => __( 'Account is disabled.', 'silvercover-sms-stock' ),
+            403 => __( 'Insufficient credit.', 'silvercover-sms-stock' ),
+            404 => __( 'Invalid template name.', 'silvercover-sms-stock' ),
+            406 => __( 'Required parameters are missing.', 'silvercover-sms-stock' ),
+            411 => __( 'Invalid phone number.', 'silvercover-sms-stock' ),
+            418 => __( 'Too many requests. Please try again later.', 'silvercover-sms-stock' ),
+            422 => __( 'Template not found or not approved.', 'silvercover-sms-stock' ),
         );
 
         if ( isset( $error_map[ $status_code ] ) ) {

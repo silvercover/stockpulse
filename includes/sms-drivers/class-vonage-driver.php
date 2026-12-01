@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier\SmsDrivers;
+namespace SilvercoverSmsStock\SmsDrivers;
 
 if (! defined('ABSPATH')) {
     exit;
@@ -66,7 +66,7 @@ class VonageDriver
         if (! is_array($data) || empty($data['messages'][0])) {
             return array(
                 'success' => false,
-                'message' => __('Invalid response from Vonage.', 'auto-restock-notifier'),
+                'message' => __('Invalid response from Vonage.', 'silvercover-sms-stock'),
             );
         }
 
@@ -74,12 +74,12 @@ class VonageDriver
         if (isset($msg['status']) && (string) $msg['status'] === '0') {
             return array(
                 'success'    => true,
-                'message'    => __('SMS sent successfully via Vonage.', 'auto-restock-notifier'),
+                'message'    => __('SMS sent successfully via Vonage.', 'silvercover-sms-stock'),
                 'message_id' => $msg['message-id'] ?? '',
             );
         }
 
-        $error_text = $msg['error-text'] ?? __('Failed to send SMS via Vonage.', 'auto-restock-notifier');
+        $error_text = $msg['error-text'] ?? __('Failed to send SMS via Vonage.', 'silvercover-sms-stock');
         $error_code = $msg['status'] ?? '';
 
         return array(
@@ -124,7 +124,7 @@ class VonageDriver
                 'balance' => (float) $data['value'],
                 'message' => sprintf(
                     /* translators: %s: remaining Vonage account balance in EUR */
-                    __('Vonage connection successful! Balance: %s EUR', 'auto-restock-notifier'),
+                    __('Vonage connection successful! Balance: %s EUR', 'silvercover-sms-stock'),
                     number_format_i18n((float) $data['value'], 2)
                 ),
             );
@@ -132,7 +132,7 @@ class VonageDriver
 
         return array(
             'success' => false,
-            'message' => $data['error-code-label'] ?? __('Vonage authentication failed.', 'auto-restock-notifier'),
+            'message' => $data['error-code-label'] ?? __('Vonage authentication failed.', 'silvercover-sms-stock'),
         );
     }
 

@@ -1,6 +1,6 @@
 <?php
 
-namespace AutoRestockNotifier;
+namespace SilvercoverSmsStock;
 
 if ( ! defined( 'ABSPATH' ) ) {
     exit;
@@ -10,8 +10,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Database {
 
-    const SUBSCRIPTIONS_TABLE    = 'auto_restock_notifier_subscriptions';
-    const NOTIFICATIONS_LOG_TABLE = 'auto_restock_notifier_notifications_log';
+    const SUBSCRIPTIONS_TABLE    = 'silvercover_sms_stock_subscriptions';
+    const NOTIFICATIONS_LOG_TABLE = 'silvercover_sms_stock_notifications_log';
 
     public static function get_subscriptions_table(): string {
         global $wpdb;
