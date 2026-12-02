@@ -45,6 +45,66 @@ Currently Kavenegar, SMS.ir, MeliPayamak, Twilio, and Vonage are supported. More
 = Does it support variable products? =
 Yes, customers can subscribe for specific variations.
 
+= How do WooCommerce back-in-stock SMS notifications work? =
+Customers enter their phone number on an out-of-stock product page. When the product becomes available again, the plugin automatically sends an SMS notification through the configured SMS gateway.
+
+= Can guest customers subscribe to stock notifications? =
+Yes. Both guest and registered customers can subscribe. Administrators can also restrict subscriptions to guests or logged-in customers only.
+
+= Do I need an SMS gateway account? =
+Yes. You need an active account with one of the supported SMS providers and valid API credentials.
+
+= Are there any additional SMS costs? =
+SMS charges depend on your selected SMS provider and its pricing plans.
+
+= Can I customize the SMS notification message? =
+Yes. You can customize the SMS message through the plugin settings. Available template options depend on the selected SMS gateway.
+
+= Does the plugin support pattern-based SMS notifications? =
+Yes. Pattern-based or template-based SMS notifications are supported by compatible SMS gateways, including Kavenegar, SMS.ir, and MeliPayamak.
+
+= Can I test my SMS gateway before enabling notifications? =
+Yes. The plugin provides Test Connection and Send Test SMS options to help you verify your SMS gateway configuration.
+
+= Can I customize the appearance of the stock notification form? =
+Yes. You can customize the form heading, description, button text, colors, and button border radius through the plugin settings.
+
+= Can I change the position of the Notify Me form? =
+Yes. The notification form can be displayed before the product price, after the price, in place of the Add to Cart button, or after the product gallery. The exact position may depend on your WooCommerce theme.
+
+= Does the plugin support shortcodes? =
+Yes. You can use the shortcode `[silvercover_sms_stock_form product_id="123"]` to display the notification form for a specific product.
+
+= Can I disable stock notifications for individual products? =
+Yes. You can disable the notification form for individual products from the Inventory tab in the WooCommerce product editor.
+
+= Can administrators manage the customer waitlist? =
+Yes. The plugin includes a dedicated waitlist management page where administrators can search, filter, manage subscriptions, and manually send notifications.
+
+= Can I export the WooCommerce waitlist to CSV? =
+Yes. Administrators can export waitlist subscription data to a CSV file for reporting and analysis.
+
+= Can customers unsubscribe from stock alerts? =
+Yes. Customers can cancel their subscriptions. Registered customers can also access their waitlist through the WooCommerce My Account page.
+
+= Can customers subscribe to the same product multiple times? =
+The plugin checks for existing active subscriptions to help prevent duplicate registrations for the same product or variation.
+
+= Do waitlist subscriptions expire automatically? =
+Yes. Subscriptions expire after 90 days by default. Administrators can customize the expiration period or disable automatic expiration entirely.
+
+= Does the plugin prevent subscription spam? =
+The plugin includes configurable IP-based rate limiting to help prevent excessive subscription requests and abuse.
+
+= Can I view sent and failed SMS notifications? =
+Yes. The Notification Logs page allows administrators to review notification records and filter them by status and date range.
+
+= Does the plugin support large product waitlists? =
+The plugin uses Action Scheduler and batch processing to handle multiple stock notifications.
+
+= Does the plugin support multilingual and RTL websites? =
+Yes. The plugin is translation-ready and supports right-to-left (RTL) layouts.
+
 == External services ==
 
 This plugin connects to third-party SMS gateway APIs to send back-in-stock SMS notifications, send test SMS messages, and verify account credentials/credit balance. Only the SMS gateway you select and configure in the plugin settings is contacted.

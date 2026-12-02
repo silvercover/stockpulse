@@ -14,7 +14,7 @@ $wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}silvercover_sms_stock_subscri
 
 // Delete all plugin options
 $wpdb->query(
-    "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'auto\_restock\_notifier\_%'"
+    "DELETE FROM {$wpdb->options} WHERE option_name LIKE 'silvercover\_sms\_stock\_%'"
 );
 
 // Delete per-product meta
@@ -31,5 +31,5 @@ if ( function_exists( 'as_unschedule_all_actions' ) ) {
 
 // Delete transients
 $wpdb->query(
-    "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_auto\_restock\_notifier\_%' OR option_name LIKE '_transient_timeout_auto\_restock\_notifier\_%'"
+    "DELETE FROM {$wpdb->options} WHERE option_name LIKE '_transient_silvercover\_sms\_stock\_%' OR option_name LIKE '_transient_timeout_silvercover\_sms\_stock\_%'"
 );
